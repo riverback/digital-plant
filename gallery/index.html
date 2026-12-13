@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>植物图集 · Digital Plant</title>
+<link rel="icon" href="../assets/sprout.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+main.wrap{display:block}
+.head{padding:52px 0 20px}
+.tabs{margin-bottom:2rem;gap:10px;flex-wrap:wrap}
+.tabs button{border:1px solid #9ab1a1;padding:.4em 1.25em;border-radius:24px}
+#wall{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px;padding:0 0 4em}
+figure{margin:0}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#faf7eb}
+figure a{display:block;text-decoration:none}
+figure .row{margin:12px 0 0;gap:7px}
+figure .row a{font-size:14px;text-decoration:underline;white-space:nowrap}
+figure small{display:block;letter-spacing:.025em;color:var(--muted);margin:.5em 0}
+@media(max-width:880px){#wall{grid-template-columns:repeat(2,1fr);gap:17px}nav a:nth-child(2){display:none}}
+@media(max-width:560px){#wall{grid-template-columns:1fr}.head{padding-top:25px}.tabs button{padding:8px 13px}}
+</style></head>
+<body>
+<header class="wrap"><a class="wordmark" href="../"><img src="../assets/sprout.svg" alt="" width="34" height="34">Digital Plant</a>
+<nav><a href="../grow/#band">标本馆</a><a href="../#labs">实验</a><a href="../grow/">生长室 ↗</a></nav></header>
+<main class="wrap">
+<div class="head"><div class="over">DIGITAL PLANT / PRINTS</div><h2>植物图集</h2>
+<p>点图查看无字原图。生长切片从左到右是一株的发育过程，变异谱系则是一代又一代的后代。</p></div>
+<div class="tabs"><button aria-pressed="true">多株图版</button><button>单株</button></div>
+<div id="wall"></div></main>
+<footer class="wrap"><a href="../">← 返回植物园</a><a href="#">返回顶部 ↑</a></footer>
+<script>
+const atlases=['同光六十四株','形态空间','生长切片','六条变异谱系','弯转与回正','夜光标本','同光千形'];
+const single=['r0-51','M-024','夜曲','r0-1042','M-018','M-039','缠枝莲','M-014','r0-1449'];
+const related=['r0-51',null,'p9','r0-1042',null,null,'p11',null,'r0-1449'];
+const info=['种子 7 下都截住了 24 格光','从 288 组参数中选出的 81 株','每行一株，固定视角下的六个生长时刻','每行一条谱系，每代从变异候选中挑选','向右增加弯转，向下增强回正','十二株原型与二十四株搜索标本','25 × 40 株，下载约 17 MB'];
+const tabs=document.querySelectorAll('.tabs button');
+function view(mode){
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+  const wall=document.getElementById('wall');wall.replaceChildren();
+  (mode?single:atlases).forEach((name,i)=>{
+    const url=mode?'plant-'+(i+1)+'.png':'atlas-'+(i+1)+'.jpg';
+    const thumb=mode?'thumb-'+(i+1)+'.jpg':'small-'+(i+1)+'.jpg';
+    const size=mode?'2400 × 2400':i===6?'6250 × 10000':'4320 × 4320';
+    const text=mode?(related[i]?'来自可能性花园':'来自形态空间'):info[i];
+    const fig=document.createElement('figure');
+    fig.innerHTML='<a href="'+url+'"><img loading="lazy" src="'+thumb+'" alt="'+name+'"></a><div class="row"><b>'+name+'</b><a href="'+url+'" download>下载原图 ↓</a></div><small>'+size+' · '+text+'</small>';
+    if(mode&&related[i]){const a=document.createElement('a');a.href='../grow/?id='+related[i]+'&seed=7'+([2,8].includes(i)?'&view=night':'');a.textContent='在生长室重长 ↗';fig.append(a)}
+    wall.append(fig);
+  });
+}
+tabs.forEach((b,i)=>b.onclick=()=>{location.hash=i?'singles':'atlases'});
+onhashchange=()=>view(Number(location.hash==='#singles'));onhashchange();
+</script>
+</body></html>

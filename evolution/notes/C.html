@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04C　两次信号，三个节间，二百五十六步 · Digital Plant</title><style>*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;background:#faf9f3;color:#1b3431;font:16px/1.86 "Microsoft YaHei", "PingFang SC",system-ui,sans-serif}header{position:sticky;top:0;background:#fcfbf5f5;z-index:4;border-bottom:1px solid #d8dfd3}nav,main{margin:auto;width:min(94%,1310px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0}nav>div{display:flex;gap:26px}
+a{color:#155f52;text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#91b3a1}a:hover{color:#bc532e;text-decoration-color:currentColor}
+nav a,aside a,.actions a{text-decoration:none}nav a{font-size:14px;color:#5d6d60}
+nav a[aria-current]{font-weight:700;color:#173f35;box-shadow:0 2px #c26539}
+a.brand{font:bold 26px Georgia,serif;color:#1b3d32}i{font:italic 20px Georgia;color:#b85634}.lab{padding:6px 16px;background:#175342;color:white;border-radius:8px}.lab:hover{color:white;background:#226b58}
+main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:46px;align-items:start;padding-top:42px}aside{position:sticky;top:100px;max-height:calc(100vh - 114px);overflow:auto;padding:0 18px 0 2px}
+.kicker,aside span{font:600 13px Consolas,monospace;color:#3e7564;letter-spacing:.08em}aside span{display:block;margin:4px 10px 16px}aside a{display:block;font-size:14px;padding:6px 10px;line-height:1.55;border-radius:5px;margin-bottom:2px}aside a.s3{padding-left:21px;font-size:13px;color:#65766d}aside a.on{background:#e8efe1;color:#175343}
+article{min-width:0;padding:0 6px 46px}h1,h2,h3,.intro,blockquote{font-family:Georgia,"Songti SC","SimSun",serif}h1{margin:12px 0 22px;font-weight:600;line-height:1.25;font-size:clamp(31px,4.5vw,54px);letter-spacing:.02em}h2{font-size:clamp(24px,2.7vw,34px);line-height:1.46;border-top:1px solid #cbd6c9;margin:52px 0 23px;padding-top:30px}h3{font-size:23px;margin:35px 0 14px}p,li{max-width:58em;margin:14px 0}li{padding-left:4px}ul{padding-left:22px}strong{color:#105647}article a{overflow-wrap:anywhere}.intro{font-size:22px;line-height:1.75;font-weight:500;margin:22px 0 24px}.figure{display:block;margin:26px auto}img,video{display:block;width:100%;border-radius:10px}img{border:1px solid #d9dfd4;background:white}details{background:#102e30;color:#faf9ee;padding:0 16px;border-radius:9px}details[open]{padding-bottom:16px}summary{cursor:pointer;padding:12px 4px}small{color:#afcbc0;font-size:12px;margin-left:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.actions a{border:1px solid #bfcfbe;border-radius:8px;font-size:14px;padding:6px 13px}
+.table{width:100%;overflow:auto;border:1px solid #d4ded0;border-radius:10px;margin:20px 0 26px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;background:#fffef9;font-variant-numeric:tabular-nums}th,td{padding:11px 16px;text-align:left;vertical-align:top;min-width:92px;max-width:39em}thead{background:#e8eee2;color:#345548}td{border-top:1px solid #dee5d9}td:first-child{min-width:130px}tbody tr:hover{background:#f4f7ed}.r{text-align:right;white-space:nowrap}blockquote{margin:1.4em 0;color:#174537;font-size:21px;background:#edf1e8;padding:19px 27px;border-left:4px solid #217259}pre{max-width:100%;white-space:pre;overflow:auto;font:14px/1.75 Consolas,monospace;background:#0f3030;color:#ddeddf;padding:20px 22px;border-radius:10px}.math{background:#e9eee3;color:#123934;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #d6ded2;font-size:14px;margin-top:38px;padding:17px 0}
+@media(max-width:930px){main{display:block;width:92%;padding-top:27px}aside{display:none}.intro{font-size:19px}}@media(max-width:710px){body{font-size:15px}article{padding:0 0 27px}nav{gap:9px;flex-wrap:wrap}nav>div{order:3;flex:0 0 100%;gap:20px;justify-content:center}nav a{font-size:13px}a.brand{font-size:22px}h2{margin-top:33px;padding-top:22px}h3{font-size:21px}.actions a{font-size:12px;padding:6px 9px}summary small{display:block;margin:0}td,th{padding:9px 11px}html{scroll-padding-top:130px}pre{font-size:12px}}
+@media print{header,aside,#movie,.actions{display:none}body{background:white;color:black;font-size:11pt}main{display:block;margin:0}h2,h3{break-after:avoid}img,tr,pre{break-inside:avoid}.table{overflow:visible}table{font-size:9pt}a{text-decoration:none}}
+nav a{white-space:nowrap}nav>div{gap:clamp(13px,1.9vw,30px);align-items:center}details{margin:-8px 0 28px}details:target{box-shadow:0 0 0 3px #80ad8c}article h1{letter-spacing:0;font-size:clamp(32px,4.3vw,52px)}.actions{margin-bottom:25px}.kicker{letter-spacing:.12em}summary:hover{color:#f0d68f}summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #e19129;outline-offset:4px}img{aspect-ratio:16/9;object-fit:contain}video{aspect-ratio:16/9;background:#092626}code{font:94% Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:960px){nav{flex-wrap:wrap;gap:10px}nav>div{order:3;flex:1 1 100%;justify-content:space-between;gap:9px}html{scroll-padding-top:136px}aside{top:135px}nav>div>a{font-size:13px}}
+@media(max-width:490px){nav>div{gap:4px}nav>div>a{font-size:12px}nav{padding:9px 0}.intro{line-height:1.65}.actions a{font-size:13px}h1{overflow-wrap:anywhere}.kicker{font-size:11px}}
+@media(max-width:350px){nav>div>a{font-size:11px}nav>div{flex-wrap:wrap}nav a.lab{padding:4px 7px}}
+@media print{details{display:none}}
+
+</style></head><body><header><nav><a class="brand" href="../Guide.html">Digital Plant <i>04</i></a><div><a href="../Guide.html" >导览</a><a href="../notes/A.html" >A 选择</a><a href="../notes/B.html" >B 扰动</a><a href="../notes/C.html" aria-current="page">C 记忆</a><a href="../notes/Filter.html" >C+ 读出</a><a href="../notes/D.html" >D 光岛</a></div><a class="lab" href="../index.html#C">开始实验 ↗</a></nav></header><main><aside><span>本页目录</span><a class="s2" href="#section1">一个纯数字世界里的预测问题</a><a class="s2" href="#section2">四格测试如何区分偏爱和预测</a><a class="s2" href="#section3">C-1　第一轮为什么几乎看不见记忆</a><a class="s2" href="#section4">能否把这种现象从偶遇变成可重复的结果？</a><a class="s2" href="#section5">反向世界与第十一个参数</a><a class="s2" href="#section6">C-2　信号究竟存在哪里？</a><a class="s2" href="#section7">只换芽朝向，能把记忆反过来吗？</a><a class="s2" href="#section8">读出了信号，就一定能把方向传下去吗？</a><a class="s2" href="#section9">一座花园的方向，另一座花园能接着用吗？</a><a class="s3" href="#section10">把表面上的本地优势拆开</a><a class="s2" href="#section11">为什么有时短寿命信号更有用？</a><a class="s2" href="#section12">能否只记住有用的过去？</a><a class="s2" href="#section13">如果两组必须参加同一场考试</a><a class="s2" href="#section14">两株共用一扇窗，预测对了能多拿到谁的光？</a><a class="s3" href="#section15">把今天挡住的光和五百代的选择分开</a><a class="s3" href="#section16">一株多拿到的光，是否让两株合计截到更多？</a></aside><article><div class="kicker">DIGITAL PLANT　/　EXPERIMENT 04　　C 记忆</div><h1>04C　两次信号，三个节间，二百五十六步</h1><p>把左右两笔短促信号的先后反过来。它们和很久以后开放的光窗有时一致，有时无关，有时相反。<a href="../index.html#C">双生实验台</a>可以在同一株的两种过去之间切换。先看第 3 步，再看终点。</p>
+<a class="figure" title="打开原图" href="../figures/turn.png"><img loading="lazy" src="../figures/turn.png" alt="同一基因组的两条生长轨迹"></a>
+<h2 id="section1">一个纯数字世界里的预测问题</h2>
+<p>每代 64 株，单株 256 步。主实验里每株独享一个光舱。最后的<a href="#duo">两株共窗</a>再让它与邻株相互遮光。拥有同等宽度的左、右两扇窗，每次只开一扇。每株的发育预算固定，所有植株按得光相对份额共同争取下一代的 64 个位置。与 04A 共用十参数生长规则、选择和变异机制。改成光舱是为了使四种结果能在完全相同的背景上测量。没有真实植物数据参与。</p>
+<p>A 先左后右，B 先右后左。两笔信号分别放在格点 (−2,2) 和 (2,2)，间隔 Δ 步，每笔强度 6。第二笔到达后再等 d 步才开始长，默认 d=0。这段预备期没有枝条。发育到 t 时，新、旧两笔分别剩下</p>
+<pre class="math">新 = 6 exp[−(t+d)/λ]
+旧 = 6 exp[−(t+d+Δ)/λ]</pre>
+<p>它们通过与枝条沉积相同的双线性核插入两侧局部读数，服从相同的 λ。每次转向含 0.51 tanh[β(左读数−右读数)]，另有回正、持续弯转和随机扰动。两侧的和还影响分枝和停长。右方沉积较新时，最初的芽一般向左避开。只把 A 配左光的频率改为 p，B 配右光也如此，绝不把 p 或未来光侧传给芽。每代 A、B 各 32 株，左、右光各 32 株，按同一组随机排列分配。每五代恰好实现 p，避免 32×0.7 一类取整问题。亲本所在地和发育种子不继承。</p>
+<p>初始模型时差 Δ=6，斜率绝对值 0.20，按 04A 的地面投影截取左边 [−80,−10] 或右边 [10,80] 的光。分别在第 192、256 步计分，两次平均，再除以窗宽 70，取值 0 到 1。垂直窗令斜率为 0，左右由开放的位置区分。完全开阔组保留斜入射的方向，取消窗沿，光宽改除以 256，故要在组内判读。光束间隔默认 1。</p>
+<h2 id="section2">四格测试如何区分偏爱和预测</h2>
+<p>对每个基因组用相同的新发育种子分别生成 A、B，随后让每个终点分别接收左光和右光。最终一代每株用四个新种子，途中观察点各用一个。每个声称独立的重复单位都是整个世界。报告的 W 是截获的光量。繁殖尚有随机底线和竞争归一化，W 不能直接解释为后代数。</p>
+<div class="table"><table><thead><tr><th>早期次序</th><th class="r">左光</th><th class="r">右光</th></tr></thead><tbody>
+<tr><td>A，先左后右</td><td class="r">W_AL</td><td class="r">W_AR</td></tr>
+<tr><td>B，先右后左</td><td class="r">W_BL</td><td class="r">W_BR</td></tr>
+</tbody></table></div>
+<pre class="math">M = (W_AL + W_BR − W_AR − W_BL) / 2
+B₀ = (W_AL + W_BR + W_AR + W_BL) / 4
+W(p) = B₀ + (p − 0.5) M</pre>
+<p>一株无论如何都向左长，左光下得分再高，M 也可以接近零。M 是匹配与错配的光量差，实际利用这种统计关系的额外收益为 (p−0.5) M。p=0.1 时，负的 M 也能带来正收益。此处把“固定同一批遗传记录，打乱线索与光的关系”与“从起点移除两笔信号”分开。后者还会改变信号总量、邻域拥挤与平均形态。</p>
+<h2 id="section3">04C-1　第一轮为什么几乎看不见记忆</h2>
+<p>初始模型的原生版本有五种 p，各有 8 个相同起点配对演化 500 代。p=0.9 的平均 M 是 0.0742，其中一个世界为 0.584，另七个都在 ±0.006 以内。另外 12 个起点重复原条件时，p=0.9 的平均 M 是 −0.00032。完全开阔、斜率 0.20 的原生版本在 p=0.1、0.5、0.9 的平均 M 绝对值均不足 0.001。在许多终点，只要长成稳定的单侧冠幅，就能取得接近半扇窗的期望得光。</p>
+<p>例外是世界 3969。90% 匹配组最终只剩第 10 个创始家族。创始群体平均 λ 为 94.55，这位祖先自身的 λ 为 43。到第 50 代，群体 λ 降至 4.08，M 为 0.210。第 500 代，λ 为 5.03，M 为 0.584。它提示了另一种可能。短寿命可以让两笔信号拉开强度差，而已长成的枝条能够维持最初的选择。</p>
+<h2 id="section4">能否把这种现象从偶遇变成可重复的结果？</h2>
+<a class="figure" title="打开原图" href="../figures/prediction.png"><img loading="lazy" src="../figures/prediction.png" alt="预测性、间隔与窗形的对照"></a>
+<p>先在 4 个独立起点做 8 个设计的短程搜索。改变信号时差、斜率、窗宽与额外读出参数的初始值，共 120 个 220 代世界。之后另取 12 个起点，固定其余条件，分别改变时差和入射斜率。比较第 500 代。以下为原生十参数版本，强响应阈值 M&gt;0.2 是描述分布用的探索性界限。</p>
+<div class="table"><table><thead><tr><th>信号间隔与光窗</th><th class="r">p=0.5 的 M</th><th class="r">p=0.9 的 M</th><th class="r">同起点之差</th><th class="r">90% 组强响应</th></tr></thead><tbody>
+<tr><td>6 步，斜入射</td><td class="r">0.0027</td><td class="r">0.0050</td><td class="r">0.0023</td><td class="r">0/12</td></tr>
+<tr><td>48 步，斜入射</td><td class="r">0.0053</td><td class="r">0.2775</td><td class="r">0.2723</td><td class="r">5/12</td></tr>
+<tr><td>6 步，垂直窗</td><td class="r">−0.0074</td><td class="r">0.0030</td><td class="r">0.0104</td><td class="r">0/12</td></tr>
+<tr><td>48 步，垂直窗</td><td class="r">0.0044</td><td class="r">0.4852</td><td class="r">0.4808</td><td class="r">8/12</td></tr>
+</tbody></table></div>
+<p>对世界整对重抽 5,000 次。最后一行的差为 0.4808，95% 百分位范围为 [0.2837, 0.6665]。再用四行的差做差中差，时差的平均效应为 0.3702，改窗为 0.1083，两项交互为 0.2005 [0.0381, 0.3830]。4 个短程搜索起点都没有参与此表。条件选择和强响应分组属于探索性分析，效应仍受具体光窗边界和可遗传参数限制。</p>
+<div class="table"><table><thead><tr><th>长间隔、垂直窗</th><th class="r">M</th><th class="r">相对打乱的收益</th><th class="r">期望得光</th><th class="r">平均 λ</th><th class="r">符合方向的强响应</th></tr></thead><tbody>
+<tr><td>50%</td><td class="r">0.0044</td><td class="r">0</td><td class="r">0.4696</td><td class="r">107.67</td><td class="r">0/12</td></tr>
+<tr><td>70%</td><td class="r">0.0870</td><td class="r">0.0174</td><td class="r">0.4894</td><td class="r">72.93</td><td class="r">2/12</td></tr>
+<tr><td>90%</td><td class="r">0.4852</td><td class="r">0.1941</td><td class="r">0.6406</td><td class="r">30.75</td><td class="r">8/12</td></tr>
+<tr><td>100%</td><td class="r">0.4632</td><td class="r">0.2316</td><td class="r">0.6615</td><td class="r">46.58</td><td class="r">8/12</td></tr>
+<tr><td>10%</td><td class="r">0.0068</td><td class="r">−0.0027</td><td class="r">0.4671</td><td class="r">130.36</td><td class="r">0/12</td></tr>
+</tbody></table></div>
+<p>90% 组有两类终点。8 个世界的 M 在 0.638 至 0.784 之间，其余 4 个均不足 0.01。不能仅凭均值说每株都会按预测性平滑调整。100% 的 M 也没有超过 90%。平均 λ 的配对变化为 −76.92 步，重抽范围 [−113.51, −39.72]。</p>
+<h2 id="section5">反向世界与第十一个参数</h2>
+<p>十参数组读信号的方向有先天偏好。为此另作一个明确的模型扩展，引入可遗传的 ρ∈[−1,1]。把两笔外来读数写成平均值 ± ρ 乘以半差，保留总量。ρ=1 等于原模型，ρ=0 抹去先后，ρ=−1 调换两侧。子代独立以 10% 的概率变动 1 至 4 档，每档 0.1，正负等概率，越界反射。没有规定哪一个符号得高分。</p>
+<p>随机 64 个基因组全部从 ρ=0 起步，长间隔垂直窗，500 代后 90% 组仅 1/12 强响应，反向 10% 组 0/12。只多加一个自由度，难以从任意背景发现策略。用世界 3969 的 64 个后代重置 ρ=0，另演化 240 代，10 个后续种子中，90% 和 10% 组分别有 8 个超过相应方向的阈值，平均 M 为 +0.379、−0.395。用固定偏向一侧的世界 3301 重做，两种环境都没有出现强响应。冻结十个参数的变异、让 ρ 独自变异仍可见双向效果，原有 64 个基因组仍参与选择。</p>
+<p>为减少单一祖先的影响，另将 12 个长间隔的 90% 世界全部移植。允许十个参数与 ρ 一起变异，每个背景每项做 1 次续跑。下表给出全部 12 个起点的平均 M。</p>
+<div class="table"><table><thead><tr><th>进入新世界时</th><th class="r">10%</th><th class="r">50%</th><th class="r">90%</th></tr></thead><tbody>
+<tr><td>把 ρ 归零</td><td class="r">−0.247</td><td class="r">0.0377</td><td class="r">0.325</td></tr>
+<tr><td>保留 ρ=1</td><td class="r">−0.0817</td><td class="r">−0.0007</td><td class="r">0.403</td></tr>
+</tbody></table></div>
+<p>归零后，相较 50% 的配对差，10% 为 −0.285 [−0.486, −0.103]，90% 为 +0.288 [+0.130, +0.449]。来源于 8 个原本有强响应的背景中，5 个反向、7 个正向恢复，原来固定偏向的 4 个均没有越过相应阈值。<strong>迁移历史和现有发育结构会限制后续可达的策略。</strong> 这里的变异发生在跨代选择中，同一株没有试错学习。</p>
+
+<h2 id="section6">04C-2　信号究竟存在哪里？</h2>
+<p>把 A 与 B 各自的状态分为三份。S 是已长出的线段和芽的几何、方向、分配计数、哪些芽还活着。I 是枝条自己沉积的衰减信号场。E 是两笔外来信号。先让两条轨迹用同一个随机种子生长到指定步的末尾，配对重组这三份，之后继续生长。历史已经写进角度时，清空信号仍保留这个角度。清空之后新长出的线段仍会在原规则下留下新信号。</p>
+<a class="figure" title="打开原图" href="../figures/transfer.png"><img loading="lazy" src="../figures/transfer.png" alt="信号、结构与换向对匹配优势的影响"></a>
+<p>三份分别取 A 或 B 的状态有 8 种组合。以自然配对的 M 为 a，再对两株分别只交换 E、只交换 I、同时交换 E 和 I 得到 b、d、e。只交换 S 对应 −e，因为另四种组合等价于互换两种历史的标签。代码也显式移植 S 和进行同株移植。对比恒等式为</p>
+<pre class="math">结构项       = (a + b + d + e)/4
+外来信号项   = (a − b + d − e)/4
+内部信号项   = (a + b − d − e)/4
+三者交互项   = (a − b − d + e)/4</pre>
+<p>这四项加起来等于 a。对每一对互补状态，任何偶数阶项都会在成对差里抵消。系数可负，不能读成各自占记忆的百分比。交换会让结构和场进入自然发育未必经过的组合，结论限于这些计算干预。</p>
+<p>每个世界取第 500 代全部 64 个基因组，再独立发育一次。下表取 90% 组 12 个世界全部结果。与前表的 0.4852 略有差异，因为换了测试种子。</p>
+<div class="table"><table><thead><tr><th>步</th><th class="r">结构项</th><th class="r">外来项</th><th class="r">内部项</th><th class="r">交互项</th><th class="r">去掉内外两场后的 M</th><th class="r">平均外来残留</th><th class="r">J</th></tr></thead><tbody>
+<tr><td>0</td><td class="r">0</td><td class="r">0.4823</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">1</td><td class="r">0</td></tr>
+<tr><td>1</td><td class="r">0.1141</td><td class="r">0.3726</td><td class="r">−0.0081</td><td class="r">0.0037</td><td class="r">0.3392</td><td class="r">0.8988</td><td class="r">0.5944</td></tr>
+<tr><td>2</td><td class="r">0.4426</td><td class="r">0.0451</td><td class="r">−0.0075</td><td class="r">0.0021</td><td class="r">0.4911</td><td class="r">0.8224</td><td class="r">0.7388</td></tr>
+<tr><td>3</td><td class="r">0.4770</td><td class="r">0.0058</td><td class="r">约 0</td><td class="r">−0.0004</td><td class="r">0.4819</td><td class="r">0.7617</td><td class="r">0.8077</td></tr>
+<tr><td>4</td><td class="r">0.4842</td><td class="r">0.0005</td><td class="r">−0.0024</td><td class="r">约 0</td><td class="r">0.4850</td><td class="r">0.7113</td><td class="r">0.8447</td></tr>
+<tr><td>256</td><td class="r">0.4823</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">0.4823</td><td class="r">0.0134</td><td class="r">0.9625</td></tr>
+</tbody></table></div>
+<p>外来残留逐株计算 exp(−t/λ) 再平均。信号残留、芽能不能够到信号、发育的结果是否继续依赖这笔信号，是三种不同的量。到第 3 步，许多信号仍在原地，结构项已占据主要地位。50% 组终点 J 仍达到 0.872，M 却只有 0.0103。哪怕许多像素都不一样，也不保证信息带来了得光收益。</p>
+<h2 id="section7">只换芽朝向，能把记忆反过来吗？</h2>
+<p>8 个原先有强响应的世界中，最早可以分枝的时间不早于第 6 步。第 3 步停下，保留三段已经长出的线条、坐标和全部随机数。在两条轨迹之间仅交换下一步要读的芽朝向。这个干预允许芽尖瞬间转向。</p>
+<div class="table"><table><thead><tr><th>第 3 步后的干预</th><th class="r">全部 12 个世界的 M</th><th class="r">8 个强响应世界的 M</th></tr></thead><tbody>
+<tr><td>不动</td><td class="r">+0.4823</td><td class="r">+0.7194</td></tr>
+<tr><td>仅交换朝向</td><td class="r">−0.1751</td><td class="r">−0.2578</td></tr>
+<tr><td>仅清空两个信号场</td><td class="r">+0.4819</td><td class="r">+0.7217</td></tr>
+<tr><td>清空后交换朝向</td><td class="r">−0.4614</td><td class="r">−0.6881</td></tr>
+<tr><td>清空后把两株朝向设成同一平均角</td><td class="r">+0.0080</td><td class="r">+0.0145</td></tr>
+</tbody></table></div>
+<p>强响应组清空并换向的整世界重抽区间为 [−0.729, −0.643]，清空并取均角为 [−0.001, +0.033]。在这些条件下，<strong>第一枚芽的朝向已经能在两个短暂信号之后传递大部分方向信息</strong>。没有清空信号时，原有信号还会部分纠正刚交换的方向。</p>
+<a class="figure" title="打开原图" href="../figures/flipped.png"><img loading="lazy" src="../figures/flipped.png" alt="在第 3 步清空信号并交换芽的方向"></a>
+<p><a href="../media/ThreeSteps.mp4">播放 41 秒换向实验</a> · <a href="../index.html#C">自己换向</a></p>
+<a id="apex"></a>
+<h2 id="section8">读出了信号，就一定能把方向传下去吗？</h2>
+<p><a href="../index.html#Capex">打开同一起跑姿势的实验</a>。把前 3 节都强制画成竖直，长度仍由同一颗发育种子确定。移除全部早期信号，第四步以后可以重新沉积信号。给 A、B 两份拷贝的芽尖分别设定 −θ、+θ，再按各自的生长参数走完剩下 253 步。两组的前三节、芽的位置、角度和发育随机流相同。以后表现不同，只能来自各自保留的生长参数与这些参数造成的后续发育差异。</p>
+<p>这里用第三步作为切点的理由来自前面的移植结果。要求最早允许的分枝步数大于 3，保证只有一个活动芽，且没有已经发生的分配历史。把前 3 步设成直线和清空信号是专门的反事实干预，不参与任何演化。M 的四格公式不变，这次 A、B 对应给定的左右朝向。</p>
+<a class="figure" title="打开原图" href="../figures/given.png"><img loading="lazy" src="../figures/given.png" alt="相同芽尖角度下的后续生长和新起点比较"></a>
+<p>第一批取主实验中准确率 50%、90% 的 12 对末代，每世界 64 株各用 4 颗新种子。所有个体符合单芽条件。两笔脉冲的间隔为 48 步，光窗垂直。保留自然的两种历史，其第三步角度差的一半平均为 6.96° 和 34.94°。如果切掉早期形态、仅把同一株的两种自然角度装到短直茎上，M 分别为 −0.0014、+0.4722。作为参照，这批发育种子的自然 M 是 +0.0046、+0.4906。</p>
+<div class="table"><table><thead><tr><th>给定的左右角度</th><th class="r">曾在 50% 世界演化</th><th class="r">曾在 90% 世界演化</th><th class="r">配对差及 95% 范围</th></tr></thead><tbody>
+<tr><td>±15°</td><td class="r">+0.0088</td><td class="r">+0.1592</td><td class="r">+0.1504 [0.0806, 0.2149]</td></tr>
+<tr><td>±30°</td><td class="r">+0.0132</td><td class="r">+0.3476</td><td class="r">+0.3344 [0.1846, 0.4681]</td></tr>
+<tr><td>±50°</td><td class="r">+0.0175</td><td class="r">+0.4952</td><td class="r">+0.4777 [0.2718, 0.6684]</td></tr>
+</tbody></table></div>
+<p>再从 12 个未用起点出发，种子为 83111 + 211j，j 从 0 至 11。每个起点在 50%、90% 两种环境中分别演化 500 代，每株另用两颗测试种子。把挑战固定为 ±30°。两组分别为 +0.0102 与 +0.2593，差 +0.2491 [0.1210, 0.3778]，11/12 对方向一致。即使直接供应相同的初始方向，不同演化史也对应不同的利用能力。第二批自然发育时的角度半差仅增加 12.94° [−1.66, 27.00]。关于演化是否普遍增强了最早的信号读出，还需要更多证据。</p>
+<p>再看完全不含得光评分的几何量。对截至第 t 步的第 4 至 t 个端点横坐标求均值，B 减 A 后再除以 2t。第二批 ±30° 试验中，50%、90% 组在第 16 步分别为 0.089 和 0.142，终点为 0.0078 和 0.0591。这个差别在枝条轨迹里也能看到。它衡量方向对生长的持续影响，不能单独量出一种独立的“记忆器官”。</p>
+<p>第二批中，50% 与 90% 组可接收规定朝向的比例分别为 99.61%、97.92%。若提前分枝的个体不满足条件，主表保留该位置并按 0 计入移植效果。自然测量仍覆盖全部。两组并非从同一个已演化种群临时改变环境。它们共享创始种群，在不同的线索准确率下分别经历了 500 代。</p>
+
+<a id="portability"></a>
+<h2 id="section9">一座花园的方向，另一座花园能接着用吗？</h2>
+<p><a href="../index.html#Cmap">点选 12 × 12 移植矩阵</a>。这次，供体先按自己的参数和两种信号次序分别发育，交出第 3 步末的两个芽尖方向。接收者在竖直短茎上接收这两个角度，再按自己的参数长。两个角度是整次转移中唯一与供体有关的输入。两侧都固定比较垂直光窗。</p>
+<p>先在每对同起点世界中交叉。供体和接收者各自都可能来自 50% 组或 90% 组。每颗测试种子做一次非零循环错位，避免把一个位置与自己配对。第一批中的四个 M 如下。</p>
+<div class="table"><table><thead><tr><th>提供方向</th><th class="r">50% 组继续生长</th><th class="r">90% 组继续生长</th></tr></thead><tbody>
+<tr><td>50% 组</td><td class="r">−0.002</td><td class="r">+0.019</td></tr>
+<tr><td>90% 组</td><td class="r">+0.012</td><td class="r">+0.471</td></tr>
+</tbody></table></div>
+<p>以右下角减去两个非对角格，再加左上角，得到交互差 +0.437 [0.242, 0.615]。在这一批里，单独换任一端对平均得光都帮助有限。但交互量也可能受强响应世界集中在同一组影响。</p>
+<p>进一步把每批 12 个起点做全交叉。每个接收者与每个供体有 64 个位置、2 颗种子，分别将位置错开 19、41 格。供体按自然发育取角，接收者另取发育种子。跨起点的 132 个有向组合共享供体和接收者，<strong>独立起点仍只有 12 个</strong>。这次两批跨起点的交互差分别为 +0.260 [0.063, 0.530]、+0.080 [−0.027, 0.250]。因此不能假定这种配合在任何新组合中都很强。</p>
+<a class="figure" title="打开原图" href="../figures/portability.png"><img loading="lazy" src="../figures/portability.png" alt="跨起点移植的全矩阵和重新分组结果"></a>
+<p>上图只看供体与接收者均来自 90% 组的情形。对角格表示同世界不同位置，其他格表示来自独立起点。第一眼看，使用本世界的方向明显好于外来的方向。为什么？</p>
+<p>重新取四颗独立的发育种子，测所有世界的自然 M，用 M&gt;0.2 划分强响应组。这一分组用于事后解释，演化和移植均未用它筛选。先按种子编号排序，再按复测表现排序，深绿色会集中到左上。换成 0.1、0.3、0.5 三个阈值，这批世界的分类都不变。</p>
+<div class="table"><table><thead><tr><th>两端都来自 90% 组</th><th class="r">同一世界</th><th class="r">不同世界</th><th class="r">同一减不同，95% 重抽范围</th></tr></thead><tbody>
+<tr><td>原 12 个世界</td><td class="r">0.472</td><td class="r">0.338</td><td class="r">+0.133 [0.060, 0.177]</td></tr>
+<tr><td>其中 8 个强响应世界</td><td class="r">0.706</td><td class="r">0.698</td><td class="r">+0.008 [−0.005, 0.022]</td></tr>
+<tr><td>另起的 12 个世界</td><td class="r">0.301</td><td class="r">0.171</td><td class="r">+0.131 [0.073, 0.187]</td></tr>
+<tr><td>其中 6 个强响应世界</td><td class="r">0.604</td><td class="r">0.599</td><td class="r">+0.005 [−0.022, 0.031]</td></tr>
+</tbody></table></div>
+<p>第二批 90% 组的 18,432 次计划移植中，756 次至少一端提前取得分枝资格。上表按 0 计入这些位置。若只统计符合条件的移植，六个强响应世界内部和相互间的结果分别为 0.654、0.652。各格先求平均，然后对格等权。两种统计口径给出相似的判断。</p>
+<h3 id="section10">把表面上的本地优势拆开</h3>
+<p>记矩阵元素为 Fᵢⱼ，i 是接收者，j 是供体。任取两个不同世界 i 和 j，比较都用本地和互换方向时的平均差。</p>
+<pre class="math">Dᵢⱼ = (Fᵢᵢ + Fⱼⱼ − Fᵢⱼ − Fⱼᵢ) / 2</pre>
+<p>对所有无序对平均，恰好等于整张矩阵的对角均值减非对角均值。12 个世界共有 66 对。第二批中，36 对为一强一弱。它们平均相差 0.2403，给总差贡献了 +0.1311。其余 15 对强强和 15 对弱弱分别贡献 +0.0010 和 −0.0015。第一批也主要由强弱组合贡献。</p>
+<p>因此，这批结果更支持<strong>强响应世界之间能交换一部分方向信息，跨世界平均的损失主要来自把强弱两类搭在一起</strong>。强世界间的区间仍允许小幅差异，尚不能宣称各套发育规则完全等价。强弱分组用了同一批演化后代，复测时更换了发育种子。分组结果具有描述性。</p>
+<p>区间按起点有放回重抽 5,000 次，成对保留对应的列与行。同一原始起点被抽到多次时，它们之间不算新的跨世界组合。分层表在对应子组内重抽。交互差与表中对角差的脚本使用不同重抽随机流，同一个量的区间末位可能略有变化。</p>
+
+<h2 id="section11">为什么有时短寿命信号更有用？</h2>
+<p>在第一次读数前，两种信号强度差正比于 exp(−(1+d)/λ) [1−exp(−Δ/λ)]。令 a=1+d，对 λ 求导并令其为零，唯一峰值在</p>
+<pre class="math">λ* = Δ / ln(1 + Δ/a)</pre>
+<p>因两端在 λ→0 及 λ→∞ 都趋向零，这个驻点是最大值。d=0，Δ=6 和 48 对应 3.08、12.33 步。这是首次读数的线性差值峰值。β、转向饱和、身体离开信号源、分枝与后期竞争都可能改变实际的最优范围。</p>
+<p>用 8 个强响应世界的终点遗传记录重测，操纵外来信号寿命至 8、12、90 步，M 分别为 0.734、0.736、0.0416。若只改植株内部场的寿命，M 则为 0.709、0.696、0.668。保留所有寿命，把 γ 从 0 调到 0.28，M 从 0.760 降到 0.0085。把发育启动推迟 50 步，M 降至 0.098。这里是把现成的基因组放进不同条件测试，不能据此推论让种群重新演化后的最优值。</p>
+
+<h2 id="section12">能否只记住有用的过去？</h2>
+<p>把研究问题从“一对信号有无预测力”收紧为“同一接收位置还多一对无关信号”。每对的两笔相隔 48 步，强度相同，两对信号在相同格点上相加。无关线索独立打乱。两对同时结束时，正反线索恰好颠倒后的场必定相同。因此任何只依赖该场及同一状态的规则在这两个冲突条件下都无法分辨。我们还让两对的结束时间错开 12 步，分别让新线索或旧线索与光窗有关。共同测试穷举两对次序与未来光的 8 种组合，得到每条通道各自的 M，另一路在各条件等权。无关线索的 M 只衡量它对光量的影响，不代表它真的有预测力。</p>
+<div class="table"><table><thead><tr><th>90% 匹配，按全部世界平均</th><th class="r">从随机种子演化 500 代，有用 M</th><th class="r">由长间隔组后代续跑 200 代，有用 M</th><th class="r">同次续跑，无关 M</th></tr></thead><tbody>
+<tr><td>只有一对信号</td><td class="r">0.307</td><td class="r">0.438</td><td class="r">0</td></tr>
+<tr><td>有用的是较新一对</td><td class="r">0.037</td><td class="r">0.409</td><td class="r">0.041</td></tr>
+<tr><td>两对同时结束</td><td class="r">0.0026</td><td class="r">0.080</td><td class="r">0.080</td></tr>
+<tr><td>有用的是较旧一对</td><td class="r">0.020</td><td class="r">0.052</td><td class="r">0.055</td></tr>
+</tbody></table></div>
+<p>两列起点各 12 个，另外都跑了 50% 匹配组。初次两对叠加时，额外的总量也可能改变饱和与拥挤，不能将其相对单对的全部下降归因于干扰。<strong>相同两对之间交换年龄</strong>能更好地区分时间先后。两对同时结束时，成对响应严格相等。较新线索有用的续跑中，两种 M 的差为 0.368 [0.210, 0.514]。较旧线索有用时差为 −0.003 [−0.017, 0.012]。</p>
+<p>为了区分先天偏好与继续演化的改变，拿入场和 200 代后的遗传记录各用同一批全新发育种子重测。较新线索有用时，有用 M 由 0.395 至 0.417，变化区间 [−0.025, 0.071]。无关 M 从 0.095 降到 0.040，变化区间 [−0.086, −0.026]。差距增量 0.078 [0.011, 0.151]，但期望得光的变化范围跨零。模型原本就给较新的线索更大权重。结果支持这种时间偏好可以被选择进一步加强，未显示任意反转线索相关性后都能选出有用通道。</p>
+<p>另把 ±3° 随机扰动叠加在第一步，12 个重置读出后续跑的 90% 世界，M 从 0.325 变为 0.322。无关角扰动对各格得光的平均绝对影响为 0.032，换一对实际信号为 0.352。两种操作幅度不同，不能把这个比值当成选择性记忆的证明。双线索实验使用等强脉冲，更能检验这种解释。</p>
+
+<h2 id="section13">如果两组必须参加同一场考试</h2>
+<p>各自演化时的匹配率不同。将进过 90% 世界和进过 50% 世界的两组后代都放进同一个环境，收益会怎样？这里再次取同一起点的 12 对世界，每株用相同的四颗新种子。对有用、无关线索的所有组合等权复算，再统一按 90% 或 50% 计算期望得光。下表始终取 90% 演化组减 50% 演化组。</p>
+<div class="table"><table><thead><tr><th>有用线索</th><th class="r">M有用 − M无关 的组间差</th><th class="r">同考 90% 时的得光差及配对区间</th></tr></thead><tbody>
+<tr><td>较新</td><td class="r">+0.3617</td><td class="r">+0.1256 [0.0668, 0.1804]</td></tr>
+<tr><td>同时结束</td><td class="r">0</td><td class="r">−0.0040 [−0.0182, 0.0088]</td></tr>
+<tr><td>较旧</td><td class="r">+0.0176</td><td class="r">+0.0063 [−0.0008, 0.0134]</td></tr>
+</tbody></table></div>
+<p>较新线索有用时，两个 M 之差的组间变化区间为 [0.2004, 0.5074]。再拿同一批后代去无法预测的 50% 环境测试，得光差反转至 −0.0306 [−0.0451, −0.0162]。在这组条件下，利用线索的优势会随预测关系一起消失。</p>
+<p>过去越久的线索越弱。如果有用的恰好是较旧的那一对，一种衰减读数到底还够不够用？<a href="Filter.html">04C+ 的快慢信号实验</a>给出能解和不能解的两个例子。</p>
+
+<a id="duo"></a>
+<h2 id="section14">两株共用一扇窗，预测对了能多拿到谁的光？</h2>
+<p><a href="../index.html#Cduo">打开两株共窗</a>。绿色是被干预的一株，橙色是保持原样的邻株。先看「两种来源」，然后点「整窗易手」和「个体赢，合计少」。最下方的光带按光束的横坐标从左排到右。每束光可能落到焦点株、邻株或地面。切换 192 与 256 步后，上方的光带和计数会跟着变，底下的均值保持不动。</p>
+<a class="figure" title="打开原图" href="../figures/shared.png"><img loading="lazy" src="../figures/shared.png" alt="同一邻株与不同历史下的两株共窗测试"></a>
+<p>前面的 04C 独享光窗，04D 里邻株挡光，但它还同时改变了光窗、年龄与更新方式。我们在完成四岛实验后又做了一个介于两者之间的世界。只加一株邻居，其余尽量保留 04C 的条件。</p>
+<h3 id="section15">把今天挡住的光和五百代的选择分开</h3>
+<p>一代 64 株，两株一间，共 32 间。两株在窗中心的 −11 和 +11，每代重新随机分配位置。每间一扇窗，开左边的 [−80,−10] 或右边的 [10,80]。每代左右各 16 间。每侧窗内，分别给两个站位独立打乱早期信号。它们各自以 p 的概率预示正确方向。沿用十参数模型、48 步时差、垂直光和 256 步的生长预算。每 5 代精确配平匹配频率，无跨株信号交换。</p>
+<ul>
+<li>独立组让光线分别照亮每株，另一株完全透明。</li>
+<li>共享组按实际高度遮光。每束光只给首先接到的植物，同高平分。两个组都在第 192 和 256 步计分后取均值，64 株一起争取下一代位置。</li>
+</ul>
+<p>两种选择规则各配 50% 和 90% 两种正确率。同一组四个世界从相同种群出发，共用站位、发育与抽样随机流，分别演化 500 代。两批各有 12 个新起点，合计 96 个世界。第一批后决定追加第二批。下文用 24 个完整起点配对重抽 5,000 次。只比较同一准确率时，站位、光窗和早期信号任务均保持相同。这里的独立组也有站位偏移，与主实验单株位于正中央有所区别。</p>
+<p>共同测试时每一株重新发育四次。每次在左、右两个站位各测一遍。对每一侧光窗，枚举焦点株与邻株各自的两种历史。同一邻株、同一侧光窗下，把焦点株从错配换成匹配。另对同一批枝条再计算一次邻株透明时的得光。默认按邻株正确率 q=90% 加权，左右窗等权。</p>
+<p>共同邻株从前述第二批定角试验的 12 个 90% 世界中抽取。邻株随测试位置与复测编号变动，对全部演化组保持一致。这里关心的是换到这组固定邻居后还能否利用线索。另做本群邻株测试，把当代种群的 64 个位置分别错开 7、19、33、52 格来配对。后者更接近原来的环境，邻株也随演化组而变。</p>
+<div class="table"><table><thead><tr><th>演化时光窗</th><th class="r">演化时准确率</th><th class="r">测试时移除邻株 M</th><th class="r">共享 M</th><th class="r">两株合计变化</th><th class="r">邻株少拿</th><th class="r">焦点株期望得光</th></tr></thead><tbody>
+<tr><td>独立</td><td class="r">50%</td><td class="r">+0.0064</td><td class="r">−0.0064</td><td class="r">+0.0022</td><td class="r">−0.0086</td><td class="r">0.3329</td></tr>
+<tr><td>共享</td><td class="r">50%</td><td class="r">+0.0119</td><td class="r">+0.0021</td><td class="r">+0.0052</td><td class="r">−0.0030</td><td class="r">0.3767</td></tr>
+<tr><td>独立</td><td class="r">90%</td><td class="r">+0.2910</td><td class="r">+0.2002</td><td class="r">+0.1184</td><td class="r">+0.0819</td><td class="r">0.4048</td></tr>
+<tr><td>共享</td><td class="r">90%</td><td class="r">+0.2775</td><td class="r">+0.2031</td><td class="r">+0.1136</td><td class="r">+0.0895</td><td class="r">0.4150</td></tr>
+</tbody></table></div>
+<p>M 始终是匹配减错配，期望得光按焦点株在测试时 90% 匹配折算。共享演化组在可靠线索和无预测力线索下的共享 M 差为 +0.2009 [0.1174, 0.2877]。第一、二批分别为 +0.1976 和 +0.2043。<strong>在有遮挡的环境里，仍能演化出利用早期信号的能力。</strong> 同一考试下，期望得光差为 +0.0383 [0.0079, 0.0712]，其中 15/24 组高于零。</p>
+<p>当前是否被遮挡是另一个问题。取共享演化 90% 组，打开遮挡会使 M 从 0.2775 降到 0.2031，减少 0.0744 [0.0495, 0.0990]。但让遮挡贯穿五百代，能不能增强或阻碍这种能力的演化？两个 90% 组在共同遮挡下的 M 只差 +0.0028 [−0.1112, 0.1143]。扣除 50% 组的差以后，交互差为 −0.0057 [−0.1196, 0.1053]。数据仍允许有正负两个方向的影响。</p>
+<p>沿用 M&gt;0.2 的探索性界线。两个 90% 组各有 11/24 个世界越过界线，只有 6 个起点在两种选择规则下都越过。这说明相近的均值可以包含不同的演化轨迹。</p>
+<a class="figure" title="打开原图" href="../figures/duo.png"><img loading="lazy" src="../figures/duo.png" alt="两个演化处理与两种得光来源"></a>
+<h3 id="section16">一株多拿到的光，是否让两株合计截到更多？</h3>
+<p>令 F、N、G 分别为焦点株、邻株和地面得到的光量，每一扇窗归一成 1。令 Δ 表示固定未来光窗和邻株，改变焦点株的历史后，匹配减错配。每个案例都满足以下恒等式。</p>
+<pre class="math">F + N + G = 1
+ΔF = Δ(F + N) − ΔN = −ΔG − ΔN</pre>
+<p>第一项是两株合计多拦下的光。第二项是邻株少拿的光。两项都是净变化，可以为负。取共享演化 90% 组，平均的 0.2031 可拆成两株合计增加 0.1136 [0.0698, 0.1590]，邻株少拿 0.0895 [0.0503, 0.1304]。换成本群邻株重测，M 为 0.1779，分成 0.1005 和 0.0774。</p>
+<p>再让邻株得到的线索更可靠，从 q=50% 到 q=90%。保持参数与两种潜在分枝轨迹，改变邻株历史的测试权重。共同邻株下，焦点株的 M 从 0.2213 降至 0.2031，24 组都下降。两株合计增加的部分变小了 0.0388 [0.0239, 0.0538]，邻株少拿的部分却变大了 0.0206 [0.0116, 0.0302]。<strong>邻株也知道光从哪来时，焦点株多拿的光中有更大一部分来自重新分配。</strong> 这个数值是在一套指定邻居中的条件差异。</p>
+<p>三个可点案例都从完整列表中挑选。第 214446 号第 55 株两部分都有。136943 号第 24 株的极端案例里，整扇窗从橙株换到绿株，合计光量完全没变。138912 号第 54 株自身多得 0.057，两株合计反降 0.036。这三个都指定单侧光、一次发育和一位邻株，并未对两侧作平均。在 12,288 次两侧平均、q=90% 的共享演化高预测组共同测试中，只有 11 次同时达到焦点株增量大于 0.05 且合计增量小于 −0.02。这里保留两种站位与重复测量，不能当作一万多个独立世界。</p>
+<p><a href="D.html">四岛实验</a></p><footer><a href="../Guide.html">研究故事</a>　<a href="../notes/C.html">记忆与干预</a>　　<a href="../index.html#C">交互实验 ↗</a></footer></article></main><script>const vids=[...document.querySelectorAll("video")];for(const v of vids){v.addEventListener("play",()=>{for(const m of vids)if(m!==v)m.pause()});v.closest("details").addEventListener("toggle",e=>{if(!e.target.open)v.pause()})}for(const watch of document.querySelectorAll("#watch,#watchThree"))watch.onclick=()=>{const elem=document.querySelector(watch.hash);elem.open=true;elem.querySelector("video").play().catch(()=>{})};const links=[...document.querySelectorAll("aside a")];function active(){let best=-1;links.forEach((e,i)=>{if(document.querySelector(e.hash).getBoundingClientRect().top<=125)best=i});links.forEach((e,i)=>e.classList.toggle("on",i===best))}window.addEventListener("scroll",active,{passive:true});active();</script></body></html>

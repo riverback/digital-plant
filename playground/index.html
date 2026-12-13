@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>植形志 · Digital Plant</title>
+<style>
+*{box-sizing:border-box}
+:root{--dark:#193e32;--line:#d7dace;--muted:#626e60;--paper:#faf9f2;--soft:#efefe5;--accent:#37663f}
+html{background:#f7f6ed;color:var(--dark);font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px}
+body{margin:0}
+.wrap{max-width:1660px;margin:auto;width:92%}
+header{border-bottom:1px solid var(--line)}
+.nav,.lead,.controls,.toggle,.brand,button,.transport,.subhead,.seed,footer{display:flex;align-items:center}
+.nav{height:68px;gap:19px}
+.brand{font:600 24px Georgia,serif;gap:10px;letter-spacing:-1px}
+.brand svg{height:32px;width:32px;color:#205438}
+.tag{border-left:1px solid #b8c2af;padding-left:18px;color:#526957;letter-spacing:.13em;font:13px "Microsoft YaHei",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;background:var(--paper);border:1px solid #cdd1c4;border-radius:7px;padding:0 15px;min-height:37px;justify-content:center;gap:8px;white-space:nowrap;font-size:13px;font-weight:500}
+button:hover,select:hover{background:#ecefe1;border-color:#93a691}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ab6936;outline-offset:3px}
+button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#download{margin-left:auto;background:transparent}
+#download:hover{background:#eaeddf}
+.lead{margin:30px 0 22px;align-items:flex-end;justify-content:space-between;gap:12px}
+h1,h2{font-family:"Songti SC",SimSun,serif;margin:0;letter-spacing:.04em}
+h1{font-size:42px;line-height:1.24;display:flex;align-items:center;gap:22px}
+h1 span{font:17px "Microsoft YaHei",sans-serif;color:#526354;letter-spacing:.08em}
+.kicker,.mini,.latin,.num{font:600 11px/1.4 'Consolas',monospace;letter-spacing:.14em;color:#6f7f69}
+.kicker{margin-bottom:8px}
+.controls{gap:12px;margin-bottom:4px}
+.toggle{background:#e9ebdf;border-radius:7px;padding:3px}
+.toggle button{min-height:31px;border:0;background:transparent;color:#516651}
+.toggle button[aria-pressed=true]{background:#fffef8;color:var(--dark);box-shadow:0 1px 3px #182e1c24}
+#garden{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fffef8;border:1px solid #ced4c5;border-radius:14px 14px 0 0;overflow:hidden}
+.specimen{position:relative;display:flex;flex-direction:column;gap:0;padding:0 0 19px;border:0;border-radius:0;min-width:0;background:transparent;transition:background .2s;box-shadow:inset 1px 0 var(--line)}
+.specimen:first-child{box-shadow:none}
+.specimen:hover{background:#f6f5ea}
+.specimen[aria-pressed=true]{background:linear-gradient(180deg,#ecf1e4,#f4f6eb);box-shadow:inset 0 3px var(--tone),inset 1px 0 #d4dbc9}
+.specimen:focus-visible{outline-offset:-4px}
+.specimen>.top{display:flex;justify-content:space-between;width:100%;padding:18px 18px 0;align-items:center;line-height:1;color:var(--tone)}
+.num{font:italic 17px Georgia,serif;color:inherit;letter-spacing:.03em}
+.indicator{width:9px;height:9px;outline:1px solid #cbd2c3;outline-offset:3px;border-radius:50%;margin-right:3px}
+.specimen[aria-pressed=true] .indicator{background:var(--tone);outline-color:var(--tone)}
+.specimen canvas{display:block;width:100%;height:clamp(255px,34vh,420px);margin:4px auto 14px}
+.specimen .title{font:600 23px "Songti SC",SimSun,serif;color:#1b3a2c;letter-spacing:.08em}
+.rule{font-size:13px;color:#566658;margin-top:7px;font-weight:400}
+.transport{background:#fdfdf7;border:1px solid #ced4c5;border-top:0;border-radius:0 0 14px 14px;gap:14px;padding:16px 22px}
+.solid,.solid:hover{background:#1f503c;color:white;border-color:#1f503c;min-width:100px}
+.solid:hover{background:#33634a}
+#step{padding:0 9px;background:none;border:0}
+.track{flex:1;display:flex;min-width:24px}
+input[type=range]{--fill:100%;width:100%;margin:0;appearance:none;background:transparent;height:22px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:5px;background:linear-gradient(to right,var(--track,#34654c) var(--fill),#dfe3d7 var(--fill))}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:#fffef8;border:2px solid var(--track,#34654c);height:14px;width:14px;margin-top:-5px;border-radius:50%;box-shadow:0 1px 3px #19352220}
+input[type=range]::-moz-range-track{height:4px;background:#cfd7cb}
+input[type=range]::-moz-range-progress{background:var(--track,#34654c)}
+.age{white-space:nowrap;color:#586857;font-variant-numeric:tabular-nums;font-size:13px}
+.age b{font:600 16px Consolas,monospace;color:#204e38}
+select{padding:0 6px 0 11px;min-height:31px;font-size:13px}
+.inspector{display:grid;grid-template-columns:1.32fr 1fr 1fr;gap:0;margin:22px 0 20px;border:1px solid var(--line);background:#fdfcf5;border-radius:14px;padding:23px 0}
+.inspector>div{padding:0 26px}
+.inspector>div+div{border-left:1px solid var(--line)}
+.mini,#formula{color:var(--accent)}
+h2{font-size:25px;margin-top:6px}
+.intro p{margin:8px 0 10px;font-size:13px;line-height:1.78;color:#516050}
+#formula{font:12px/1.6 Consolas,"Microsoft YaHei",monospace}
+.subhead{justify-content:space-between;margin-bottom:14px}
+.subhead strong{font-size:15px}
+.quiet{border:0;min-height:24px;padding:0;background:none;font-size:12px;color:#526f5d;text-decoration:underline;text-underline-offset:3px}
+.slider{margin-top:9px;--track:var(--accent)}
+.slider label{display:flex;justify-content:space-between;font-size:13px}
+output{font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{display:flex;flex-direction:column;gap:3px}
+.metric small,.seed,.aux{font-size:12px;color:var(--muted)}
+.metric b{font:normal 32px Georgia,serif;font-variant-numeric:tabular-nums}
+.seed{gap:8px;padding-top:16px;margin-top:16px;border-top:1px solid #e2e4d9;flex-wrap:wrap}
+.seed input{width:80px;min-width:58px;flex:1;background:#fffef8;border:1px solid var(--line);border-radius:5px;padding:5px}
+.seed button{min-height:29px;padding:0 10px;font-size:12px}
+#aux{font-size:12px;color:#586953;line-height:1.6;min-height:10px}
+#aux label{display:flex;align-items:center}
+#aux input[type=checkbox]{accent-color:var(--accent)}
+footer{justify-content:space-between;font-size:12px;color:#677363;margin:0 0 24px}
+@media(max-width:1050px){
+ .wrap{width:95%}.inspector>div{padding:0 16px}h1{font-size:35px}h1 span{font-size:15px}
+ .specimen canvas{height:255px}.rule{font-size:12px}
+}
+@media(max-width:800px){
+ .nav{height:60px}.wrap{width:93%}.lead{align-items:start;flex-direction:column;margin:22px 0 13px}.controls{width:100%;justify-content:space-between}
+ .inspector{grid-template-columns:1fr 1fr}.intro{grid-column:1/-1;padding-bottom:20px!important}
+ .inspector>div.knobs{border:0}
+ #garden{grid-template-columns:repeat(5,minmax(190px,1fr));overflow-x:auto;scroll-snap-type:x proximity}
+ .specimen{scroll-snap-align:start}.transport{gap:8px;padding:12px}.tag{display:none}
+ .solid{min-width:70px;padding:0 10px}.transport #step{padding:0 4px}footer{flex-direction:column;gap:6px}
+}
+@media(max-width:530px){
+ .brand{font-size:21px}.kicker{font-size:10px}.nav{gap:8px}
+ .inspector{display:block;margin:14px 0}.inspector>div+div{border:0}
+ .read{margin-top:19px}.age{font-size:12px}.transport{flex-wrap:wrap}
+ .track{order:5;flex:1 0 100%}.age{margin-left:auto}h1{gap:14px}h1 span{font-size:14px}
+ #garden{grid-template-columns:repeat(5,minmax(47%,1fr))}
+ .specimen canvas{height:226px}.specimen .title{font-size:20px}
+}
+.compare{background:#fffef8;border:1px solid var(--line);padding:20px 24px;border-radius:14px;margin-bottom:20px}
+#sweep{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow-x:auto}
+.example{min-width:0;display:block;background:none;border:0;border-radius:5px;padding:6px 0 12px}
+.example:hover,.example[aria-pressed=true]{background:#eff2e6}
+.example canvas{display:block;width:100%;height:200px}
+.example span{display:block;font-size:12px;margin-top:4px;color:#5e725e}
+.example b{font-weight:600;color:var(--accent)}
+#compareNote{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center}
+@media(max-width:800px){#sweep{grid-template-columns:repeat(5,minmax(152px,1fr))}.compare{padding:14px}.compare .subhead strong{font-size:13px}.example canvas{height:175px}}
+
+
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="logo" viewBox="0 0 36 36"><path d="M17 33C19 19 18 14 12 6M18 27Q19 15 30 10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 20Q0 20 3 2Q20 4 17 20M21 24Q19 8 34 7Q35 24 21 24" fill="currentColor"/><path d="M17 20L7 8M21 24L30 13" stroke="#f9f8ed" stroke-width="1.2"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3 L21 12 L6 21Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="replay" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+ <symbol id="shuffle-icon" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-4-4 4 4-4 4M3 18h2q3 0 5-4m4-6q1-2 4-2h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 5l8 7-8 7m12-14v14"/></symbol>
+</svg>
+<link rel="icon" href="../assets/sprout.svg"><link rel="stylesheet" href="../assets/lab.css"><div class="dp-back"><a href="../">← Digital Plant</a><a href="../#labs">所有实验</a></div><header><div class="wrap nav">
+ <div class="brand"><svg><use href="#logo"/></svg>Digital Plant</div>
+ <span class="tag">形态发生实验室</span>
+ <button id="download"><svg><use href="#save"/></svg>保存图版</button>
+</div></header>
+<main class="wrap">
+ <div class="lead">
+  <div><div class="kicker">EXPERIMENT &nbsp; 01 &nbsp; / &nbsp; 2D MORPHOGENESIS</div>
+  <h1>植形志 <span>五种规则的生长实验</span></h1></div>
+  <div class="controls">
+   <div class="toggle" aria-label="显示样式"><button id="botany" aria-pressed="true">植株</button><button id="bare" aria-pressed="false">骨架</button></div>
+   <button id="shuffle"><svg><use href="#shuffle-icon"/></svg>换一批种子</button>
+  </div>
+ </div>
+ <section id="garden" aria-label="选择植物查看规则"></section>
+ <div class="transport">
+   <button id="playback" class="solid"></button>
+   <button id="step" aria-label="前进一代" title="前进一代"><svg><use href="#arrow"/></svg></button>
+   <div class="track"><input type="range" min="0" max="36" value="36" step="1" id="time" aria-label="生长代数"></div>
+   <div class="age">第 <b id="now">36</b> / 36 代</div>
+   <select id="speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+ </div>
+ <section class="inspector">
+   <div class="intro"><div class="mini" id="number"></div><h2 id="name"></h2><p id="note"></p><div id="formula"></div></div>
+   <div class="knobs">
+    <div class="subhead"><strong>生长参数</strong><button class="quiet" id="reset">恢复默认</button></div>
+    <div id="params"></div>
+    <div id="aux"></div>
+   </div>
+   <div class="read">
+    <div class="subhead"><strong>当前结构</strong><button id="csv" class="quiet">导出 CSV</button></div>
+    <div id="metrics"></div>
+    <div class="seed"><label for="seed">随机种子</label><input id="seed" type="number" min="1" max="999999" value="127" step="1"><button id="apply">应用</button></div>
+   </div>
+ </section>
+ <section class="compare">
+  <div class="subhead"><strong>同一颗种子 · 单参数对照</strong><select id="vary" aria-label="选择对照参数"></select></div>
+  <div id="sweep"></div>
+  <p id="compareNote"></p>
+ </section>
+ <footer><span>点选植株调整规则 · 各株独立取景 · 造型与配色为示意</span><span>生成模型实验 &nbsp; / &nbsp; 非真实物种</span></footer>
+</main>
+<script>
+/* Digital Plant | planar development, x right, y up. Degrees from vertical.
+ * Active tips are modules, immutable internodes form a parent-linked graph.
+ * Each generation reads the old frontier and replaces it in parallel.
+ */
+(function(root){
+'use strict';
+const N=36, D=Math.PI/180, clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
+function random(seed){
+  let s=1+Math.abs(Math.trunc(seed))%2147483646;
+  return ()=>{s=s*48271%2147483647;return s/2147483647};
+}
+const species=[
+ {name:'羽叶蕨',rule:'参数化 L-system',latin:'Parametric',color:'#37663f',
+  note:'主轴每长一节，就在两侧写入一对羽轴。羽轴还能逐节长出小羽片，越靠近顶端，允许重写的次数越少。',
+  formula:'主芽(n) → 节 [左羽芽(k)] [右羽芽(k)] 主芽(n+1)',
+  params:[['羽轴夹角',52,22,83,'°'],['羽轴节数',8,3,12,' 节']]},
+ {name:'朱果木',rule:'上下文敏感 L-system',latin:'Context-sensitive',color:'#aa492e',
+  note:'每个芽在分叉前查看附近的其他芽。拥挤处只延伸一枝并朝空处偏转，孤立的芽可分成两枝。红点标出完成生长的枝端。',
+  formula:'待分枝芽 → 邻域拥挤 ? 单芽 : [左芽] [右芽]',
+  params:[['邻域半径',26,0,65,''],['分枝夹角',29,12,52,'°']]},
+ {name:'逐光藤',rule:'开放式 L-system',latin:'Open system',color:'#6963a6',
+  note:'每次产生新节时，芽读取外部光源的位置，把向光偏转、向上偏好和自身摆动叠加。试着把光源水平位置从右边移到左边，再从头播放。',
+  formula:'方向增量 = 向光偏差 × 增益 + 摆动 − 回正项',
+  params:[['向光增益',36,0,90,'%'],['摆动幅度',19,0,38,'°']]},
+ {name:'金星伞',rule:'信号场驱动',latin:'Signal field',color:'#ae7109',
+  note:'生长点把信号留在二维网格上。信号随时间扩散和衰减，芽偏向低信号一侧，局部信号过高会阻止新分叉。打开信号图可以看见痕迹。',
+  formula:'下一代信号 = 衰减 × 邻域扩散 + 活跃芽沉积',
+  params:[['信号保留',83,15,98,'%'],['分枝阈值',35,5,100,'']]},
+ {name:'绯穗草',rule:'资源分配驱动',latin:'Resource allocation',color:'#9c4358',
+  note:'每一代所有芽共享有限供给。较高、级次较低的芽有优先权。分到的资源存入芽内，攒够一份才长出一节。连续几代积累不足的芽也保留。',
+  formula:'芽的收入 = 总供给 × 自身权重 / 所有芽的权重和',
+  params:[['每代供给',6,1,16,' 份'],['顶端优势',58,0,100,'%']]}
+];
+const W=88,H=92,C=5;
+function simulate(kind,seed=127,params=species[kind].params.map(p=>p[1]),sun={x:90,y:320},context={turn:true,block:true}){
+ const [a,b]=params, edges=[],marks=[],stats=[],fields=[],active=[],rng=random(seed*83+13337*kind+18);
+ const ink=random(seed*113+522);
+ const noise=(x=1)=>x*(rng()*2-1), swing=noise(.52),phase=rng()*6.28;
+ let tips=[{x:0,y:0,angle:[-12+noise(9),noise(7),noise(6),noise(4),noise(4)][kind],rank:0,n:0,parent:-1,side:1,limit:36,credit:0,weight:1,life:0}];
+ let grid=new Float32Array(W*H), forks=0,blocked=0,spent=0,received=0;
+ const idx=(x,y)=>clamp(44+Math.round(x/C),1,W-2)+W*clamp(3+Math.round(y/C),1,H-2);
+ function diffuse(){
+   let next=new Float32Array(grid.length);
+   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+     const i=x+y*W;
+     next[i]=a/100*(.42*grid[i]+.145*(grid[i-1]+grid[i+1]+grid[i+W]+grid[i-W]));
+   }
+   for(const t of tips)next[idx(t.x,t.y)]+=100;
+   grid=next;fields.push(grid);
+ }
+ function record(g){
+   active.push(tips.map(t=>[t.x,t.y,t.credit]));
+   stats.push({generation:g,segments:edges.length,tips:tips.length,forks,blocked,spent,received});
+ }
+ record(0);
+ for(let g=1;g<=N;g++){
+  const fresh=[];
+  if(kind===3)diffuse();
+  let weights,total;
+  if(kind===4){
+    weights=tips.map(t=>t.weight*Math.exp((b/100)*(t.y/125-.7*t.rank)));
+    total=weights.reduce((x,y)=>x+y,0);
+    if(tips.length)received+=a;
+  }
+  for(let j=0;j<tips.length;j++){
+    const t=tips[j],{rank:r,n,side:s}=t;
+    function step(angle,length,width){
+      const x=t.x+length*Math.sin(angle*D), y=t.y+length*Math.cos(angle*D);
+      const e={id:edges.length,parent:t.parent,x0:t.x,y0:t.y,x,y,angle,width,g,rank:r};
+      edges.push(e);return {...t,x,y,n:n+1,angle,parent:e.id,life:t.life+1};
+    }
+    function sprout(p,change={}){fresh.push({...p,...change})}
+    function mark(p,type,angle,size,delay=0){
+      marks.push({x:p.x,y:p.y,type,angle,size,g:g+delay,id:p.parent,v:ink()});
+    }
+    function split(p,changes){
+      forks+=changes.length>1?1:0;
+      for(const c of changes)sprout(p,c);
+    }
+    if(kind===0){
+      if(!r){
+        const angle=t.angle+1.03+.95*swing+noise(2.5);
+        const p=step(angle,9.2+noise(.65),2.9-.061*n);
+        const u=(n-3)/33;
+        if(n>=4 && n<34){
+          const k=Math.max(1,Math.round(b*Math.pow(Math.sin(Math.PI*Math.pow(u,.69)),.82)));
+          for(const side of [-1,1]){
+            sprout(p,{rank:1,side,n:0,limit:k,angle:angle+side*(a+10-21*u+noise(5))});
+          }
+          forks++;
+        }
+        if(g<N)sprout(p);
+        if(n>=32)mark(p,'pin',angle+noise(14),14-(n-32));
+      }else{
+        const angle=t.angle-s*(1.8+noise(2.4));
+        const p=step(angle,9.6+noise(.6),1.2-.55*n/t.limit);
+        const size=(11+noise(2))*(1-.34*n/t.limit);
+        for(const side of [-1,1]) mark(p,'pin',angle+side*(44+noise(9)),size);
+        if(n+1<t.limit)sprout(p);
+        else mark(p,'pin',angle,size*1.12);
+      }
+    }else if(kind===1){
+      let close=0,push=0;
+      for(const q of tips){
+        if(q===t)continue;
+        let dx=t.x-q.x,dy=t.y-q.y,dist=Math.hypot(dx,dy);
+        if(dist<a && dist>0){close++;push+=dx/dist*(1-dist/a)}
+      }
+      const angle=clamp(t.angle*.965+noise(7)+(context.turn?clamp(26*push,-19,19):0),-108,108);
+      const p=step(angle,(10.2-r*.71)*(1+noise(.125)),Math.max(.65,4.1-.10*g-.21*r));
+      if(g>7 && rng()<.76)mark(p,'oval',angle+(n%2?1:-1)*(52+noise(28)),10+noise(3));
+      const due=n+1>=t.limit || (!r&&g===7);
+      if(g>=N || (g>24 && due && rng()<.37)){
+        mark(p,'fruit',angle,4.1+noise(1));continue;
+      }
+      if(!due){sprout(p);continue}
+      if(context.block&&close){
+        blocked++;sprout(p,{limit:2,n:0,angle:angle+noise(11)});
+      }else{
+        split(p,[-1,1].map(side=>({n:0,rank:r+1,side,limit:4+Math.floor(3*rng()),angle:angle+side*(b+noise(10))})));
+      }
+    }else if(kind===2){
+      const sunAngle=Math.atan2(sun.x-t.x,sun.y-t.y)/D;
+      const aim=clamp(sunAngle-t.angle,-46,46)*a/100;
+      const wave=b*Math.sin(n*.73+phase+r*2.7+s);
+      const angle=clamp(t.angle*.83+aim+wave+noise(4)+(r&&n<4?s*9:0),-99,99);
+      const p=step(angle,(r?8:10.4)+noise(.8),r?1.15:2.55-.034*g);
+      if(n%3===1 && g>2)mark(p,'heart',angle+(n%2?1:-1)*(71+noise(16)),(r?15:23)+noise(4));
+      if(!r && n>=4 && n%5===4 && n<30){
+        const side=n%2?-1:1;
+        split(p,[{}, {n:0,rank:1,side,limit:7+Math.floor(6*rng()),angle:side*75+angle*.4}]);
+      }else if(n+1<t.limit && g<N)sprout(p);
+      else mark(p,'iris',angle+noise(28),17+noise(3));
+      if(r && n===4)mark(p,'curl',angle+s*76,11);
+    }else if(kind===3){
+      const i=idx(t.x,t.y);
+      const read=ang=>grid[idx(t.x+9*Math.sin(ang*D),t.y+9*Math.cos(ang*D))];
+      const L=read(t.angle-58),R=read(t.angle+58),turn=clamp((L-R)*2,-20,20);
+      const angle=clamp(t.angle*.90+turn+noise(5),-84,84);
+      const p=step(angle,(10-r*.87)+noise(.84),Math.max(.7,2.25-.42*r-.019*g));
+      if(n%4===2 && g<26)mark(p,'frill',angle+(n%2===0&&n%8===2?1:-1)*(48+noise(15)),25-r*4+noise(3));
+      if(n+1>=t.limit || g===N){
+        mark(p,'umbel',angle,17+noise(4));continue;
+      }
+      if(g>=5 && r<3 && n%5===4 && g<=26){
+        const side=L<R?-1:L>R?1:(n%2?1:-1);
+        const crowd=.20*grid[i]+.7*(L+R)+.35*grid[idx(t.x,t.y-10)];
+        if(crowd<b){
+          split(p,[{}, {n:0,rank:r+1,side,limit:Math.min(34-g,10+Math.floor(rng()*12)),angle:side*(55+noise(16))+angle*.7}]);
+        }else{blocked++;sprout(p)}
+      }else sprout(p);
+    }else{
+      const credit=t.credit+a*weights[j]/total;
+      if(credit<1){sprout(t,{credit});continue}
+      spent++;
+      const angle=t.angle*(n<4?.98:.81)+noise(4)+s*(r&&n<3?3:0);
+      const p=step(angle,9.3-r*.65+noise(.65),Math.max(.82,2.8-.61*r-.037*n));
+      p.credit=credit-1;
+      if(n>=2 && n%2===0)for(const side of [-1,1])mark(p,'spear',angle+side*(53+noise(13)),(r?14:23)+noise(4));
+      if(n+1>=t.limit){
+        mark(p,'spike',angle,(r?35:46)+noise(5));continue;
+      }
+      if(r<2 && n%5===4 && n<23){
+        const side=n%2===0?-1:1;
+        split(p,[{credit:p.credit*.62},{n:0,rank:r+1,side,angle:angle*.5+side*(58+noise(9)),limit:r?8+Math.floor(6*rng()):15+Math.floor(7*rng()),credit:p.credit*.38,weight:.75+noise(.23)}]);
+      }else sprout(p);
+    }
+  }
+  tips=fresh;
+  record(g);
+ }
+ return {kind,seed,params:[a,b],sun:{...sun},context:{...context},edges,marks,stats,active,fields};
+}
+const api={simulate,species,N,D,random,clamp,W,H,C};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Garden=api;
+})(globalThis);
+
+
+</script><script>
+/* Botanical interpretation. No geometry is fed back into the simulation. */
+(function(){
+'use strict';
+const {N,D,random,clamp,W,H,C}=Garden;
+const palettes=[
+ ['#294e35','#3d754c','#739448','#9cab4d','#234c32'],
+ ['#394d3b','#527555','#7a935a','#b3ac5c','#603f2d'],
+ ['#245443','#457b56','#7d994f','#9dab61','#355f3b'],
+ ['#375746','#517861','#91a35b','#a0a35d','#536844'],
+ ['#304d35','#537749','#879c49','#b1ac5e','#45613c']
+];
+function layout(plant,w,h,uniform=false){
+ let x0=-8,x1=8,y0=0,y1=1;
+ function include(x,y,r=1){
+   x0=Math.min(x0,x-r);x1=Math.max(x1,x+r);y0=Math.min(y0,y-r);y1=Math.max(y1,y+r)
+ }
+ for(const p of plant.edges)include(p.x,p.y);
+ for(const m of plant.marks)include(m.x,m.y,m.size*(m.type==='umbel'?1.35:1.05));
+ let s=Math.min((w-16)/(x1-x0),(h-14)/(y1-y0));
+ if(uniform)s=Math.min(s,(w-16)/405,(h-14)/400);
+ return {x:w/2-(x0+x1)/2*s,y:h-6+y0*s,s};
+}
+function render(ctx,p,time,w,h,opt={}){
+ const {x,y,s}=opt.align||layout(p,w,h,opt.uniform);
+ const ink=palettes[p.kind],twig=ink[4],end=clamp(time,0,N);
+ const frac=g=>clamp(end-g+1,0,1);
+ const angle=v=>v*D;
+ const c=ctx;
+ function line(x0,y0,x1,y1,width,color){
+   c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();
+ }
+ function oval(x,y,rx,ry,fill,rot=0){
+   c.beginPath();c.ellipse(x,y,rx,ry,rot,0,Math.PI*2);c.fillStyle=fill;c.fill()
+ }
+ c.save();c.translate(x,y);c.scale(s,s);c.lineCap='round';c.lineJoin='round';
+ if(opt.field&&p.kind===3&&time>0){
+   const grid=p.fields[Math.min(N-1,Math.ceil(time)-1)];
+   for(let k=0;k<grid.length;k++){
+     if(grid[k]<.65)continue;
+     c.fillStyle='rgba(218,133,19,'+Math.min(.64,grid[k]/105)+')';
+     c.fillRect((k%W-44.5)*C,(2.5-Math.floor(k/W))*C,C+.2,C+.2);
+   }
+ }
+ const thickness=p.edges.map(()=>0);
+ for(let i=p.edges.length-1;i>=0;i--){
+   const q=p.edges[i];if(q.g>end+1)continue;
+   thickness[i]+=frac(q.g);
+   if(q.parent>=0)thickness[q.parent]+=thickness[i]
+ }
+ for(const q of p.edges){
+   const f=frac(q.g);if(!f)continue;
+   let width=opt.skeleton?Math.max(.95/s,.28*q.width):Math.max(.62/s,q.width*(.55+.45*Math.min(1,(end-q.g+1)/5))+.05*Math.sqrt(thickness[q.id]));
+   let vx=q.x0+f*(q.x-q.x0),vy=q.y0+f*(q.y-q.y0);
+   line(q.x0,-q.y0,vx,-vy,width,opt.skeleton?'#355e50':q.rank>0&&p.kind!==1?ink[1]:twig);
+   if(width>2&&!opt.skeleton)line(q.x0-.35,-q.y0,vx-.35,-vy,width*.21,'#e9d59166');
+ }
+ function leaf(len,width,green,heart=false){
+   c.fillStyle=green;
+   c.beginPath();c.moveTo(0,0);
+   if(heart)c.bezierCurveTo(-width*1.8,len*.33,-width*1.25,-len*.54,0,-len);
+   else c.bezierCurveTo(-width*.68,-len*.23,-width*1.16,-len*.61,0,-len);
+   c.bezierCurveTo(width*.63,-len*.53,width*1.38,-len*.24,0,0);c.fill();
+   c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-.07*len,-len*.4,0,-len);
+   if(heart)c.bezierCurveTo(width*1.15,-len*.16,width*1.58,len*.35,0,0);
+   else c.bezierCurveTo(width*.68,-len*.63,width*1.24,-len*.26,0,0);
+   c.fillStyle='#c6cf6e5e';c.fill();
+   if(len>9){
+    line(0,0,0,-len*.88,.41,'#eee3a894');
+    if(heart||width>5)for(let i=1;i<4;i++)for(let k of [-1,1])
+     line(0,-len*(i*.16-.08),width*k*(.87-i*.11),-len*(.13+i*.16),.34,'#e3edb87d')
+   }
+ }
+ for(const m of p.marks){
+   let f=clamp((end-m.g+.33)/Math.min(1.3,N-m.g+.33),0,1);
+   if(f<=0||opt.skeleton)continue;
+   c.save();c.translate(m.x,-m.y);c.rotate(angle(m.angle));c.scale(f,f);
+   const l=m.size,v=m.v,g=ink[v<.19?0:v<.54?1:v<.91?2:3];
+   const rand=random(Math.round(v*90000));
+   if(m.type==='pin')leaf(l,l*.237,g);
+   if(m.type==='spear')leaf(l,l*.157,g);
+   if(m.type==='oval')leaf(l*1.23,l*.49,g);
+   if(m.type==='heart'){
+     line(0,0,0,-l*.32,.66,twig);c.translate(0,-l*.32);leaf(l,l*.54,g,true)
+   }
+   if(m.type==='fruit'){
+     line(0,0,0,-5,.8,twig);
+     oval(0,-6,l*1.12,l*1.29,'#9b3623');
+     oval(-.3,-6.5,l,l*1.11,v<.5?'#dc572e':'#c74729');
+     oval(-1,-8,l*.41,l*.54,'#f98b4b');
+     oval(-1.6,-9,.7,.7,'#ffdeb0');
+   }
+   if(m.type==='iris'){
+     for(let k=0;k<5;k++){
+       c.rotate(2*Math.PI/5);
+       const color=['#665b9f','#7864b1','#9173c0','#aa8ad5','#6950a2'][k];
+       c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-l*.66,-l*.34,-l*.26,-l*1.28,0,-l*.88);
+       c.bezierCurveTo(l*.32,-l*1.25,l*.63,-l*.23,0,0);c.fillStyle=color;c.fill();
+       line(0,0,-.4,-l*.65,.72,'#e5cbff9a');
+     }
+     oval(0,0,3.3,3.3,'#fceac5');oval(0,0,1.95,1.95,'#edaf36');
+   }
+   if(m.type==='curl'){
+     c.strokeStyle=g;c.lineWidth=.91;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-16,-22,13,-24,5,-12);c.bezierCurveTo(3,-8,-2,-14,3,-15);c.stroke()
+   }
+   if(m.type==='frill'){
+     line(0,0,0,-l,.68,g);
+     for(let j=0;j<5;j++)for(let k of [-1,1]){
+       c.save();c.translate(0,-l*(.17+j*.15));c.rotate(k*.73);
+       leaf(l*(.43-.042*j),.072*l,g);c.restore();
+     }
+   }
+   if(m.type==='umbel'){
+     for(let j=0;j<11;j++){
+       let a=(j-5)*.195+rand()*.06,r=l*(1+.16*rand()),x=r*Math.sin(a),y=-r*Math.cos(a);
+       line(0,0,x,y,.47,'#77833e');
+       for(let i=0;i<5;i++)oval(x+(rand()-.5)*4,y+(rand()-.5)*3,1.47,1.45,['#b9700b','#dfa016','#f8c33c','#fad55b','#fedb70'][i]);
+     }
+   }
+   if(m.type==='spike'){
+     line(0,0,0,-l,1,twig);
+     for(let j=0;j<22;j++){
+       let side=j%2?1:-1,z=-j*l/23,k=(1-j/30)*l*.32;
+       line(0,z,side*k*.7,z-k*.93,.45,'#9a5546');
+       oval(side*k*.28,z-k*.42,k*.2,k*.54,['#942b4c','#b33b60','#ca556f','#eb8491'][j%4],side*.55);
+       oval(side*k*.35,z-k*.67,.76,1.72,'#f5b08c',side*.55)
+     }
+   }
+   c.restore()
+ }
+ if(opt.skeleton||opt.buds){
+   for(const pt of p.active[Math.floor(end)])oval(pt[0],-pt[1],2.4/s,2.4/s,'#dd6936')
+ }
+ if(end<1)oval(0,-1,4/s,2.65/s,'#996a3a',-.38);
+ c.restore();
+}
+function paint(canvas,plant,t,options={}){
+ let w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ let d=Math.min(3,Math.max(2,window.devicePixelRatio||1));
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+ }
+ const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+ render(c,plant,t,w,h,options)
+}
+Garden.paint=paint;Garden.render=render;Garden.layout=layout;
+})();
+
+</script><script>
+(function(){
+'use strict';
+const {N,species,paint,simulate,clamp}=Garden;
+const $=id=>document.getElementById(id),all=selector=>Array.from(document.querySelectorAll(selector));
+const pad=x=>String(x).padStart(2,'0');
+const icon=name=>'<svg><use href="#'+name+'"/></svg>';
+let seed=127,chosen=0,at=N,playing=false,last=0,bare=false,field=false,uniform=false;
+const context={turn:true,block:true};
+const sun={x:90,y:320};
+const params=species.map(s=>s.params.map(a=>a[1]));
+const plants=[];
+const buttons=species.map((s,i)=>{
+ const b=document.createElement('button');
+ b.className='specimen';b.style.setProperty('--tone',s.color);
+ b.innerHTML='<span class="top"><span class="num">'+pad(i+1)+'</span><i class="indicator"></i></span><canvas></canvas><span class="title">'+s.name+'</span><span class="rule">'+s.rule+'</span>';
+ b.onclick=()=>select(i);
+ $('garden').appendChild(b);return b
+});
+const canvases=all('canvas');
+function compute(i){plants[i]=simulate(i,seed,params[i],sun,context)}
+const presets=[
+ [[22,37,52,67,83],[3,5,8,10,12]],
+ [[0,12,26,45,65],[12,21,29,40,52]],
+ [[0,18,36,60,90],[0,9,19,28,38],[-190,-100,0,90,190]],
+ [[30,62,83,92,98],[5,29,35,43,90]],
+ [[1,3,6,10,16],[0,28,58,78,100]]
+];
+let key='',samples=[],sweepIndex=0;
+function options(){
+ const labels=species[chosen].params.map(p=>p[0]);
+ if(chosen===2)labels.push('光源水平位置');
+ $('vary').innerHTML=labels.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
+ sweepIndex=chosen===2?2:chosen===0?1:0;
+ $('vary').value=sweepIndex;
+}
+$('vary').onchange=e=>{sweepIndex=+e.target.value;compare()};
+function compare(){
+ const k=chosen,j=sweepIndex,sp=species[k];
+ const base=params[k].map((x,i)=>i===j?null:x);
+ const signature=[seed,k,j,...base,j===2?'':sun.x,context.turn,context.block].join('.');
+ if(key!==signature){
+   key=signature;$('sweep').replaceChildren();
+   samples=presets[k][j].map(v=>{
+     const ps=params[k].slice();
+     if(j!==2)ps[j]=v;
+     const p=simulate(k,seed,ps,j===2?{x:v,y:320}:sun,context);
+     const btn=document.createElement('button');btn.className='example';
+     btn.innerHTML='<canvas></canvas><b>'+v+(sp.params[j]?.[4]||'')+'</b><span></span>';
+     btn.title='将本组参数应用至上方植株';
+     btn.onclick=()=>{
+       if(j===2)sun.x=v;else params[k][j]=v;
+       compute(k);select(k,true);
+     };
+     $('sweep').appendChild(btn);return {p,btn,v,canvas:btn.querySelector('canvas')};
+   });
+   $('compareNote').textContent='相同种子与显示比例，仅改变'+(sp.params[j]?.[0]||'光源水平位置')+'。点选任一株，将参数应用到上方。';
+ }
+ const {canvas}=samples[0],w=canvas.clientWidth,h=canvas.clientHeight;
+ if(w===0||h===0)return;
+ let radius=1,top=1,bottom=0;
+ for(const {p} of samples){
+   for(const e of p.edges){radius=Math.max(radius,Math.abs(e.x));top=Math.max(top,e.y);bottom=Math.min(bottom,e.y)}
+   for(const m of p.marks){radius=Math.max(radius,Math.abs(m.x)+m.size*1.3);top=Math.max(top,m.y+m.size*1.3);bottom=Math.min(bottom,m.y-m.size*.65)}
+ }
+ const s=Math.min((w-10)/(2*radius),(h-12)/(top-bottom));
+ const align={s,x:w/2,y:h-6+bottom*s};
+ for(const {p,btn,v,canvas} of samples){
+   const info=p.stats[Math.floor(at)];
+   btn.setAttribute('aria-pressed',(j===2?sun.x:params[k][j])===v);
+   paint(canvas,p,at,{skeleton:bare,field,align});
+   let label=info.segments+' 节 · '+info.forks+' 分枝点';
+   if(k===2){
+     const axis=p.edges.filter(e=>!e.rank&&e.g<=at);
+     label='主轴偏移 '+Math.round(axis.at(-1)?.x||0);
+   }
+   btn.querySelector('span').textContent=label;
+ }
+}
+function draw(){
+ compare();
+ plants.forEach((p,i)=>paint(canvases[i],p,at,{skeleton:bare,field,uniform}));
+ const info=plants[chosen].stats[Math.floor(at)];
+ $('time').value=Math.floor(at);fill($('time'));$('now').textContent=pad(Math.floor(at));
+ const labels=['枝段','分枝点','活跃芽'];
+ $('metrics').innerHTML=[info.segments,info.forks,info.tips].map((x,i)=>'<div class="metric"><small>'+labels[i]+'</small><b>'+x+'</b></div>').join('');
+ if($('extra'))$('extra').textContent=chosen===4?'累计供给 '+info.received+' 份，已生长 '+info.spent+' 节':chosen===1||chosen===3?'累计抑制分叉 '+info.blocked+' 次':'';
+}
+function fill(el){el.style.setProperty('--fill',(el.value-el.min)/(el.max-el.min)*100+'%')}
+function slider(box,a,value,change){
+ const id='v'+all('.slider').length;
+ const item=document.createElement('div');item.className='slider';
+ item.innerHTML='<label for="'+id+'">'+a[0]+'<output></output></label><input type="range" id="'+id+'" min="'+a[2]+'" max="'+a[3]+'" value="'+value+'">';
+ box.appendChild(item);
+ const input=item.querySelector('input'),o=item.querySelector('output');
+ function show(){o.textContent=input.value+a[4];fill(input)}
+ show();input.oninput=()=>{show();change(+input.value);compute(chosen);draw()}
+}
+function select(i,keep=false){
+ chosen=i;
+ if(!keep)options();
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ let s=species[i];document.documentElement.style.setProperty('--accent',s.color);
+ $('number').textContent=pad(i+1)+'  /  '+s.latin.toUpperCase();
+ $('name').textContent=s.name+' · '+s.rule;
+ $('note').textContent=s.note;$('formula').textContent=s.formula;
+ $('params').replaceChildren();$('aux').replaceChildren();
+ s.params.forEach((a,j)=>slider($('params'),a,params[i][j],x=>params[i][j]=x));
+ if(i===2)slider($('aux'),['光源水平位置',90,-200,200,''],sun.x,x=>sun.x=x);
+ if(i===1){
+   for(const [name,label] of [['turn','向空处偏转'],['block','拥挤时抑制分叉']]){
+     const el=document.createElement('label');
+     el.innerHTML='<input type="checkbox" id="'+name+'">'+label;
+     $('aux').appendChild(el);$(name).checked=context[name];
+     $(name).onchange=e=>{context[name]=e.target.checked;compute(1);draw()};
+   }
+ }
+ if(i===3){
+   $('aux').innerHTML='<label><input type="checkbox" id="field">显示信号场</label>';
+   $('field').checked=field;$('field').onchange=e=>{field=e.target.checked;draw()};
+ }
+ if([1,3,4].includes(i)){
+  const more=document.createElement('div');more.id='extra';$('aux').appendChild(more)
+ }
+ draw()
+}
+function playback(on){
+ playing=on;
+ $('playback').innerHTML=on?icon('pause')+'暂停':at>=N?icon('replay')+'重播':icon('play')+'播放';
+}
+let frame=0;
+function tick(t){
+ if(!playing)return;
+ if(last)at=Math.min(N,at+Math.min(t-last,120)/1000*3.6*Number($('speed').value));
+ last=t;draw();
+ if(at>=N)playback(false);else frame=requestAnimationFrame(tick)
+}
+function stop(){cancelAnimationFrame(frame);playback(false)}
+$('playback').onclick=()=>{
+ if(playing){stop();return}
+ if(at>=N)at=0;
+ last=0;playback(true);frame=requestAnimationFrame(tick);
+};
+$('time').oninput=e=>{at=Number(e.target.value);stop();draw()};
+$('step').onclick=()=>{at=at>=N?0:Math.floor(at)+1;stop();draw()};
+function toggle(on){
+ bare=on;$('bare').setAttribute('aria-pressed',on);$('botany').setAttribute('aria-pressed',!on);draw()
+}
+$('bare').onclick=()=>toggle(true);
+$('botany').onclick=()=>toggle(false);
+$('reset').onclick=()=>{
+ params[chosen]=species[chosen].params.map(a=>a[1]);if(chosen===1)context.turn=context.block=true;if(chosen===2)sun.x=90;if(chosen===3)field=false;
+ compute(chosen);select(chosen)
+};
+function grow(value){
+ seed=clamp(Math.trunc(+value||127),1,999999);$('seed').value=seed;
+ species.forEach((_,i)=>compute(i));draw()
+}
+$('shuffle').onclick=()=>grow(1+Math.floor(Math.random()*999999));
+$('apply').onclick=()=>grow($('seed').value);
+$('seed').onkeydown=e=>{if(e.key==='Enter')grow(e.target.value)};
+function save(blob,name){
+ let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='digital-plant-'+seed+'-'+name;
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2500)
+}
+$('csv').onclick=()=>{
+ const p=plants[chosen];
+ const cs=['species,seed,parameter_1,value_1,parameter_2,value_2,light_x,turn,block,generation,segments,active_tips,branch_sites,blocked_splits,resource_received,resource_spent'];
+ for(const r of p.stats)cs.push([species[chosen].name,seed,species[chosen].params[0][0],p.params[0],species[chosen].params[1][0],p.params[1],chosen===2?sun.x:'',chosen===1?+context.turn:'',chosen===1?+context.block:'',r.generation,r.segments,r.tips,r.forks,[1,3].includes(chosen)?r.blocked:'',chosen===4?r.received:'',chosen===4?r.spent:''].join(','));
+ save(new Blob(['\ufeff'+cs.join('\r\n')],{type:'text/csv;charset=utf-8'}),p.kind+1+'.csv')
+};
+$('download').onclick=()=>{
+ const canvas=document.createElement('canvas');canvas.width=2600;canvas.height=1170;
+ const c=canvas.getContext('2d');c.fillStyle='#faf9ef';c.fillRect(0,0,2600,1170);
+ c.fillStyle='#1f4937';c.font='600 57px SimSun,serif';c.fillText('植形志',60,92);
+ c.font='29px Georgia';c.fillText('Digital Plant    /    Morphogenesis Studies',290,89);
+ c.textAlign='right';c.fillText('Seed  '+seed+'      ·      '+Math.floor(at)+' / 36',2530,89);
+ for(let i=0;i<5;i++){
+  c.save();c.translate(50+500*i,135);c.fillStyle='#fffef7';c.fillRect(1,0,498,976);
+  c.fillStyle=species[i].color;c.textAlign='left';c.font='italic 32px Georgia';c.fillText(pad(i+1),25,54);
+  c.translate(15,65);Garden.render(c,plants[i],at,470,693,{skeleton:bare,field,uniform});
+  c.translate(235,713);c.textAlign='center';c.fillStyle='#153f2e';c.font='bold 44px SimSun,serif';c.fillText(species[i].name,0,55);
+  c.font='25px Microsoft YaHei,sans-serif';c.fillText(species[i].rule,0,107);
+  c.fillStyle='#59705a';c.font='21px Microsoft YaHei,sans-serif';
+  c.fillText(species[i].params.map((v,j)=>v[0]+' '+params[i][j]+v[4]).join('  ·  '),0,151);
+  if(i===1)c.fillText('偏转 '+(context.turn?'开':'关')+'   ·   抑制 '+(context.block?'开':'关'),0,182);
+  if(i===2)c.fillText('光源 x = '+sun.x,0,182);
+  c.restore()
+ }
+ canvas.toBlob(b=>save(b,'plate-'+Math.floor(at)+'.png'))
+};
+new ResizeObserver(draw).observe($('garden'));
+options();grow(seed);select(0);playback(false)
+})();
+
+</script>
+</body></html>

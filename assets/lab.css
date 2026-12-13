@@ -1,0 +1,5 @@
+.dp-back{font:13px/1.5 system-ui,sans-serif;display:flex;gap:1.2em;justify-content:space-between;align-items:center;padding:.55rem 0;max-width:1560px;width:94%;margin:auto;border-bottom:1px solid #38533c27}
+.dp-back a{color:#275943;text-decoration:none;font-weight:600}
+.dp-back a:hover{text-decoration:underline}
+@media(max-width:700px){input[type=range]{min-width:65px}main{min-width:0}button{touch-action:manipulation}.formula{overflow:auto;max-width:100%}#plant{max-width:100%}#hist{max-width:64vw}}
+

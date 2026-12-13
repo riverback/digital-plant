@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模型、观察量与推导 · Digital Plant</title><style>*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;background:#faf9f3;color:#1b3431;font:16px/1.86 "Microsoft YaHei", "PingFang SC",system-ui,sans-serif}header{position:sticky;top:0;background:#fcfbf5f5;z-index:4;border-bottom:1px solid #d8dfd3}nav,main{margin:auto;width:min(94%,1310px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0}nav>div{display:flex;gap:26px}
+a{color:#155f52;text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#91b3a1}a:hover{color:#bc532e;text-decoration-color:currentColor}
+nav a,aside a,.actions a{text-decoration:none}nav a{font-size:14px;color:#5d6d60}
+nav a[aria-current]{font-weight:700;color:#173f35;box-shadow:0 2px #c26539}
+a.brand{font:bold 26px Georgia,serif;color:#1b3d32}i{font:italic 20px Georgia;color:#b85634}.lab{padding:6px 16px;background:#175342;color:white;border-radius:8px}.lab:hover{color:white;background:#226b58}
+main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:46px;align-items:start;padding-top:42px}aside{position:sticky;top:100px;max-height:calc(100vh - 114px);overflow:auto;padding:0 18px 0 2px}
+.kicker,aside span{font:600 13px Consolas,monospace;color:#3e7564;letter-spacing:.08em}aside span{display:block;margin:4px 10px 16px}aside a{display:block;font-size:14px;padding:6px 10px;line-height:1.55;border-radius:5px;margin-bottom:2px}aside a.s3{padding-left:21px;font-size:13px;color:#65766d}aside a.on{background:#e8efe1;color:#175343}
+article{min-width:0;padding:0 6px 46px}h1,h2,h3,.intro,blockquote{font-family:Georgia,"Songti SC","SimSun",serif}h1{margin:12px 0 22px;font-weight:600;line-height:1.25;font-size:clamp(31px,4.5vw,54px);letter-spacing:.02em}h2{font-size:clamp(24px,2.7vw,34px);line-height:1.46;border-top:1px solid #cbd6c9;margin:52px 0 23px;padding-top:30px}h3{font-size:23px;margin:35px 0 14px}p,li{max-width:58em;margin:14px 0}li{padding-left:4px}ul{padding-left:22px}strong{color:#105647}article a{overflow-wrap:anywhere}.intro{font-size:22px;line-height:1.75;font-weight:500;margin:22px 0 24px}.figure{display:block;margin:26px auto}img,video{display:block;width:100%;border-radius:10px}img{border:1px solid #d9dfd4;background:white}details{background:#102e30;color:#faf9ee;padding:0 16px;border-radius:9px}details[open]{padding-bottom:16px}summary{cursor:pointer;padding:12px 4px}small{color:#afcbc0;font-size:12px;margin-left:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.actions a{border:1px solid #bfcfbe;border-radius:8px;font-size:14px;padding:6px 13px}
+.table{width:100%;overflow:auto;border:1px solid #d4ded0;border-radius:10px;margin:20px 0 26px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;background:#fffef9;font-variant-numeric:tabular-nums}th,td{padding:11px 16px;text-align:left;vertical-align:top;min-width:92px;max-width:39em}thead{background:#e8eee2;color:#345548}td{border-top:1px solid #dee5d9}td:first-child{min-width:130px}tbody tr:hover{background:#f4f7ed}.r{text-align:right;white-space:nowrap}blockquote{margin:1.4em 0;color:#174537;font-size:21px;background:#edf1e8;padding:19px 27px;border-left:4px solid #217259}pre{max-width:100%;white-space:pre;overflow:auto;font:14px/1.75 Consolas,monospace;background:#0f3030;color:#ddeddf;padding:20px 22px;border-radius:10px}.math{background:#e9eee3;color:#123934;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #d6ded2;font-size:14px;margin-top:38px;padding:17px 0}
+@media(max-width:930px){main{display:block;width:92%;padding-top:27px}aside{display:none}.intro{font-size:19px}}@media(max-width:710px){body{font-size:15px}article{padding:0 0 27px}nav{gap:9px;flex-wrap:wrap}nav>div{order:3;flex:0 0 100%;gap:20px;justify-content:center}nav a{font-size:13px}a.brand{font-size:22px}h2{margin-top:33px;padding-top:22px}h3{font-size:21px}.actions a{font-size:12px;padding:6px 9px}summary small{display:block;margin:0}td,th{padding:9px 11px}html{scroll-padding-top:130px}pre{font-size:12px}}
+@media print{header,aside,#movie,.actions{display:none}body{background:white;color:black;font-size:11pt}main{display:block;margin:0}h2,h3{break-after:avoid}img,tr,pre{break-inside:avoid}.table{overflow:visible}table{font-size:9pt}a{text-decoration:none}}
+</style></head><body><header><nav><a class="brand" href="../Guide.html">Digital Plant <i>03</i></a><div><a href="../Guide.html" >研究故事</a><a href="../notes/Methods.html" aria-current="page">模型与推导</a></div><a class="lab" href="../index.html">开始实验 ↗</a></nav></header><main><aside><span>ON THIS PAGE</span><a class="s2" href="#section1">同一套分枝规则，三种问法</a><a class="s2" href="#section2">3A　观察尺度</a><a class="s3" href="#section3">在一个分叉处反向抽样</a><a class="s3" href="#section4">交叉、粗格与第一个到达者</a><a class="s3" href="#section5">一幅图的分歧与一段影片的距离</a><a class="s3" href="#section6">观察时机与留出实验</a><a class="s3" href="#section7">一个位置的信息与整幅图的信息</a><a class="s3" href="#section8">带编号快照的联合熵</a><a class="s3" href="#section9">从剪影恢复快照的充分条件与界</a><a class="s2" href="#section10">3C 的干预与对照</a><a class="s3" href="#section11">可交换的事件</a><a class="s3" href="#section12">相机、谱系与时窗</a><a class="s3" href="#section13">替换当时的状态</a><a class="s3" href="#section14">M-218 的一道门槛</a><a class="s3" href="#section15">信号被哪些芽读到？</a><a class="s2" href="#section16">解释边界</a></aside><article><div class="kicker">DIGITAL PLANT　/　EXPERIMENT 03　　模型与推导</div><h1>模型、观察量与推导</h1><p><a href="../Guide.html">返回图文介绍</a> · <a href="../index.html">交互实验</a></p>
+<h2 id="section1">同一套分枝规则，三种问法</h2>
+<p> 沿用 <a href="../../morphospace/">形态空间</a> 的参数编号。采用带局部资源分配的随机异步重写规则。一次事件为一个活芽新增一节。组织成树的模块为活芽、已经长出的节、分配后续生长机会的分叉和闭合末端。它与参数化 L-system 的产生式思路相通，更新按单次事件调度，未调用 L-Py 的全串平行重写。</p>
+<ul>
+<li>对活芽 B，产生一节 I 后，后继可能为 B、分叉 [B₀][B₁] 或闭合末端。连续生长不足 τ 节时只能延伸。τ 计同一个芽自上次分叉后新增的节数。</li>
+<li>对分叉 D，向两个子树之一送入一个生长机会。若两侧仍开放，已各用 i、j 步，则权重为 w₀=(1+4.8δ²)(1+i)^α，w₁=(1+j)^α。选第一侧的概率为 w₀/(w₀+w₁)。封闭侧权重为零。到达子树后按相同规则继续下行，直到遇到活芽。</li>
+<li>每个端点向二维网格的相邻四点做双线性沉积，总量为 1，格距 2。经过 Δt 个全株步骤，残留比例为 exp(−Δt/λ)。λ 为衰减时间，含义是衰减至初值的 1/e。网格没有平移扩散。每次伸长先采样、后沉积。</li>
+<li>以当前方向 a 相对竖直向上计角。在距芽 2.1、角度 a±1.04 弧度的两处取样，分别为 L、R。新方向为 a + 0.51 tanh[β转向(L−R)] − γ sin a + π/180 × [σ(2u−1)+极性×κ]。节长为 0.88+0.24v。u、v 在 [0,1] 内。开角为 θ 乘一个在 0.94 到 1.06 之间的局部扰动，主芽承担 (1−δ)/2 的开角，侧芽承担其余部分，方向变换见源码。</li>
+<li>在合格的伸长之后，拥挤度 c=β分叉(L+R)/2。先尝试停长，概率 min(0.92, μ(1+0.9c))。如只有最后一个活芽，拒绝停长，保留相同的总预算。其余继续生长的合格芽以 0.88 exp(−1.55c) 的概率分叉。所有判定使用严格小于号。</li>
+<li>β转向和 β分叉平时均为 β。3A 和 3B 设 β=μ=0，此时姿态不依赖生长次序。3C 允许分别打开转向、分叉信号和停长。实验中的信号、参数和单位均为生成规则的设定。</li>
+</ul>
+<p>在同一个编号和生长种子下，生长方向、分叉与停长抽签由芽的标识和芽内节数定位，分配机会的抽签由分叉标识及其被访问的次数定位。使用 32 位伪随机数。编号映射的参数分布、范围及量化步长见源码中的 genome 与 genes。配对运行共用能对齐的局部抽签。若祖先分叉位置不同，同一串左右选择可能指向具有不同祖先结构的节。匹配时要把每一节的延伸、主芽或侧芽身份连同祖先一起纳入。</p>
+<h2 id="section2">3A 与 3B 的条件分布</h2>
+<p>固定最终已标记的树、各端点、芽内顺序和两侧得到的总次数。还允许变化的是各子树生长事件的穿插。求概率时，把路由看作服从上述概率的独立局部选择。给定终态后按权重回推，不能把所有满足祖先先于后代的排列赋予相同概率。固定一个具体伪随机序列也只会得到一段历史。本实验的递推针对相应的随机规律。</p>
+<h3 id="section3">在一个分叉处反向抽样</h3>
+<p>设该分叉的两侧最终分别得 a、b 次机会。设 F(i,j) 为前 i+j 次恰好分配到 (i,j) 的无条件概率，p(i,j) 为该处选择第一侧的概率。初值 F(0,0)=1。负下标的项取零。</p>
+<pre class="math">F(i,j) = F(i−1,j) p(i−1,j) + F(i,j−1) [1−p(i,j−1)]
+q(i,j) = F(i−1,j) p(i−1,j) / F(i,j)</pre>
+<p>给定 (i,j)，最后一次来自第一侧的概率正是 q(i,j)。从 (a,b) 反向抽到原点，再把两个子树各自的合法顺序穿插进去。源码用对数和处理很小的 F。若希望直接求每一步的条件计数分布，令 W(a,b)=1，按逆序向 (i−1,j) 和 (i,j−1) 传递 Wq 与 W(1−q)。于是每一条 i+j=k 的对角线都是给定最终计数后的概率分布。</p>
+<p>同一子树内部的选择不会改变祖先向这棵子树分配的权重，它只取决于该侧累计得到的次数。这使根部穿插和两个子树内部的历史可以分层抽样。若加入停长、几何转向反馈或拥挤度依赖的分叉，通常不能再沿用这个分解。</p>
+
+<h3 id="section4">交叉、粗格与第一个到达者</h3>
+<p>标准相机先用终态包围盒定取景，最大跨度占 512 格画面的 91%。坐标原点也计入包围盒。两侧逐帧共用一个视角。每段取圆头线段，点中心到线段不超过半径 r 就属于前景。标准 r=1.15 个高清像素，另试 0.76 与 2.75。128²、32²、16² 二值图将同一幅高清图分块，只要块内有前景就亮。这里不随时间变线宽。</p>
+<p>一个像素可能被几节先后覆盖。按深度优先遍历，若覆盖集已含某节，则该节的所有后代对首次到达都不起作用，可以去掉。余下的枝节构成反链，同一反链的像素可以共享计算。将 Q(t) 定义为这一格在第 t 步已经出现的概率。若前 m 节共同前缀里存在覆盖，取最早的那一节形成确定的阶跃。否则，在两侧的时间分别为 i、j 时，</p>
+<pre class="math">Q(m+k) = Σ_{i+j=k} W(i,j) [ Q₀(i) + (1−Q₀(i)) Q₁(j) ]。</pre>
+<p>给定 i 和 j 后，两个子树的内部排序互相独立。在全局时刻固定时，i 与 j 之和受约束，不能把两个全局边际生存概率直接相乘。没有覆盖的子侧令 Q=0。单侧有后代时，将该侧曲线按前缀长度平移。所有“精确”结果指在上述离散条件分布下直接求和，采用双精度和小量边界修正。</p>
+
+<h3 id="section5">一幅图的分歧与一段影片的距离</h3>
+<p>对第 x 格，首次覆盖时间为 Tₓ。时刻 t 的二元变量为 Yₓ(t)=1[Tₓ≤t]。两条独立历史出现不同结果的概率为 2Qₓ(t)(1−Qₓ(t))。除以终态前景数 K 的平均差异是这些概率的算术均值。枝节身份直接对应单节到达事件，K 为 N。由于两株在第 t 步各有 t 节，按节计算的对称差是每侧独有节数的两倍。</p>
+<p>若首次时间为 a 和 b，只有从 min(a,b) 到 max(a,b)−1 不同。先对每个位置按时间求和，再交换有限求和次序，即得</p>
+<pre class="math">Σ_t |S₁(t) △ S₂(t)| = Σ_x |T₁(x) − T₂(x)|。</pre>
+<p>取期望、除以 K，得到地图“累计分歧”对前景格的均值。3C 的终态可不同，给一直没出现的格子记 N+1，等式对两个终态的并集仍成立。采用逐帧并集作分母的 Jaccard 距离不满足这个原样等式。</p>
+<p>其他观测量按成对条件抽样估计，样本编号间等权。纵向跨度、宽度、已出现两个子段的节点数、前景总面积、四邻域轮廓长度各取当前读数绝对差，除以同一终态读数。四项表型取前四种的等权平均。面积差用像素数之差，剪影差则保留每个位置。“32² 灰度”保留每格覆盖率，逐格绝对差之和除以终态总覆盖率。分子分母同时乘每格高清像素数，即可直接按前景计数计算。</p>
+<h3 id="section6">观察时机与留出实验</h3>
+<p>先把每个编号的差异按终态归一化，再在编号间求均值 Dₖ(t)。报告使平均曲线最大的最早步。近峰范围给出 ≥99% 峰值的首尾步，区间内部未必逐点达标。另用同一组重抽编号索引、带放回重复 300 次，计算各个峰值与相对枝节峰值偏移的分位数。分位数用线性插值，描述对这 288 组组成的敏感性。它们不是生物总体置信区间。</p>
+<p>单帧折中准则为 S(t)=minₖ[Dₖ(t)/maxᵤDₖ(u)]。标准五项为枝节身份与四种二值分辨率。先用编号 1–288、种子 127 锁定 387，再生成编号 289–576、种子 2718、3141、931、5021 的结果。测试曲线为每个条件下 1,152 株等权均值，单株统计另列。四次重复共享参数编号，不能当作 1,152 组独立抽取的参数。新编号只用于同分布计算检验。</p>
+<h3 id="section7">一个位置的信息与整幅图的信息</h3>
+<p>二元熵记为 h(p)=−p log₂ p−(1−p)log₂(1−p)。在已知终态时，单格亮暗是生长次序的确定函数，因而 h(Q(t)) 也等于看到这个读数时关于历史的互信息。知道同一位置在参照时刻 r 的亮暗后，平均新增信息为 H(Y(t) | Y(r))。令 p=Q(t)，w=Q(r)，零权重项直接取零。</p>
+<pre class="math">t &gt; r     (1−w) h((p−w)/(1−w))
+t &lt; r        w  h(p/w)
+t = r        0</pre>
+<p>这只条件化一个格子的另一次读数。它没有处理整张参照图提供的联合信息。先看一帧后根据那一帧的实际内容自适应选第二帧，也是另一个问题。</p>
+<h3 id="section8">带编号快照的联合熵</h3>
+<p>完整的生长顺序记为 Π，在第 t 步出现的已标记枝节集合为 Eₜ。观察 Eₜ 的信息量为 H(Eₜ)。若分叉之前有 m 节固定前缀，前缀期间 H(Eₜ)=0。其后，从带编号的集合可直接读出两侧已经得到多少次生长。因此对第 k 次子树事件，联合熵可以精确拆开。</p>
+<pre class="math">H(E_{m+k}) = Σ_{i+j=k} W(i,j) [−log₂ W(i,j) + H(E⁰_i) + H(E¹_j)]。</pre>
+<p>整段有序历史的熵可由逆向采样链式法则得到。一个分叉自身贡献 Σ_{i,j} W(i,j) h(q(i,j))，再把两侧历史的熵加上。只有一侧生长时，穿插顺序没有额外信息。沿树求和即得 H(Π)。当 H(Π)&gt;0，H(Eₜ)/H(Π) 描述完整次序不确定性中可由这张快照平均消除的比例。它与逐格读数的平均熵不同。</p>
+<h3 id="section9">从剪影恢复快照的充分条件与界</h3>
+<p>已知标记终态、时刻 t 和无噪声相机时，整张剪影 Iₜ 是 Eₜ 的确定函数。若某格的反链只剩一个节，它的亮暗就等于该节的出现状态。将没有这类直接指示的节记为集合 U。若 U 全在一条祖先链上，已观察节的数目给出了未知节中已出现的个数，链上只能从前往后长。于是 Iₜ 也能确定 Eₜ，二者联合熵相等。U 为空时同理。该条件的失败不等价于不可恢复。</p>
+<p>更一般地，设 d 为 U 中最长祖先链的节数。给出链外 |U|−d 个未知节的状态就能确定剩下的链。也可以用所有未知节的边际熵之和作为残余不确定性的上界。另一方面，每个不同反链只须记一次，其边际熵之和界定了图像熵。</p>
+<pre class="math">L(t) = max(0, H(Eₜ) − min(|U|−d, Σ_{e∈U} h(Qₑ(t))))
+U(t) = min(H(Eₜ), Σ_{不同反链 a} h(Qₐ(t)))。
+L(t) ≤ H(Iₜ) ≤ U(t)。</pre>
+<p>表内 possible_start 与 possible_end 是上界仍可能达到全程最大下界的首尾步。它们不保证中间时刻都可达。低分辨率时这个界很宽，不能拿下界的峰当作真峰。</p>
+<p>在另一个只含 6 节的小树上，根的两侧分别收到 3 步和 2 步，前者自身再分叉。完整次序共有 20 种。程序逐个计算条件权重，直接把产生同一张图的概率归并，再与递推比较。第二个遮挡相机在第 3 步的真实图像熵约 1.110 bit，快照熵约 1.561 bit。此时只看剪影确实会损失信息。</p>
+<h2 id="section10">3C 的干预与对照</h2>
+<h3 id="section11">可交换的事件</h3>
+<p>沿从根到芽的分叉路径写 0 或 1。路径不同且互不为前缀时，两次伸长落在彼此独立的现有芽上，可以强制交换。这里的“独立”只描述祖先关系，两个芽仍能通过信号场或活芽数相互作用。</p>
+<ul>
+<li><strong>途中交换</strong>保留一个自然生成的参考序列。从给定起点开始找第一对相邻的合法事件。另一株强制这两个路由次序颠倒。实际起点可晚于请求时刻。交换前共用历史。</li>
+<li><strong>首次分叉后交换</strong>先让两株自然到达第一次分叉，随后一株强制主芽先、侧芽后，另一株反过来。两株都受到指定路由干预。该设计不会把“首次分叉”与“途中”的差异完全归因于时间。</li>
+</ul>
+<p>强制路由期间，每个被访问的分叉照常推进访问计数，之后每个芽按自己的局部伪随机源继续生长。在 β=μ=0 的对照里，姿态与更新只取决于该芽自己的访问。两个独立事件完成后，相关芽和祖先的访问次数都相同，交换前后具有同样的可见后继。内部仍可能存着不同却不再被读取的信号场。这里的相同限于可见几何、谱系和事件。</p>
+<h3 id="section12">相机、谱系与时窗</h3>
+<p>3C 栅格以世界原点定位，无裁切，默认像素格距 0.5，圆头半径 0.55，均按模型长度计。两棵树的数值测量使用相同固定网格，浏览器会把两者一起取景。图中中心线会按后代情况加粗以辅助观看，数值剪影始终按固定半径生成。J(t)=|S₁△S₂|/|S₁∪S₂|，第 0 步记零。25% 为便于计数的描述阈值，数据另留 10% 与 50%。</p>
+<p>以虚根作为共同起点。从每个匹配节向下，按“继续延伸、主芽子节、侧芽子节”分别匹配。若某节失配，它的全部后代也失配。相同的拓扑位置允许坐标不同。端点偏移超过 10⁻⁸ 个长度单位算移动。只有已匹配节参与偏移量。原株一节在第 i 步出现、对照节在第 j 步出现时，第 max(i,j) 步才可以判定这对选择是否相同。未匹配节不拿来比较选择。每侧失配数由 t 减共同出现的匹配节数得到。</p>
+<p>主实验结束于第 640 步。另一个实验在 1,152 步长轨迹中，取交换结束后 0、16、32、64、128、256、480 步处比较。只用当时两侧都已经出现的节点。相机不随长轨迹重定比例。这里控制后续时长，未对交换芽的距离或全株分叉规模进行匹配。</p>
+<h3 id="section13">替换当时的状态</h3>
+<p>两个事件结束后，如果按芽身份配对的选择相同，相应的计数、已开闭状态与分叉结构一致。位置、方向和沉积信号可不同。八个组合的三位数字分别指</p>
+<div class="table"><table><thead><tr><th>位次</th><th>取值来源</th><th>改变的内容</th></tr></thead><tbody>
+<tr><td>G</td><td>0 为原株，1 为交换株</td><td>原有分枝的几何与相关芽姿态</td></tr>
+<tr><td>S</td><td>同上</td><td>两笔信号落在何处，含双线性权重</td></tr>
+<tr><td>T</td><td>同上</td><td>两笔信号在两个时刻各由哪个芽沉积</td></tr>
+</tbody></table></div>
+<p>切换在第二次事件结束后立即发生。先重建相同的早期沉积，再按 S 和 T 放回最后两笔，以后完全恢复原规则。只比较切换时刻及之后。G、S、T 的混合状态是为了分离机制而构造的数值干预，未要求模型从初态自然到达这些混合状态。若两次选择已改变，状态替换没有同型起点，不进入该子实验。途中有 4 对不符合，首次分叉后有 40 对不符合。原始交换的统计保留它们。</p>
+<p>固定 G=S=0，Φ₀、Φ₁ 分别表示原场及只换最后两笔年龄后的场。滑块用 Φρ=(1−ρ)Φ₀+ρΦ₁。每次生长时刻和空间总沉积量不变。它只对最后两笔影响进行线性插值，后续轨迹仍由非线性生长规则计算。普通示例的 501 点曲线只连结样本网格，点间允许另有突变。</p>
+<p>强制改回一次决定是另一个干预。它在首次不同的匹配选择上，固定交换株该次“分叉或延伸”为原株结果，不动角度、位置、信号和后面的局部随机数。若首次差别包含停长、资格不符或抽签不同则不做。页面上方该按钮和下方状态比较相互独立。</p>
+
+<a id="218"></a>
+<h3 id="section14">M-218 的一道门槛</h3>
+<p>条件为种子 127、途中从 160 步起找、β分叉=1.89、β转向=0、μ=0、λ=5。实际交换第 160 与 161 步。两步均延伸，无分叉与停长，两个端点之间的时刻只差 1 步。关闭转向反馈使同一芽的姿态不依赖场值。交换完成时，两株的几何与按祖先匹配的节相同。场对每笔沉积是线性的。对两笔位置 P、Q 和相应的双线性权重向量 w，交换年龄造成的场差为</p>
+<pre class="math">Φ₁−Φ₀ = (1−exp(−1/λ)) [w(P)−w(Q)]。</pre>
+<p>P 取原来先长的芽，Q 为后长的芽。交换后 P 的沉积更近。到第 163 步之前，两侧仍沿同一条路径，采样位置也相同。因此第 163 步的拥挤度是 ρ 的仿射函数。</p>
+<pre class="math">c(ρ) = (1−ρ) × 0.22825898388448404 + ρ × 0.19390015699041968
+p(ρ) = 0.88 exp(−1.55 c(ρ))
+u = 0.6350026627769694
+c* = −ln(u/0.88) / 1.55
+ρ* = (c(0)−c*) / (c(0)−c(1)) ≈ 0.5165355252926576</pre>
+<p>p(ρ)&gt;u 时分叉。解析实数模型的等号属于延伸一侧，浮点临界点周围最后若干位受精度限制。0.5165 与 0.5166 两侧的测试远离机器舍入误差。第 163 步决定不同，像素到第 167 步才分开。第 640 步分叉一侧相对延伸一侧独有 2,326 个像素，并集 3,782，故 J≈0.6150185。</p>
+<p><strong>为什么能从一次选择推到整段？</strong> 分别强制第 163 步继续延伸或分叉，考察每种决定下 ρ=0 和 ρ=1 的两条轨迹。在该机制中，假设此前所有选择都相同，那么当前的芽位置、采样权重、局部随机数与分配机会也相同。场值随 ρ 仿射，分叉概率对 ρ 单调或为常数。如果两端都在本次阈值同侧，整个区间内都做出同一选择。逐步归纳，在延伸与分叉两支上，除第 163 步外分别检查了 72 与 68 次合格判定，两端到各自抽签值的最小间隔均约为 9.68×10⁻⁶。这对本标本给出分段常数路径的数值证据和区间论证。完整反馈允许场改变方向，归纳前提随之消失。</p>
+<p><strong>抽签的作用。</strong> 只把这一次抽签 u 换为 [0,1] 上的一个均匀随机数 U，其他局部随机数全固定。让两个处理共用 U，则处理 a 和 b 发生不同选择的概率为 |p(b)−p(a)|。上面的两个后继路径在整个区间内各自固定，因而</p>
+<pre class="math">E[J(a,b)] = |p(b)−p(a)| × 2326/3782。</pre>
+<p>由 0 到 1，触发概率约 3.3792%，平均 J 约 2.0783%。由 0.5165 到 0.5166，触发概率约 3.38×10⁻⁶，平均 J 约 2.08×10⁻⁶。如果两侧各自重新独立抽签，连 a=b 都可能产生不同决定，衡量的是另一种差异。这些是对单个随机变量的条件期望，不是随机挑选一株数字植物的频率。</p>
+
+<a id="readout"></a>
+<h3 id="section15">信号被哪些芽读到？</h3>
+<p>固定几何和分枝状态，只改上面 G001 的两笔信号。对原来较早、较晚的两个来源节 A、B，让它们在第 t₀−1、t₀ 步留下信号。每个来源节的后代单独标记。在 t&gt;t₀ 的一次生长中，如果接收芽的父节就是这一笔的来源节，则记为直接接收。父节是该节的更远后代则为隔代接收。两类合为同支。其他情形归为旁支。分类随每笔的来源而定，同一次伸长可能对 A 属于同支，对 B 属于旁支。</p>
+<p>设 w(x) 是在坐标 x 做双线性插值的四点权重，K(x,z)=Σᵢwᵢ(x)wᵢ(z)。来源在 x 时，z 点对一单位沉积的读数就是 K。原模型中的信号场先照常生成。对每个 L、R 采样点 z，只在读取时加上两笔对调年龄所产生的差值。</p>
+<pre class="math">D(t) = [1 − exp(−1/λ)] exp[−(t−t₀)/λ]
+Δ(z,t) = D(t) [ r(A) K(A,z) − r(B) K(B,z) ]
+L′ = L + Δ(z左,t)       R′ = R + Δ(z右,t)</pre>
+<p>每笔的 r 按上述关系取同支系数 x 或旁支系数 y。0 表示该接收芽读到这笔的原值，1 表示读到对调新旧后的值。其后产生的位置、沉积与决策完全按本次轨迹更新。只关某一路不会删除该路本来的局部反馈。系数不相等时，处理按接收者区别，不再能统一表示为所有芽共享的一个标量场。这里用它做模型内的因果对照。</p>
+<ul>
+<li>(0,0) 恢复原株，(1,1) 由线性叠加等价于交换两笔记录的时刻。(ρ,ρ) 对应之前的混合。原组和复现组各 1,148 对，整场重建与读取时加差值两种实现，在 (1,1) 端点的终态像素差异比例、谱系失配数均一致。</li>
+<li>三组接收者可分开开关。掩码 1 代表直接接收，2 代表隔代，4 代表旁支。把互不重复的数相加即可选多组，3 表示同支全开，7 表示全开。式中的 r 相应地取 0 或 1。计算时没有剪掉很小的读数。统计来源、首次读取时，两个方向任一增量绝对值超过 10⁻¹⁰ 就计一次。</li>
+<li>对 8 个固定样例，在两轴上各取 0、0.025、…、1，共 13,448 次前向模拟。四角之外的区域由真正的生长计算得到。拖动图时吸附最近的格点。两条滑块的步长是 0.0001，得到的新位置重新长一遍。相等强度给出对角线上的特殊情形。</li>
+<li>记 J₃、J₄、J₇ 分别为只给同支、只给旁支、同时开启的终态剪影差异。回落定义为 min(J₃,J₄)−J₇，增加定义为 J₇−max(J₃,J₄)。正值表示合并后移到了两次单开结果组成的区间以外。三种结果始终和原株比较。这里没有假定两路可以线性相加。</li>
+<li>M-258 的第 163、164 节父节相同，都是第 162 节。第 168 步方向角增量由同一祖先路径的方向相减得到，单位毫弧度。只给同支时，第 365 步的分叉概率从约 0.56145 降至 0.49551，越过抽签值 0.52432。只给旁支时，第 391 步则从约 0.52924 降到 0.45262，抽签值 0.47818。两路同时给的相应概率为 0.56063、0.52849。单开同支到了 391 步已经换了一条路径，因此不再和原株的 391 步用同一个抽签作比较。</li>
+</ul>
+
+<h2 id="section16">解释边界</h2>
+<p>“过去”在这里指给定标记终态后尚未确定的事件次序。“记忆”指早期的局部顺序通过姿态、信号或离散选择改变后续可见结果。快照恢复关系需要知道终态的标记几何、时刻与相机。普通照片不会自动提供这些条件。数值中出现阈值、非单调响应和长尾，尚不足以判定混沌、普适相变或某个特定植物通路。没有用拟南芥影像、合作方数据或湿实验估计本轮参数。</p><footer><a href="../Guide.html">研究故事</a>　<a href="../notes/Methods.html">方程</a>　　<a href="../index.html">交互实验 ↗</a></footer></article></main><script>const vids=[...document.querySelectorAll("video")];for(const v of vids){v.addEventListener("play",()=>{for(const m of vids)if(m!==v)m.pause()});v.closest("details").addEventListener("toggle",e=>{if(!e.target.open)v.pause()})}for(const watch of document.querySelectorAll("#watch,#watch258"))watch.onclick=()=>{const elem=document.querySelector(watch.hash);elem.open=true;elem.querySelector("video").play().catch(()=>{})};const links=[...document.querySelectorAll("aside a")];function active(){let best=-1;links.forEach((e,i)=>{if(document.querySelector(e.hash).getBoundingClientRect().top<=125)best=i});links.forEach((e,i)=>e.classList.toggle("on",i===best))}window.addEventListener("scroll",active,{passive:true});active();</script></body></html>

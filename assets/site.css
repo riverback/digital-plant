@@ -1,0 +1,119 @@
+*{box-sizing:border-box}
+:root{--ink:#163f32;--paper:#f8f7ef;--muted:#52675e;--line:#ccd4c5;--rust:#b64a25;--serif:Georgia,'Times New Roman','Songti SC',SimSun,serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,'Microsoft YaHei',sans-serif}
+.wrap{width:min(89%,1280px);margin:auto}
+button,a,input{touch-action:manipulation}
+a{color:inherit;text-underline-offset:.28em;text-decoration-color:#9baea2}
+a:hover{color:var(--rust)}
+header,footer,nav,.row,.wordmark,.actions,.button,button,.over,.tabs,#picks{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between;gap:16px}
+header{height:83px;border-bottom:1px solid var(--line)}
+nav{gap:clamp(1.1rem,3.2vw,3.5rem);font-size:15px}
+nav a,.wordmark,.labs a,.button,footer a{text-decoration:none}
+.wordmark{font:bold 24px var(--serif);letter-spacing:-.8px;gap:10px}
+.author{font:italic 18px var(--serif);border-left:1px solid var(--line);padding-left:2em}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2}
+h1{font-size:clamp(70px,7.7vw,112px);font-weight:400;line-height:1;letter-spacing:-.066em;margin:22px 0 13px}
+h1 em{font-weight:400;color:var(--rust)}
+h2{font-size:clamp(29px,3vw,43px);letter-spacing:.025em}
+h3{font-size:26px}
+p{color:var(--muted);margin:16px 0 24px}
+.hero{min-height:clamp(590px,48vw,720px);display:grid;grid-template-columns:45% minmax(0,1fr);gap:4%;align-items:center;padding:3.7vw 0 4.4vw}
+.intro h2{font-size:clamp(21px,2.1vw,31px);letter-spacing:.17em;font-weight:500}
+.intro p{max-width:25em;font-size:17px;line-height:1.95;margin:24px 0 30px}
+.over,small,.sub{font:12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.115em;color:var(--rust)}
+.over{gap:12px;margin-bottom:14px}
+.over i{width:33px;height:1px;background:currentColor}
+.actions{gap:13px}
+button,.button{font:inherit;color:inherit;cursor:pointer;margin:0;background:transparent;border:0;justify-content:center;gap:.6em;padding:0}
+button:hover{color:var(--rust)}
+button svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.button,#shuffle{background:var(--ink);border-radius:100px;color:#fff;padding:12px 24px;font-size:15px;min-height:49px}
+.button{display:inline-flex}
+.button:hover{background:#286049;color:white}
+#shuffle{background:transparent;border:1px solid #97a99a;color:var(--ink);padding:10px 18px}
+#shuffle:hover,#picks button:hover{background:#e4eadb}
+.specimens{margin-top:clamp(32px,3.6vw,60px)}
+.sub{color:var(--muted);margin-bottom:9px}
+#picks{gap:9px}
+#picks button{width:clamp(51px,5.14vw,78px);border:1px solid var(--line);padding:4px;border-radius:8px}
+#picks button[aria-pressed=true]{border-color:var(--rust);background:#f4ede0}
+canvas{display:block;width:100%;height:auto}
+#viewer{--line:#c7d1c2;background:#eff1e6;border:1px solid var(--line);border-radius:22px;padding:20px 26px 17px;min-width:0}
+#viewer.night{--line:#416268;color:#dcf8ee;background:#0c2930}
+.viewer-head{min-height:38px;gap:5px}
+#plant-name{font:15px var(--serif);letter-spacing:.08em}
+.tabs{font-size:14px;gap:4px}
+.tabs button{padding:5px 11px;border-radius:18px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.night .tabs button[aria-pressed=true]{background:#d2efe5;color:var(--ink)}
+.stage{padding:6px 0}
+#tree{aspect-ratio:1.21}
+.controls{border-top:1px solid var(--line);gap:14px;padding-top:11px}
+.controls input{min-width:0;flex:1;accent-color:var(--ink);cursor:pointer}
+.night input{accent-color:#83ebd2}
+.controls button{width:34px;height:36px}
+output{font:13px ui-monospace,monospace;min-width:10ch;text-align:right}
+section{padding:clamp(42px,5.5vw,82px) 0}
+#same{background:#e7ebdf}
+#band{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+#band a{font:14px var(--serif);letter-spacing:.07em;text-align:center;text-decoration:none}
+#band canvas{margin:10px 0 17px;transition:transform .3s}
+#band a:hover canvas{transform:scale(1.05)}
+.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 3%;margin-top:32px}
+.labs a{border-top:1px solid var(--line);padding:20px 0;position:relative}
+.labs a:after{content:'↗';position:absolute;right:3%;top:17px}
+.labs a:hover{border-color:currentColor}
+.labs p{font-size:15px;max-width:24em;margin-bottom:12px}
+.labs h3{margin-top:14px}
+.art{display:grid;grid-template-columns:55% 1fr;gap:6%;align-items:center;border-block:1px solid var(--line)}
+.covers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.covers img{display:block;width:100%;border:1px solid var(--line)}
+.about p{max-width:51em}
+.about .row{justify-content:start;gap:24px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:23px 0 40px;font-size:14px}
+#msg{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:10px}
+@media(max-width:980px){
+.hero{grid-template-columns:43% 1fr;gap:3%;min-height:0;padding-block:38px}
+#viewer{padding:13px 15px}
+h1{font-size:6.9vw}
+#picks{gap:5px}
+.intro p{font-size:15px}
+.labs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+.wrap{width:91%}
+header{height:66px;gap:4px}
+.wordmark{font-size:20px;gap:5px}
+.wordmark img{width:26px}
+nav{gap:15px;font-size:14px}
+.author{display:none}
+.hero,.intro{display:contents}
+.hero>.intro>*,#viewer{width:91%;margin-inline:auto}
+main{display:flex;flex-direction:column}
+.intro .over{display:none}
+h1{font-size:clamp(45px,13.5vw,79px);margin:28px 0 6px}
+.intro h2{font-size:19px}
+.intro p{margin-block:12px 17px;max-width:none;line-height:1.7}
+#viewer{order:1}
+.actions{order:2;justify-content:center;margin-block:17px}
+.specimens{order:3;margin:0 0 30px}
+section{order:4}
+#picks{gap:7px;justify-content:space-between}
+#picks button{width:15%}
+.sub{display:none}
+#plant-name{font-size:13px}
+.tabs{gap:0;font-size:13px}
+.tabs button{padding:5px 9px}
+#viewer{border-radius:14px;padding:8px 12px}
+.controls{padding-top:5px;gap:7px}
+#band{grid-template-columns:repeat(3,1fr)}
+#same .row{align-items:flex-end;gap:4px}
+#same .row a{font-size:13px}
+#same .over{font-size:10px}
+.art{grid-template-columns:1fr;gap:28px}
+.labs{grid-template-columns:1fr}
+}
+@media(max-width:355px){.wordmark{font-size:17px}nav{gap:10px}.tabs button{padding:5px} .button,#shuffle{padding:9px 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>形态空间 · Digital Plant 02</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:#183d35;--ink:#192e29;--faint:#929887;--base:#f7f6ef;--paper:#fffef9;--muted:#606e63;--hair:#d8dcd0;--green:#1e5341;--wash:#e7eee1;--warm:#b34a24;--line:1px solid var(--hair);--num:Consolas,'Courier New',monospace;--serif:Georgia,'Songti SC',SimSun,serif}
+html{font:14px 'Segoe UI','Microsoft YaHei',sans-serif;background:var(--base);color:var(--fg);scrollbar-gutter:stable}
+body,h1,h2,p{margin:0}
+.wrap{width:min(94%,1820px);margin:auto}
+header{border-bottom:var(--line);background:var(--paper)}
+.headerRow,.logo,nav,button,.heading,#tools,#toolbar,#post,.ptop,.icons,.stagebot,.player,.panelhead,.seedrow,.actions,footer,.dhead,.btns,.toggle,.line,.legend{display:flex;align-items:center}
+.headerRow{gap:20px;min-height:67px}
+.logo{font:600 24px Georgia,serif;letter-spacing:-1px;gap:9px}
+.logo svg{width:32px;height:35px;color:var(--green)}
+.exp{border-left:var(--line);padding-left:19px;color:var(--muted);letter-spacing:.1em}
+nav{gap:6px;margin:auto}
+svg{height:17px;width:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex:none}
+input,button,select{font:inherit;color:inherit;min-width:0}
+button,select,input[type=number]{background:var(--paper);border:1px solid #cdd4c8;border-radius:7px;min-height:35px;font-size:13px;cursor:pointer;padding:0 12px}
+button{justify-content:center;gap:7px;white-space:nowrap;font-weight:500}
+button:hover:not(:disabled),select:hover{background:#eef1e7;border-color:#96a894}
+button:disabled{opacity:.42;cursor:default}
+input[type=checkbox]{accent-color:var(--green);margin:0 5px 0 0}
+input[type=number]{width:92px;font:14px var(--num);cursor:text}
+input:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #c96439;outline-offset:2px}
+.plain,nav button,.icons button,.aslink{background:transparent;border-color:transparent}
+nav button{font-size:14px;padding:0 16px;min-height:39px;color:#51645b;border:0}
+nav button[aria-pressed=true],button.solid,button.solid:hover{background:var(--green);color:white;border-color:var(--green)}
+button.solid:hover{background:#123d32}
+#savedCount{font:12px var(--num);opacity:.78}
+.help{margin-left:6vw}
+#board{display:grid;grid-template-columns:minmax(0,1fr) clamp(355px,27vw,450px);gap:28px;margin-top:27px;align-items:start}
+.heading{justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:var(--serif)}
+h1{font-size:37px;letter-spacing:.04em;line-height:1.3}
+h1 small{font:italic 21px Georgia,serif;color:#718174;letter-spacing:.015em;padding-left:15px}
+.overline{font:11px/1.4 var(--num);letter-spacing:.16em;color:#647465;margin-bottom:6px}
+#tools{gap:8px;flex-wrap:wrap}
+#toolbar{margin:15px 0 14px;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.btns,.line,.legend{gap:8px;flex-wrap:wrap}
+.btns button,.btns select,#toolbar select,#toolbar button{font-size:12px;min-height:30px;border-radius:6px;padding:0 9px}
+label{cursor:pointer}
+.line label,.stagebot label{display:inline-flex;align-items:center}
+#toolbar span b{color:var(--fg)}
+#panelNote{max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{width:100%;border:var(--line);border-radius:10px;position:relative;display:flex;flex-direction:column;gap:0;background:var(--paper);padding:10px 12px 12px;min-width:0;transition:border-color .16s,background .16s}
+.card:hover:not(:disabled){background:#f8faf1}
+.card.chosen,.cell.chosen{background:#eff3e8;box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green)}
+.cardtop,.cardbottom{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+.cardtop{font:12px var(--num);letter-spacing:.04em;color:#687568}
+.card.chosen .cardtop{color:var(--fg);font-weight:bold}
+.cardtop svg{width:14px;height:14px}
+.dot{height:7px;width:7px;border-radius:50%;outline:1px solid #cfd4c6;outline-offset:2px;margin-right:3px}
+.chosen .dot{background:var(--green);outline-color:var(--green)}
+.cardbottom{border-top:1px solid #e8e9df;padding-top:9px;color:#627264;font-size:11px}
+.cardbottom b{color:#223f32;font-size:13px;letter-spacing:.06em;font-weight:500}
+.card canvas{display:block;width:100%;height:clamp(138px,11.4vw,204px);margin:5px 0 8px}
+#post,footer,.panelhead,.stagebot,.ptop,.dhead{justify-content:space-between}
+#post{margin:16px 0 22px;color:var(--muted);gap:8px;flex-wrap:wrap;font-size:12px}
+#post button{min-height:30px;padding:0 8px}
+.pagenum{font:13px var(--num);color:var(--fg)}
+#explainer{line-height:1.8;font-size:13px;color:var(--muted);border-top:var(--line);padding:16px 0}
+#explainer strong{color:var(--fg)}
+a{color:var(--green);text-underline-offset:4px}
+.panel{border:var(--line);background:var(--paper);border-radius:13px;overflow:hidden;min-width:0}
+.ptop{padding:12px 16px 4px 19px;gap:6px}
+#num{font:600 14px var(--num);letter-spacing:.045em}
+.icons{gap:3px}
+.icons button,.dhead button{padding:0;min-width:31px;min-height:31px}
+.icons svg{height:18px;width:18px}
+#like[aria-pressed=true] svg,.cardtop svg{color:var(--warm);fill:var(--warm)}
+.stage{height:clamp(275px,31vh,420px);position:relative;isolation:isolate;background-image:radial-gradient(#dde0d4 .65px,transparent .85px);background-size:15px 15px;background-position:center;margin:0 10px}
+.stage canvas{width:100%;height:calc(100% - 21px);display:block}
+#stamp{position:absolute;left:10px;top:7px;font:11px var(--num);color:var(--warm)}
+.stagebot{height:21px;padding:0 9px;font-size:12px;color:var(--muted)}
+.player{gap:9px;padding:11px 17px 16px}
+.player button{padding:0;width:34px;height:34px;flex:none;border-radius:100%}
+.player select{min-height:28px;padding:0 1px;font:12px var(--num);border:0}
+#position{font:12px var(--num);white-space:nowrap}
+input[type=range]{width:100%;appearance:none;background:transparent;height:22px;cursor:pointer;margin:0;--fill:0%}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,#33624f var(--fill),#e0e4d8 var(--fill))}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:#fffef8;border:2px solid #33624f;width:13px;height:13px;border-radius:100%;margin-top:-5px}
+input[type=range]::-moz-range-track{background:#d9ded2;height:4px}
+input[type=range]::-moz-range-progress{background:var(--green)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#f3f4eb;padding:14px 4px;border-block:var(--line);gap:0;text-align:center}
+.metrics div+div{border-left:var(--line)}
+.metrics b{display:block;font:24px Georgia,var(--serif);font-variant-numeric:tabular-nums}
+.metrics span{font-size:11px;color:var(--muted)}
+.genes{padding:16px 19px 19px}
+.panelhead{margin-bottom:6px}
+.panelhead b{letter-spacing:.06em}
+.aslink{padding:0;min-height:24px;font-size:12px;color:#42664f}
+.aslink svg{width:14px}
+.gene{display:grid;grid-template-columns:95px minmax(0,1fr) 44px;align-items:center;gap:9px;height:36px}
+.gene label{font-size:13px;cursor:help}
+.gene em{display:inline-block;width:21px;color:#758575;font:italic 16px Georgia,serif}
+.gene output{font:13px var(--num);text-align:right}
+.gene.edited output{color:var(--warm);font-weight:bold}
+summary{cursor:pointer;font-size:13px;color:var(--muted);padding:11px 0}
+.seedrow{border-top:var(--line);margin-top:5px;gap:9px;padding-top:14px;font-size:13px}
+.seedrow input{flex:1;min-height:32px}
+.seedrow button{padding:0 9px;min-height:32px}
+.actions{gap:10px;margin-top:16px}
+.actions button{flex:1;min-height:38px}
+footer{gap:12px;flex-wrap:wrap;border-top:var(--line);margin:24px 0;padding-top:16px;color:var(--muted);font-size:12px}
+footer span:first-child{font:12px var(--num)}
+.map{display:grid;align-items:stretch;gap:3px}
+.axis{display:flex;align-items:center;justify-content:center;font:12px var(--num);color:var(--muted);min-width:0}
+.ylabel{justify-content:flex-end;padding-right:7px}
+.cell{display:block;min-width:0;background:var(--paper);border:1px solid #dce0d3;border-radius:4px;padding:0;overflow:hidden;position:relative}
+.cell canvas{width:100%;height:clamp(76px,7.4vw,146px);display:block}
+.cell small{font:12px var(--num);position:absolute;bottom:1px;right:3px;color:#264238;background:#fffef7bf;border-radius:3px;padding:1px 3px}
+.axislabel{font-size:13px;text-align:center;margin:8px 0}
+.maplegend{display:inline-block;width:90px;height:9px;border-radius:3px;background:linear-gradient(90deg,#f9f8ec,#87b09c)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#163f33;color:#fffef7;font-size:13px;max-width:85vw;border-radius:9px;padding:13px 19px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+dialog{border:var(--line);border-radius:14px;background:var(--paper);color:var(--fg);padding:20px 24px 25px;width:min(630px,92vw);max-height:92vh;line-height:1.8}
+dialog::backdrop{background:#102d2570;backdrop-filter:blur(3px)}
+dialog.large{width:min(88vw,900px)}
+.dhead{border-bottom:var(--line);padding-bottom:11px;margin-bottom:14px}
+h2{font-size:22px}
+#inner canvas{display:block;width:100%;height:min(64vh,710px)}
+#inner p{margin-bottom:12px}
+#inner .download{display:block;width:100%;padding:14px;margin-top:9px;text-align:left;white-space:normal}
+.download b,.download span{display:block}
+.download span{margin-top:4px;color:var(--muted);font-size:12px}
+.empty{text-align:center;border:1px dashed #cdd2c7;padding:110px 10px;border-radius:12px;line-height:2.2}
+[hidden]{display:none!important}
+@media(min-width:1700px){.card canvas{height:205px}.cell canvas{height:148px}}
+@media(max-width:1290px){#board{gap:18px;grid-template-columns:minmax(0,1fr) 335px}.grid{gap:9px}.card{padding:10px}.cardbottom{gap:4px}.cardbottom b{font-size:12px}.headerRow{gap:12px}.help{margin:0}h1{font-size:32px}h1 small{font-size:18px}.card canvas{height:139px}.exp{padding-left:12px}}
+@media(max-width:1130px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.heading{gap:6px}.card canvas{height:152px}.headerRow{gap:8px}nav{gap:0}nav button{padding:0 10px}.exp{display:none}#board{grid-template-columns:minmax(0,1fr) 320px}.wrap{width:96%}.genes{padding:13px 14px}.cell small{font-size:10px}.genre{font-size:11px}}
+@media(max-width:910px){.logo{font-size:20px}#board{grid-template-columns:minmax(0,1fr) 300px;gap:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card canvas{height:150px}.cell canvas{height:59px}nav button{padding:0 7px;font-size:13px}.cardbottom b{font-size:11px}.gene{grid-template-columns:87px minmax(0,1fr) 42px}.ptop{padding:8px}.stage{height:249px}}
+@media(max-width:760px){.wrap{width:94%}.headerRow{flex-wrap:wrap;justify-content:space-between;padding:12px 0 8px;gap:10px}.help{order:1}nav{width:100%;order:2;justify-content:space-between}nav button{padding:0 8px;font-size:13px;gap:4px}nav svg{display:none}#board{display:flex;flex-direction:column;gap:5px;margin-top:18px}.left,.panel{width:100%}.stage{height:340px}.cell canvas{height:clamp(39px,10vw,70px)}.card canvas{height:clamp(125px,36vw,190px)}.cardbottom{gap:5px}.card{padding:8px}.cardbottom span{font-size:10px}.gene{grid-template-columns:97px minmax(0,1fr) 47px;height:40px}.cell small{font-size:9px}.heading{align-items:start;gap:10px}#post{margin-bottom:10px}.axis{font-size:10px}.map{gap:2px}#toolbar{margin:11px 0}footer{justify-content:center}.cardbottom b{letter-spacing:0}.panel{scroll-margin-top:8px}.ylabel{padding-right:3px}#tools{gap:6px}#tools button{font-size:12px}#explainer{padding:9px 0 16px}}
+@media(max-width:370px){.cardbottom span{display:none}nav button{padding:0 5px}.card canvas{height:117px}}
+
+nav button[aria-pressed=true]:hover,button.solid:hover:not(:disabled){background:#133e32;color:white}
+.badge,.dot{display:inline-flex;align-items:center;justify-content:center}
+.cardtop .badge{height:15px}
+.gene label{white-space:nowrap}
+.gene em{width:18px}
+#comparison{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+#comparison strong{display:block;font:600 13px 'Microsoft YaHei',sans-serif}
+#comparison p{line-height:1.7;font-size:12px}
+.casebox{border:var(--line);border-radius:10px;background:var(--paper);padding:14px 18px;font-size:13px;color:var(--muted);line-height:1.8}
+.casebox b{color:var(--fg)}
+.casebox .line{justify-content:space-between;padding-top:6px}
+#labCard{border:var(--line);background:var(--paper);border-radius:12px;margin:15px 0;padding:15px 19px}
+#labCard h2{font-size:23px}
+#labCard p,.caption{font-size:13px;line-height:1.75;color:var(--muted);margin-top:5px}
+#labCard .gene{max-width:430px;grid-template-columns:115px 1fr 47px}
+#labCard .line{justify-content:space-between;margin:4px 0}
+.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lab-grid .card canvas{height:clamp(134px,12vw,199px)}
+#labline{width:100%;height:156px;display:block}
+#labCard .clickguide{font-size:12px;margin-bottom:5px}
+strong.value{color:#b94b26;font-weight:600}
+#labCard .line div{min-width:0}
+#labCard select{font-size:12px}
+#backGrid{display:none}
+#jump{display:flex;align-items:center;gap:6px;font-size:12px}
+#jump input{width:65px;padding:0 4px;min-height:30px}
+#jump button{min-height:30px}
+#how{padding:0 6px}
+#metrics b{font-size:23px}
+@media(min-width:1090px) and (max-height:850px){.headerRow{min-height:57px}#board{margin-top:18px}.stage{height:225px}.card canvas{height:clamp(120px,15vh,142px)}.gene{height:32px}.genes{padding:10px 17px 15px}.player{padding:9px 14px}.metrics{padding:10px 3px}.ptop{padding-top:8px}.seedrow{margin-top:2px;padding-top:8px}.actions{margin-top:11px}#toolbar{margin:12px 0}.card{padding:9px 11px}.heading h1{font-size:33px}.cardbottom{padding-top:6px}}
+@media(max-width:1170px){nav button{padding:0 9px}}
+@media(max-width:980px){nav button{padding:0 7px;gap:3px;font-size:13px}.headerRow{gap:4px}.help svg{display:none}.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:96%}}
+@media(max-width:840px){nav button svg{display:none}}
+@media(max-width:760px){#backGrid{display:flex}nav button{font-size:12px;padding:0 6px;gap:1px}#num{font-size:13px}#savedCount{font-size:10px}.headerRow{gap:8px}.wrap{width:94%}.lab-grid .card canvas{height:128px}#labCard{padding:12px}.stage{height:340px}.pagenum{font-size:12px}.cardbottom span{font-size:10px}#labCard h2{font-size:20px}#tabs button{min-height:35px}#post .btns{gap:4px}.gene label{font-size:13px}}
+@media(max-width:385px){nav button{padding:0 4px}.lab-grid .cardbottom span{display:none}}
+
+#scatterpanel{border:var(--line);background:var(--paper);border-radius:11px;overflow:hidden;margin-bottom:14px}
+#scatterpanel canvas{width:100%;display:block;height:clamp(275px,26vw,400px);cursor:crosshair;touch-action:pan-y}
+.scatterlabel{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;padding:12px 16px;font-size:12px}
+.scatterlabel .hint{color:var(--muted)}
+.scatterlabel i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.scatterlabel i.brown{background:#c06137}
+.scatterlabel i.pine{background:#37766c}
+#pairView{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pairView .card canvas{height:clamp(180px,18vw,288px)}
+#pairView .cardbottom{font-size:13px}
+#pairView .cardtop{font-size:14px}
+#pairStats{border:var(--line);border-radius:10px;background:#fffef9;padding:16px 20px;margin:13px 0;line-height:1.8}
+#pairStats .line{justify-content:space-between}
+#pairStats h2{font-size:20px}
+#pairStats p{font-size:13px;color:var(--muted);margin-top:6px}
+#pairStats input[type=number]{min-height:30px;font-size:13px}
+.paircell{display:flex;align-items:center;gap:5px}
+#pairView .badge{display:none}
+#pairStats b{color:var(--fg)}
+#pairStats .btns{margin-top:7px}
+.panel #num{overflow-wrap:anywhere}
+#findings{font-size:13px;line-height:1.75}
+#findings p{margin-bottom:8px}
+#findings input[type=range]{max-width:190px}
+#collection .empty{padding:60px 10px}
+@media(max-width:1030px){.exp{display:none}nav button{padding:0 6px}#pairView .cardbottom{align-items:start;flex-direction:column}.help{padding:0 3px}}
+@media(max-width:840px){nav{gap:1px}nav button{font-size:12px}}
+@media(max-width:760px){.logo{font-size:21px}#tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}#tabs button{font-size:13px;min-height:32px}#pairView .card canvas{height:157px}#pairStats .btns button{padding:0 7px}.cardbottom span{font-size:10px}.scatterlabel{padding:8px 10px}.scatterlabel .hint{font-size:11px}.paircell{flex-wrap:wrap}.paircell input{width:75px}.scatterlabel .legend{font-size:11px}}
+
+.sync{display:flex;align-items:center;gap:12px;color:var(--muted);margin:14px 0;padding:9px 13px;background:#eef1e7;border-radius:8px}
+.sync button{background:transparent;border:none;padding:0;color:#24503d;font-size:12px;min-height:22px}
+.sync button:hover{color:#132f21;background:#d2e2d1}
+.sync button svg{width:15px;height:15px}
+#spos{white-space:nowrap;font:12px var(--num)}
+#toend{padding-left:10px;border-left:1px solid #cbd6c5;border-radius:0}
+#collection.animating .cardbottom,#collection.animating .cell small{visibility:hidden}
+#allplay{min-width:84px}
+#collection.animating .cell{background:#fbfaf5!important}
+#collection.animating #pairStats{opacity:.7}
+@media(max-width:500px){.sync{gap:8px;padding:8px 9px}#allplay{min-width:68px}}
+
+dialog.panorama{width:min(97vw,1770px);max-height:96vh;padding:12px 20px 8px}
+.panorama .dhead{margin:0;padding:2px 0 6px}
+.walltop{justify-content:space-between;font-size:13px;margin:6px 0 10px}
+#wall{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:1px;background:#ecece4}
+#wall button{min-height:0;border:0;padding:0;display:block;border-radius:0;background:#fffefa}
+#wall button:hover,#wall button:focus-visible{background:#e1ecdf;outline:1px solid #45755e;z-index:1}
+#inner #wall canvas{display:block;width:100%;height:clamp(30px,min(4.06vw,6.05vh),82px)}
+#wHover{font-size:13px;color:var(--muted);margin:5px 0!important}
+@media(max-width:1050px){#wall{grid-template-columns:repeat(12,minmax(0,1fr))}#inner #wall canvas{height:7.1vw}}
+@media(max-width:550px){#wall{grid-template-columns:repeat(6,minmax(0,1fr))}#inner #wall canvas{height:14vw}dialog.panorama{padding:12px}.walltop{font-size:12px}}
+
+.actions{gap:6px}.actions button{padding:0 5px;font-size:13px}
+.matchpair .cardtop span:first-child:after{content:'  ◈';color:#b55b33}
+#inner #storyboard{width:100%;height:auto;margin:12px auto}
+.storyfoot{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:13px;color:#627468}
+@media(max-width:760px){dialog.large{width:97vw;padding:10px}.storyfoot{font-size:12px}.actions button{font-size:13px}#story{font-size:11px}}
+#inner #histories{width:100%;height:auto}
+#explainOrder{font-size:13px;line-height:1.7;color:#52675d;margin:12px 0 0}
+#hTime{flex:1}#hPlay{min-width:40px}
+.orderDialog .storyfoot button,.orderDialog .storyfoot select{padding:0 8px;min-height:29px;font-size:12px}
+.orderDialog .sync{margin:7px 0 11px}.orderDialog .dhead{margin-bottom:10px}
+@media(min-width:900px) and (max-height:780px){dialog.large.orderDialog{width:min(91vw,104vh);padding:13px 18px}}
+
+
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="sprig" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M16 31V12m0 12L6 14V8M16 20l8-8V5M16 15l-5-5V4M6 14l-4-4m22 3 5-5m-13 4 4-6M16 27l10-6 3-5M16 28 7 23l-4-5"/><g fill="currentColor"><circle cx="6" cy="7" r="1.3"/><circle cx="11" cy="3" r="1.4"/><circle cx="24" cy="4" r="1.4"/><circle cx="29" cy="8" r=".8"/><circle cx="29" cy="15" r="1"/></g></g></symbol>
+ <symbol id="ico-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+ <symbol id="ico-map" viewBox="0 0 24 24"><path d="M3 3v18h18"/><circle cx="8" cy="14" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="17" cy="13" r="1.6"/></symbol>
+ <symbol id="ico-lineage" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M5 15v-4h14v4M12 8v3"/></symbol>
+ <symbol id="ico-heart" viewBox="0 0 24 24"><path d="M12 21C7 17 2 13 2 8.5S7.5 1 12 6c4.5-5 10-2.5 10 2.5S17 17 12 21Z"/></symbol>
+ <symbol id="ico-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="ico-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="ico-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="ico-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="ico-reset" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 3v7h7"/></symbol>
+ <symbol id="ico-save" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+ <symbol id="ico-mix" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-4-4 4 4-4 4M3 18h2q3 0 5-4m4-6q1-2 4-2h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="ico-zoom" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="ico-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="ico-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="ico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></symbol>
+</svg>
+<link rel="icon" href="../assets/sprout.svg"><link rel="stylesheet" href="../assets/lab.css"><div class="dp-back"><a href="../">← Digital Plant</a><a href="../#labs">所有实验</a></div><header><div class="wrap headerRow">
+ <div class="logo"><svg><use href="#sprig"/></svg>Digital Plant</div>
+ <span class="exp">实验 02</span>
+ <nav id="tabs" aria-label="视图">
+  <button data-tab="gallery"><svg><use href="#ico-grid"/></svg>标本馆</button>
+  <button data-tab="map"><svg><use href="#ico-map"/></svg>参数相图</button>
+  <button data-tab="family"><svg><use href="#ico-lineage"/></svg>变异家族</button>
+  <button data-tab="pairs"><svg><use href="#ico-mix"/></svg>形态对照</button>
+  <button data-tab="lab"><svg><use href="#ico-zoom"/></svg>卷曲实验</button>
+  <button data-tab="saved"><svg><use href="#ico-heart"/></svg>收藏<span id="savedCount"></span></button>
+ </nav>
+ <button class="plain help" id="how"><svg><use href="#ico-info"/></svg>玩法</button>
+</div></header>
+<main class="wrap">
+ <div id="board">
+ <section class="left">
+  <div class="heading">
+   <div><div id="overline" class="overline"></div><h1 id="headline"></h1></div>
+   <div id="tools"></div>
+  </div>
+  <div id="toolbar"></div>
+  <div class="sync"><button id="allplay"><svg><use href="#ico-play"/></svg>同步生长</button><input type="range" id="sclock" value="640" min="0" max="640" aria-label="全页同步生长步数"><span id="spos">640 / 640</span><button id="toend" title="回到成熟形态">终态</button></div>
+  <div id="collection"></div>
+  <div id="post"></div>
+  <div id="explainer"></div>
+ </section>
+ <aside class="panel">
+  <div class="ptop"><button class="aslink" id="backGrid">↑ 返回</button><span id="num"></span><div class="icons">
+   <button id="like" title="收藏这株" aria-label="收藏这株"><svg><use href="#ico-heart"/></svg></button>
+   <button id="zoom" title="放大观察" aria-label="放大观察"><svg><use href="#ico-zoom"/></svg></button>
+   <button id="export" title="保存与导出" aria-label="保存与导出"><svg><use href="#ico-save"/></svg></button>
+  </div></div>
+  <div class="stage" id="stage"><canvas id="focus"></canvas><span id="stamp"></span>
+   <div class="stagebot"><label><input type="checkbox" id="tips">芽点</label><button id="vs" class="aslink" hidden>与原株叠加</button></div>
+  </div>
+  <div class="player">
+   <button id="play" class="solid" aria-label="播放" title="从头播放"></button>
+   <input type="range" id="clock" value="640" min="0" max="640" aria-label="生长步数">
+   <span id="position"></span>
+   <select id="speed" aria-label="速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="3">3×</option></select>
+  </div>
+  <div class="metrics" id="metrics"></div>
+  <div class="genes">
+   <div class="panelhead"><b>生长参数</b><button id="undo" class="aslink"><svg><use href="#ico-reset"/></svg>还原</button></div>
+   <div id="inputs"></div>
+   <details id="advanced"><summary>其余 6 个参数</summary><div id="more"></div></details>
+   <div class="seedrow"><label for="seed">随机种子</label><input type="number" id="seed" min="1" max="99999999" step="1" value="127"><button id="roll" title="保持参数，更换发育种子" aria-label="更换种子"><svg><use href="#ico-mix"/></svg></button></div>
+   <div class="actions"><button id="neighbors">找相似形</button><button id="makeMap" title="以当前株为基准绘制参数相图">绘制相图</button><button id="breed" class="solid">生成变异</button></div>
+  </div>
+ </aside>
+ </div>
+ <footer><span>Digital Plant &nbsp; / &nbsp; Morphospace &nbsp; 02</span><span>程序生成的二维骨架 &nbsp; · &nbsp; 红点为生长原点 &nbsp; · &nbsp; 模型单位</span></footer>
+</main>
+<dialog id="modal"><div class="dhead"><h2 id="dialogTitle"></h2><button id="x" class="plain" aria-label="关闭"><svg><use href="#ico-close"/></svg></button></div><div id="inner"></div></dialog>
+<div id="toast" role="status"></div>
+<input hidden id="importer" type="file" accept=".json,application/json">
+<script>
+/* Morphospace 02. One stochastic, resource-routed bud grammar for all individuals.
+ * Node and browser share this code. Positions in internode units, y positive up.
+ */
+(function(root){
+'use strict';
+const VERSION='2.0', BUDGET=640, RAD=Math.PI/180;
+const genes=[
+ ['alpha','α','资源强化',0,1.8,.01,.79,'','分叉后，较大的一侧能否继续获得更多生长机会。'],
+ ['beta','β','邻域抑制',0,2.5,.01,.68,'','邻近枝条留下的信号越强，越不容易在此分叉，芽也会向空处偏转。'],
+ ['angle','θ','分枝开角',12,130,1,63,'°','新分叉两芽之间的目标开角。'],
+ ['bias','δ','主侧不对称',0,1,.01,.56,'','同时控制两芽偏转的不对称程度和主芽获得资源的先验优势。'],
+ ['gravity','γ','向上回正',0,.28,.005,.035,'','每次伸长向竖直方向拉回的比例。置零时保持原方向。'],
+ ['interval','τ','节间等待',1,10,1,4,'','分叉后至少再伸长几节才重新取得分枝资格。'],
+ ['memory','λ','信号寿命',1,240,1,90,'','信号衰减到初始值约 37% 所需的全株生长步数。'],
+ ['death','μ','停长倾向',0,.32,.005,.035,'','候选分叉时芽终止的基础概率，受邻域拥挤程度调节。'],
+ ['noise','σ','角度扰动',0,22,.5,5,'°','每节方向的均匀随机扰动半宽。'],
+ ['curl','κ','持续弯转',-14,14,.5,1.5,'°','每次延伸的有向弯转偏好，侧芽沿分枝侧取得符号。']
+].map(([id,symbol,label,min,max,step,init,unit,tip])=>({id,symbol,label,min,max,step,init,unit,tip}));
+const defaults=Object.fromEntries(genes.map(g=>[g.id,g.init]));
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+const snap=(g,v)=>+clamp(g.min+Math.round((v-g.min)/g.step)*g.step,g.min,g.max).toFixed(4);
+function code(x){
+ x=(x^x>>>16)>>>0;x=Math.imul(x,0x7feb352d);x=(x^x>>>15)>>>0;
+ x=Math.imul(x,0x846ca68b);return (x^x>>>16)>>>0
+}
+function rand(x){return (code(x)+.5)/4294967296}
+function sequence(seed){let v=seed|0;return ()=>rand(v+=0x6d2b79f5)}
+function normalize(raw){
+ const p={};for(const g of genes)p[g.id]=snap(g,Number.isFinite(+raw[g.id])?+raw[g.id]:g.init);
+ return p;
+}
+function fmt(g,x){return x.toFixed(g.step===1?0:g.step===.5?1:g.step===.005?3:2)+g.unit}
+function genome(id){
+ const U=sequence(id*57+165377),s=()=>2*U()-1;
+ return normalize({alpha:.12+1.45*U(),beta:2.28*U()**1.25,angle:20+108*U(),
+ bias:U(),gravity:.002+.239*U()**2,interval:1+8*U()**1.35,
+ memory:5+225*U()**1.4,death:.009+.22*U()**2,noise:1+15*U()**2,curl:s()*U()*13});
+}
+// Sparse field. Four-cell bilinear footprint + exponential decay on read.
+// A cell is two internodes wide, no boundary in the explored range.
+function grow(raw,seed=127,budget=BUDGET,control=null){
+ // Optional transport schedule, used only in the growth-order experiment.
+ // Each move is a path from the base through existing forks, not a position.
+ if(control?.steps&&control.steps.length!==budget)throw Error('One route required for each move');
+ const p=normalize(raw),field=new Map(),edges=[],forks=[],live=[],deaths=[];
+ const key=(i,j)=>i*65536+j;
+ const decay=new Float64Array(budget+1);
+ for(let i=0;i<=budget;i++)decay[i]=Math.exp(-i/p.memory);
+ function site(k,t,amount){
+  const cell=field.get(k);
+  const c=cell?cell.v*decay[t-cell.t]:0;
+  if(amount>0)field.set(k,{t,v:c+amount});
+  return c;
+ }
+ function signal(x,y,t,amount=0){
+  x*=.5;y*=.5;
+  const a=Math.floor(x),b=Math.floor(y),f=x-a,h=y-b,k=key(a,b);
+  const w=(1-f)*(1-h),u=(1-f)*h,v=f*(1-h),z=f*h;
+  return site(k,t,amount*w)*w+site(k+1,t,amount*u)*u+site(k+65536,t,amount*v)*v+site(k+65537,t,amount*z)*z
+ }
+ // Modules: an active bud may advance along a chain until it splits. A fork then
+ // routes later tokens to one of the two subtrees, skipping sealed branches.
+ function bud(parent,id,angle,polarity,sign,primary=false,n=0){
+  return {parent,id,angle,polarity,sign,primary,n,size:0,open:true,left:null,right:null,visits:0};
+ }
+ const main=bud(-1,code(seed),0,1,rand(seed+98)<.5?-1:1,true);
+ const favor=1+4.8*p.bias**2;
+ const weights=Array.from({length:budget+1},(_,i)=>(1+i)**p.alpha);
+ let count=1,stops=0,forced=0,blocked=0;
+ const path=[];
+ for(let t=1;t<=budget&&main.open;t++){
+  path.length=0;let tip=main;
+  const route=control?.steps?.[t-1];let trace='';
+  while(tip.left){
+    path.push(tip);
+    const lo=tip.left,hi=tip.right,w=lo.open?weights[lo.size]*favor:0,v=hi.open?weights[hi.size]:0;
+    const u=rand(tip.id+Math.imul(++tip.visits,1779033703));
+    let takeLeft=u<(w/(w+v));
+    if(route!==undefined){
+      const direction=route[path.length-1];
+      if(direction!=='0'&&direction!=='1')throw Error('Route stops before active bud');
+      takeLeft=direction==='0';
+    }
+    if(control?.record)trace+=takeLeft?'0':'1';
+    tip=takeLeft?lo:hi;
+    if(!tip.open)throw Error('Closed bud');
+
+  }
+  if(route!==undefined&&route.length!==path.length)throw Error('Route goes beyond active bud');
+  if(control?.record)control.record.push(trace);
+  for(const ancestor of path)ancestor.size++;
+  const parent=edges[tip.parent],x0=parent?parent.x:0,y0=parent?parent.y:0;
+  const salt=code(tip.id+Math.imul(tip.n+1,196613));
+  let a=tip.angle;
+  const l=signal(x0+2.1*Math.sin(a-1.04),y0+2.1*Math.cos(a-1.04),t);
+  const r=signal(x0+2.1*Math.sin(a+1.04),y0+2.1*Math.cos(a+1.04),t);
+  a+=.51*Math.tanh((l-r)*p.beta)-p.gravity*Math.sin(a)+RAD*(p.noise*(rand(salt+1)*2-1)+tip.polarity*p.curl);
+  const len=.88+.24*rand(salt+2),x=x0+len*Math.sin(a),y=y0+len*Math.cos(a);
+  const crowd=p.beta*(l+r)*.5;
+  const e={i:t-1,parent:tip.parent,x,y,a,depth:parent?parent.depth+1:1,event:'advance',crowd,primary:tip.primary,load:1};
+  edges.push(e);signal(x,y,t,1);
+  tip.parent=e.i;tip.angle=a;tip.n++;tip.size++;
+  if(tip.n>=p.interval){
+    const stop=rand(salt+3)<Math.min(.92,p.death*(1+.9*crowd));
+    if(stop&&count>1){
+      tip.open=false;count--;stops++;e.event='stop';
+      for(let i=path.length-1;i>=0;i--){
+       const node=path[i];node.open=node.left.open||node.right.open;
+       if(node.open)break;
+      }
+    }else{
+      if(stop)forced++; // Hold the final remaining bud so exposure is equal.
+      const u=rand(salt+4);
+      if(u<.88*Math.exp(-crowd*1.55)){
+        const side=tip.sign,theta=p.angle*RAD*(.94+.12*rand(salt+5));
+        const turn=theta*(1-p.bias)/2;
+        tip.left=bud(e.i,code(tip.id+0x70707071),a-side*turn,tip.polarity,-side,tip.primary);
+        tip.right=bud(e.i,code(tip.id+0x5a56605b),a+side*(theta-turn),side,rand(salt+6)<.5?1:-1);
+        count++;e.event='split';
+      }else if(u<.88)blocked++;
+    }
+  }
+  live.push(count);forks.push(count+stops-1);deaths.push(stops)
+ }
+ const bounds={x0:0,x1:0,y0:0,y1:0};let height=0,depth=0,branchCount=0;
+ for(let i=edges.length-1;i>=0;i--){
+  const e=edges[i],parent=edges[e.parent];
+  if(parent){parent.load+=e.load;parent.children=(parent.children||0)+1;if(parent.children===2)branchCount++}
+  bounds.x0=Math.min(bounds.x0,e.x);bounds.x1=Math.max(bounds.x1,e.x);
+  bounds.y0=Math.min(bounds.y0,e.y);bounds.y1=Math.max(bounds.y1,e.y);
+  height=Math.max(e.y,height);depth=Math.max(e.depth,depth);
+ }
+ const width=bounds.x1-bounds.x0,span=bounds.y1-bounds.y0;
+ const m={width,height,span,depth,forks:branchCount,buds:count,stops,forced,blocked,aspect:width/Math.max(.01,span),
+          dominance:main.left&&main.left.size+main.right.size?Math.max(main.left.size,main.right.size)/(main.left.size+main.right.size):null};
+ return {p,seed,edges,live,forks,deaths,bounds,m}
+}
+const api={VERSION,genes,defaults,BUDGET,snap,fmt,sequence,normalize,genome,grow};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Morph=api;
+})(globalThis);
+
+</script><script>
+(function(){
+'use strict';
+const M=window.Morph;
+function frame(b,w,h,pad=12){
+ const s=Math.min((w-2*pad)/(b.x1-b.x0||1),(h-2*pad)/(b.y1-b.y0||1));
+ return {s,x:w/2-s*(b.x0+b.x1)*.5,y:h/2+s*(b.y0+b.y1)*.5};
+}
+function structure(t,n){
+ const load=new Float32Array(n),count=new Uint8Array(n);
+ let depth=0,forks=0;
+ for(let i=n-1;i>=0;i--){
+  const e=t.edges[i];
+  load[i]++;
+  if(e.parent>=0){
+    load[e.parent]+=load[i];
+    if(++count[e.parent]===2)forks++;
+  }
+  depth=Math.max(depth,e.depth)
+ }
+ return {load,count,forks,depth};
+}
+function draw(canvas,t,opt={}){
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(w<=0||h<=0)return;
+ const d=Math.min(3,Math.max(2,window.devicePixelRatio||1));
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+ }
+ const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);if(!opt.over)c.clearRect(0,0,w,h);
+ const n=Math.min(t.edges.length,opt.n??t.edges.length);
+ const f=opt.fit||frame(t.bounds,w,h,opt.pad??10);
+ const {s,x,y}=f;
+ const ink=opt.ink||'#162f28';
+ const detail=structure(t,n);
+ const {load,count}=detail;
+ const X=u=>u*s+x,Y=v=>y-v*s;
+ c.lineJoin='round';c.lineCap='round';
+ const unit=Math.max(.42,Math.min(1.1,s*.14))*(opt.thick||1);
+ if(opt.guide){
+  c.strokeStyle='#64705c32';c.lineWidth=.8;c.setLineDash([2,5]);
+  c.beginPath();c.moveTo(x,8);c.lineTo(x,h-8);c.moveTo(8,y);c.lineTo(w-8,y);c.stroke();c.setLineDash([]);
+ }
+ c.fillStyle=ink;c.strokeStyle=ink;
+ for(let i=0;i<n;i++){
+  const e=t.edges[i],p=t.edges[e.parent];
+  const x0=p?X(p.x):x,y0=p?Y(p.y):y;
+  if(opt.trace)c.strokeStyle=e.primary?'#153e31':'#9ca69b';
+  const marked=opt.mark&&opt.mark(i);
+  if(opt.mark)c.strokeStyle=marked?'#cd5925':ink;
+  c.lineWidth=unit*(.98+.33*Math.pow(load[i],.43))+(marked?1.35:0);
+  c.beginPath();c.moveTo(x0,y0);c.lineTo(X(e.x),Y(e.y));c.stroke()
+ }
+ if(opt.tips){
+   for(let i=0;i<n;i++){
+    const e=t.edges[i];if(count[i]===2||count[i]===1&&e.event!=='split')continue;
+    c.fillStyle=e.event==='stop'?'#9c9787':'#c5532a';c.beginPath();c.arc(X(e.x),Y(e.y),2.15,0,7);c.fill()
+   }
+ }
+ if(opt.base){
+   c.beginPath();c.arc(x,y,3.5,0,7);c.fillStyle='#d95832';c.fill();c.strokeStyle='#fffdf4';c.lineWidth=.8;c.stroke()
+ }
+ return detail;
+}
+Object.assign(M,{draw,frame,structure});
+})();
+
+</script><script>
+/* Generated by panel.cjs. Columns id, number of paired reversals, median depth and vertical span ratios. */
+window.responsePairs=[[1,22,3.64672,0.86517],[2,0,3.71246,3.64807],[3,1,3.57585,2.05876],[4,0,7.51144,1.95757],[5,0,5.37286,5.28076],[6,0,5.71196,2.95443],[7,1,5.79333,1.99507],[8,0,3.73868,3.28432],[9,6,6.35898,1.21155],[10,0,6.0987,3.11191],[11,1,2.56419,1.67358],[12,8,3.06034,1.20664],[13,4,6.05346,1.27148],[14,0,5.74483,2.98309],[15,0,4.04522,3.57028],[16,0,4.55321,2.97504],[17,1,6.29105,1.53939],[18,0,6.13542,3.38506],[19,20,3.87548,0.95013],[20,0,4.9881,3.59921],[21,6,2.48667,1.26649],[22,0,5.79466,5.79405],[23,0,5.81235,4.32375],[24,0,7.48413,2.42212],[25,1,5.73269,1.79657],[26,0,6.22712,5.65979],[27,0,3.55907,3.44506],[28,12,1.34338,1.01537],[29,0,5.08118,4.84798],[30,2,4.48369,1.61036],[31,5,2.75773,1.58675],[32,0,4.68495,4.68824],[33,0,6.52984,2.53416],[34,7,5.305,1.42414],[35,0,4.32646,4.24043],[36,3,3.94842,1.65875],[37,0,4.92805,1.97436],[38,0,2.38864,2.25188],[39,0,5.8574,3.66076],[40,1,6.10671,1.60892],[41,0,5.05365,5.1025],[42,0,5.59511,5.3758],[43,0,2.80037,2.64727],[44,2,3.2932,1.84969],[45,0,2.77921,2.66143],[46,0,5.43016,2.2735],[47,1,4.63146,2.13087],[48,0,3.95036,3.50896],[49,13,4.7121,1.05621],[50,20,2.63478,0.8976],[51,0,3.97624,3.97549],[52,0,2.77196,2.54723],[53,0,4.23455,2.48771],[54,2,4.69135,1.50564],[55,2,5.58023,1.51369],[56,0,3.26087,3.14735],[57,0,4.70598,4.53882],[58,0,5.53904,3.66847],[59,0,2.90409,2.56111],[60,0,5.8125,2.64698],[61,0,1.48358,1.43303],[62,0,6.83333,5.12383],[63,4,2.17468,1.33097],[64,0,7.57382,2.46822],[65,0,4.28615,4.25967],[66,3,3.6182,2.10293],[67,0,6.78718,4.49868],[68,5,1.963,1.82494],[69,0,4.50784,3.97886],[70,0,5.97834,5.79685],[71,1,4.56763,2.57412],[72,8,2.55557,1.24302],[73,0,3.15897,2.97804],[74,0,5.15887,3.29317],[75,5,0.97266,1.01884],[76,1,0.74643,0.90296],[77,0,6.53297,2.34347],[78,0,6.1952,3.45057],[79,0,5.9069,5.19454],[80,0,6,6.11541],[81,0,5.3555,1.89033],[82,0,5.34957,5.47],[83,2,2.41235,1.97091],[84,0,5.63777,2.24991],[85,0,4.74245,4.84292],[86,0,4.28676,2.89808],[87,0,3.32471,2.15518],[88,0,2.4179,1.55122],[89,0,5.8796,2.06792],[90,5,3.56292,1.4655],[91,13,2.3629,1.16095],[92,7,4.47784,1.26522],[93,7,6.0793,1.16392],[94,7,2.26674,1.51581],[95,2,5.58071,1.48792],[96,0,6.44272,4.00428],[97,0,2.97298,2.79699],[98,10,2.16718,1.1053],[99,0,6.7245,6.239],[100,5,1.89091,1.32273],[101,8,1.35388,1.2799],[102,6,2.76734,1.3313],[103,0,7.28854,2.10315],[104,0,5.27931,4.3729],[105,3,5.99895,2.24211],[106,2,3.37633,2.64142],[107,0,7.3968,2.37144],[108,1,1.74795,1.74509],[109,0,3.46295,2.75016],[110,0,7.15867,6.95327],[111,0,7.33097,3.46316],[112,0,6.16556,6.17984],[113,0,6.22368,2.97012],[114,0,5.69476,5.01618],[115,2,3.82592,1.51239],[116,0,5.03308,2.98417],[117,0,5.3216,2.63242],[118,0,4.78107,4.14793],[119,0,7.00731,6.90464],[120,0,4.82043,3.1414],[121,0,3.40378,3.23732],[122,4,2.83649,1.34079],[123,14,1.83961,1.0994],[124,0,3.58824,3.42543],[125,2,2.48207,1.922],[126,0,7.05496,7.03189],[127,0,7.15675,2.04894],[128,0,7.06607,5.34393],[129,1,5.60978,1.97438],[130,1,4.2621,2.11231],[131,0,5.36995,5.46751],[132,0,6.85535,6.32475],[133,0,4.20749,4.08235],[134,1,4.31421,2.9635],[135,0,5.59104,2.54026],[136,0,3.00867,2.9067],[137,2,5.49066,1.34096],[138,0,4.2464,2.82513],[139,0,5.6607,3.00833],[140,0,0.69437,0.89064],[141,0,3.30734,3.15404],[142,1,4.18321,2.48388],[143,6,2.77416,1.1758],[144,0,6.18755,2.46998],[145,1,5.46102,1.72785],[146,21,3.8373,0.90746],[147,0,6.55083,6.60713],[148,0,5.95855,4.31562],[149,0,4.84138,4.84041],[150,0,5.32192,2.64483],[151,0,2.00869,1.85102],[152,0,4.24827,4.11917],[153,0,5.34335,4.42732],[154,0,7.04865,2.34375],[155,0,5.30188,1.80353],[156,0,6.43075,4.87765],[157,0,6.99074,2.46095],[158,6,1.93726,1.29679],[159,0,5.62748,4.70619],[160,0,6.94872,6.00395],[161,0,3.95436,3.26792],[162,18,2.74228,0.96309],[163,0,6.92744,6.38247],[164,0,6.10156,6.11996],[165,3,4.29657,1.49991],[166,10,1.58982,1.14334],[167,0,5.23684,1.72771],[168,0,6.37054,2.56189],[169,0,6.41032,1.58245],[170,0,3.32471,3.12391],[171,0,5.84286,1.7428],[172,4,2.1856,1.7415],[173,0,2.75269,2.74701],[174,0,6.39394,3.51488],[175,2,3.73379,1.68416],[176,0,3.54495,3.2737],[177,0,6.14122,1.59459],[178,0,5.42039,3.43696],[179,0,3.33269,3.0519],[180,0,5.87014,1.55009],[181,3,7.56451,1.48789],[182,0,3.77665,3.6328],[183,0,6.17288,4.9364],[184,0,3.12938,3.07142],[185,5,1.2215,1.08506],[186,0,8.19006,2.01434],[187,0,5.1702,4.67504],[188,0,6.91151,6.83614],[189,3,2.37412,1.76378],[190,0,4.81603,4.71296],[191,3,3.22119,1.6721],[192,0,6.95918,3.35022],[193,0,3.25123,3.18824],[194,0,7.41531,2.55004],[195,1,5.30256,2.66674],[196,0,4.17652,4.09922],[197,1,7.13802,1.78653],[198,0,5.23974,5.03005],[199,5,3.48214,1.63212],[200,0,5.48667,2.34406],[201,0,5.95455,2.88154],[202,0,5.88489,3.62036],[203,4,4.53703,1.70186],[204,0,4.16802,3.41227],[205,8,3.05333,1.26551],[206,0,3.24387,3.20139],[207,20,3.09065,0.90142],[208,0,4.12778,4.11001],[209,5,2.72716,1.88654],[210,2,4.37861,1.68092],[211,8,4.55655,1.19552],[212,0,5.87277,5.03764],[213,0,2.9113,2.88748],[214,5,6.37063,1.46721],[215,0,6.77595,2.19077],[216,0,6.58774,2.69311],[217,10,1.80644,1.16341],[218,2,6.40659,1.64937],[219,0,5.97958,2.86919],[220,6,2.46955,1.40663],[221,6,5.15718,1.31537],[222,3,6.19576,1.44448],[223,15,3.34833,1.07231],[224,0,6.00595,2.42222],[225,0,6.37222,3.81278],[226,6,5.33221,1.14003],[227,0,6.39286,3.3937],[228,5,2.89015,1.33663],[229,0,7.62821,4.46787],[230,4,0.97882,0.88405],[231,0,3.35225,3.20882],[232,0,3.16603,3.12217],[233,0,6.80146,3.86302],[234,2,3.35248,1.80076],[235,7,4.09096,1.28723],[236,14,5.21411,1.04301],[237,0,3.09332,2.09955],[238,0,2.7445,2.66626],[239,0,6.03008,1.99961],[240,1,2.82308,2.31973],[241,0,5.34331,4.56856],[242,4,4.84512,1.19412],[243,0,4.68327,3.7713],[244,1,3.97619,2.1835],[245,2,4.01271,1.67263],[246,0,3.98726,2.13708],[247,1,5.88125,2.27954],[248,0,4.98413,4.45866],[249,0,6.62205,4.50713],[250,0,6.39556,3.38176],[251,11,6.17357,1.1874],[252,0,5.27123,1.71917],[253,0,5.70031,5.56082],[254,0,6.93042,3.67451],[255,0,7.67879,2.7804],[256,0,5.60031,2.80233],[257,8,1.46579,1.18582],[258,6,2.72426,1.23817],[259,0,3.925,3.87829],[260,0,5.51166,1.95238],[261,10,4.8381,1.18077],[262,1,4.71338,2.12974],[263,0,7.93301,3.74172],[264,0,3.1873,2.25234],[265,1,3.99351,2.50366],[266,5,6.19128,1.34548],[267,0,4.44459,3.1062],[268,0,6.27083,5.07166],[269,0,3.15968,2.83653],[270,0,5.10107,3.18868],[271,0,4.60703,3.33817],[272,1,4.64105,2.65619],[273,0,6.30453,6.35755],[274,0,6.94199,6.35911],[275,0,4.39512,4.24985],[276,0,3.35009,2.17693],[277,0,7.11091,1.91877],[278,0,5.33592,5.32839],[279,0,4.07518,4.08448],[280,2,3.93354,1.59574],[281,0,5.90614,4.65561],[282,0,6.42032,1.74886],[283,0,6.66288,6.60591],[284,2,5.5417,1.60903],[285,5,4.45891,1.52459],[286,0,6.91809,6.05548],[287,0,8.0444,3.91589],[288,0,4.45877,2.2938]];
+
+</script><script>
+/* Shape search over the 288 specimens. Works offline in the browser and in Node.
+   Images at different steps use the final frame of their own plant. */
+(function(root){
+'use strict';
+const M=typeof module!=='undefined'&&module.exports?require('./growth.js'):root.Morph;
+const D=18, steps=[80,160,240,320,400,480,560,640], last=steps.length-1;
+function imprint(t){
+ const {x0,x1,y0,y1}=t.bounds;
+ const s=(D-4)/Math.max(x1-x0,y1-y0,1),ox=(D-1-s*(x0+x1))*.5,oy=(D-1-s*(y0+y1))*.5;
+ const grid=new Float32Array(D*D),views=[];
+ let n=0;
+ for(const at of steps){
+   while(n<at){
+     const e=t.edges[n++];
+     const x=e.x*s+ox,y=e.y*s+oy,i=Math.floor(x),j=Math.floor(y),k=j*D+i;
+     const u=x-i,v=y-j;
+     grid[k]+=(1-u)*(1-v);grid[k+1]+=u*(1-v);grid[k+D]+=v*(1-u);grid[k+D+1]+=v*u
+   }
+   // Separable [1,2,1] smoothing. Square roots make the inner product
+   // the Bhattacharyya coefficient of the two normalized densities.
+   const rows=new Float32Array(D*D),out=new Float32Array(D*D);
+   for(let k=0;k<grid.length;k++)rows[k]=grid[k]*2+(k%D?grid[k-1]:0)+(k%D<D-1?grid[k+1]:0);
+   for(let k=0;k<grid.length;k++)out[k]=Math.sqrt((2*rows[k]+(rows[k-D]||0)+(rows[k+D]||0))/(16*at));
+   views.push(out)
+ }
+ return {ox,oy,views,m:t.m}
+}
+function overlap(a,b,j){
+ let v=0;
+ const x=a.views[j],y=b.views[j];
+ for(let k=0;k<x.length;k++)v+=x[k]*y[k];
+ const r2=(a.ox-b.ox)**2+(a.oy-b.oy)**2;
+ return Math.min(1,.9*v+.1*Math.exp(-r2/8))
+}
+function compare(a,b){
+ const score=overlap(a,b,last);
+ const early=steps.slice(0,last).map((_,j)=>overlap(a,b,j));
+ const weakest=Math.min(...early),at=steps[early.indexOf(weakest)];
+ const ratio=Math.max(a.m.depth/b.m.depth,b.m.depth/a.m.depth);
+ return {score,at,weakest,contrast:score-weakest,ratio,early}
+}
+const same=(t,p)=>t.seed===127&&M.genes.every(g=>t.p[g.id]===p[g.id]);
+let stock=null;
+function library(){
+ if(stock)return stock;
+ stock=Array.from({length:288},(_,i)=>{
+   const p=M.genome(i+1);
+   return {id:i+1,p,ref:imprint(M.grow(p,127))}
+ });
+ return stock
+}
+function rank(tree){
+ const q=imprint(tree);
+ return library().filter(x=>!same(tree,x.p)).map(x=>({id:x.id,m:x.ref.m,...compare(q,x.ref)}))
+  .sort((x,y)=>y.score-x.score||x.id-y.id).map((x,i)=>({...x,rank:i+1}))
+}
+function nearby(rows,order='similar'){
+ const shortlist=rows.slice(0,24);
+ if(order!=='similar')shortlist.sort((x,y)=>y[order]-x[order]||x.rank-y.rank);
+ return shortlist.slice(0,11)
+}
+const api={steps,imprint,compare,rank,nearby,library};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ShapeSearch=api
+})(globalThis);
+
+</script><script>
+/* A constructive counterexample. Every recorded symbol is a fork choice.
+   The two runs regenerate the internodes from buds, changing only their order. */
+(function(root){
+'use strict';
+const M=typeof module!=='undefined'&&module.exports?require('./growth.js'):root.Morph;
+function factorial(n){let x=1n;for(let k=2;k<=n;k++)x*=BigInt(k);return x}
+function count(t){
+ const total=factorial(t.edges.length);
+ const all=total/t.edges.reduce((p,e)=>p*BigInt(e.load),1n);
+ return String(all)
+}
+function histories(id,seed){
+ const p={...M.genome(id),beta:0,death:0},record=[];
+ const normal=M.grow(p,seed,M.BUDGET,{record});
+ const common=record.filter(x=>!x),a=record.filter(x=>x[0]==='0'),b=record.filter(x=>x[0]==='1');
+ const schedules=[common.concat(a,b),common.concat(b,a)];
+ const [left,right]=schedules.map(steps=>M.grow(p,seed,M.BUDGET,{steps}));
+ // Identify an edge by its bud lineage and extension ordinal within that lineage.
+ const identify=steps=>{
+   const visits=new Map();
+   return steps.map(s=>{let k=(visits.get(s)||0)+1;visits.set(s,k);return s+'/'+k})
+ };
+ const keys=schedules.map(identify);
+ const lookup=new Map(keys[1].map((k,i)=>[k,i]));
+ const distances=[0];
+ let maxError=0;
+ for(let i=0;i<M.BUDGET;i++){
+   const x=left.edges[i],y=right.edges[lookup.get(keys[0][i])];
+   const pa=keys[0][x.parent],pb=keys[1][y.parent];
+   if(pa!==pb||x.event!==y.event)throw Error('Different genealogy');
+   maxError=Math.max(maxError,Math.hypot(x.x-y.x,x.y-y.y));
+ }
+ const sa=new Set(),sb=new Set();
+ let shared=0;
+ for(let i=0;i<M.BUDGET;i++){
+   let x=keys[0][i],y=keys[1][i];
+   sa.add(x);if(sb.has(x))shared++;
+   sb.add(y);if(sa.has(y))shared++;
+   distances.push(i+1-shared)
+ }
+ const n=a.length+b.length;
+ const interleave=String(factorial(n)/(factorial(a.length)*factorial(b.length)));
+ return {id,seed,p,normal,left,right,schedules,keys,maxError,a:a.length,b:b.length,k:common.length,
+   peak:common.length+Math.min(a.length,b.length),interleave,total:count(normal),distances}
+}
+function toCSV(r){
+ const out=[['specimen','seed','route_draw','genealogy','parent','time_1','time_2','x_A','y_A','x_B','y_B','depth','event']];
+ const byKey=new Map(r.keys[1].map((k,j)=>[k,j]));
+ for(const e of r.left.edges){
+   const key=r.keys[0][e.i],q=r.right.edges[byKey.get(key)];
+   out.push([r.id,r.seed,r.drawSeed||'extreme','bud'+key,e.parent===-1?'origin':'bud'+r.keys[0][e.parent],e.i+1,q.i+1,e.x,e.y,q.x,q.y,e.depth,e.event]);
+ }
+ return out.map(line=>line.join(',')).join('\r\n')
+}
+const api={histories,count,toCSV};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.GrowthOrders=api
+})(globalThis);
+
+</script><script>
+/* Condition an ideal independent-choice version of the routing rule on the
+   observed final counts. Bud geometry is fixed. No signal or stopping.
+   A path through a fork is a word of A/B choices, weighted by its probability
+   under the forward model. Backtracking draws an exact conditional word.
+*/
+(function(root){
+'use strict';
+const M=typeof module!=='undefined'&&module.exports?require('./growth.js'):root.Morph;
+function logadd(a,b){
+ if(a===-Infinity)return b;
+ if(b===-Infinity)return a;
+ return Math.max(a,b)+Math.log1p(Math.exp(-Math.abs(b-a)))
+}
+function fork(a,b,p){
+ const w=b+1,n=a+b,full=(a+1)*w,f=new Float64Array(full);
+ const pa=new Float64Array(full),pb=new Float64Array(full),back=new Float64Array(full);
+ const weights=Array.from({length:Math.max(a,b)+1},(_,i)=>(1+i)**p.alpha);
+ const favor=1+4.8*p.bias**2;
+ for(let i=0;i<=a;i++)for(let j=0;j<=b;j++){
+   const k=i*w+j,x=favor*weights[i],y=weights[j];
+   pa[k]=Math.log(x/(x+y));pb[k]=Math.log(y/(x+y));
+   if(!k)continue;
+   const l=i?f[k-w]+pa[k-w]:-Infinity,r=j?f[k-1]+pb[k-1]:-Infinity;
+   f[k]=logadd(l,r);
+   back[k]=i===0?0:j===0?1:Math.exp(l-f[k])
+ }
+ // Marginal of the number of A steps at every local time.
+ const mass=new Float64Array(full);mass[full-1]=1;
+ for(let i=a;i>=0;i--)for(let j=b;j>=0;j--){
+   const k=i*w+j;
+   if(i)mass[k-w]+=mass[k]*back[k];
+   if(j)mass[k-1]+=mass[k]*(1-back[k]);
+ }
+ function interleave(A,B,u){
+   let i=a,j=b;const path=Array(n);
+   while(i+j>0){
+     const at=i+j-1;
+     path[at]=u()<back[i*w+j]?A[--i]:B[--j]
+   }
+   return path
+ }
+ let ab=0,ba=0;
+ for(let i=0;i<a;i++){ab+=pa[i*w];ba+=pa[i*w+b]}
+ for(let j=0;j<b;j++){ab+=pb[a*w+j];ba+=pb[j]}
+ return {w,a,b,mass,interleave,logEnd:f[full-1],logOrdered:logadd(ab,ba)-f[full-1]}
+}
+// Fixed prefix of a bud followed by a conditional split into two subtrees.
+function index(r){
+ const T=r.schedules[0];
+ function visit(items,d){
+   const n=items.length,common=items.filter(i=>T[i].length===d),m=common.length;
+   const a=items.filter(i=>T[i][d]==='0'),b=items.filter(i=>T[i][d]==='1');
+   if(!a.length&&!b.length)return {n,m,common};
+   const left=a.length?visit(a,d+1):null,right=b.length?visit(b,d+1):null;
+   return {n,m,common,left,right,dist:left&&right?fork(a.length,b.length,r.p):null}
+ }
+ return visit(T.map((_,i)=>i),0)
+}
+function drawIndices(node,u){
+ const a=node.left?drawIndices(node.left,u):[],b=node.right?drawIndices(node.right,u):[];
+ return node.common.concat(node.dist?node.dist.interleave(a,b,u):a.concat(b))
+}
+function pair(r,rootNode,drawSeed=20261212){
+ const u=M.sequence(drawSeed);
+ const indices=[drawIndices(rootNode,u),drawIndices(rootNode,u)];
+ const schedules=indices.map(row=>row.map(i=>r.schedules[0][i])),keys=indices.map(row=>row.map(i=>r.keys[0][i]));
+ const [left,right]=schedules.map(steps=>M.grow(r.p,r.seed,M.BUDGET,{steps}));
+ const seen=new Uint8Array(M.BUDGET),distances=[0];let common=0,peak=0,maxError=0;
+ for(let i=0;i<M.BUDGET;i++){
+   for(let k=0;k<=1;k++){
+     const ix=indices[k][i],a=r.left.edges[ix],b=(k?right:left).edges[i];
+     if(++seen[ix]===2)common++;
+     if(r.keys[0][a.parent]!==keys[k][b.parent]||a.event!==b.event)throw Error('Different ancestry');
+     maxError=Math.max(maxError,Math.hypot(a.x-b.x,a.y-b.y))
+   }
+   distances.push(i+1-common);if(distances[i+1]>distances[peak])peak=i+1
+ }
+ if(maxError!==0)throw Error('Noncommuting updates');
+ return {...r,drawSeed,keys,schedules,left,right,distances,peak,maxError}
+}
+// q[t][e] = conditional probability that internode e has already appeared
+// after t steps. Subtrees occupy consecutive blocks in this local ordering.
+function presence(node){
+ const {n,m,dist}=node,Q=Array.from({length:n+1},()=>new Float64Array(n));
+ for(let t=1;t<=n;t++)Q[t].fill(1,0,Math.min(t,m));
+ const L=node.left&&presence(node.left),R=node.right&&presence(node.right);
+ if(!dist){
+   const S=L||R;
+   if(S)for(let t=1;t<S.length;t++)Q[t+m].set(S[t],m);
+   return Q
+ }
+ const {a,b,w,mass}=dist;
+ for(let i=0;i<=a;i++)for(let j=0;j<=b;j++){
+   const v=mass[i*w+j];if(!v)continue;
+   const q=Q[m+i+j],x=L[i],y=R[j];
+   for(let k=0;k<a;k++)q[m+k]+=v*x[k];
+   for(let k=0;k<b;k++)q[m+a+k]+=v*y[k]
+ }
+ return Q
+}
+function means(node){
+ return presence(node).map(row=>row.reduce((sum,p)=>sum+Math.max(0,p*(1-p)),0))
+}
+const api={fork,index,pair,means};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.OrderBridge=api
+})(globalThis);
+
+</script><script>
+window.orderProfiles=[[{"name":"160 步","peak":107,"high":9.6275,"n":160,"s":[[0,0],[0.0125,0.00549],[0.025,0.02558],[0.0375,0.055007],[0.05,0.081769],[0.0625,0.128398],[0.075,0.162531],[0.0875,0.192287],[0.1,0.220627],[0.1125,0.250488],[0.125,0.280813],[0.1375,0.309647],[0.15,0.33669],[0.1625,0.363014],[0.175,0.388463],[0.1875,0.413733],[0.2,0.438815],[0.2125,0.463566],[0.225,0.48783],[0.2375,0.512262],[0.25,0.536275],[0.2625,0.560019],[0.275,0.583179],[0.2875,0.605852],[0.3,0.628049],[0.3125,0.64954],[0.325,0.670591],[0.3375,0.691203],[0.35,0.71134],[0.3625,0.731089],[0.375,0.750412],[0.3875,0.769099],[0.4,0.78726],[0.4125,0.804664],[0.425,0.821359],[0.4375,0.837347],[0.45,0.852675],[0.4625,0.867444],[0.475,0.881483],[0.4875,0.894883],[0.5,0.907796],[0.5125,0.920178],[0.525,0.931846],[0.5375,0.942637],[0.55,0.952576],[0.5625,0.961632],[0.575,0.969808],[0.5875,0.977076],[0.6,0.983461],[0.6125,0.988865],[0.625,0.993244],[0.6375,0.996582],[0.65,0.998822],[0.6625,0.999906],[0.66875,1],[0.675,0.999799],[0.6875,0.998501],[0.7,0.995936],[0.7125,0.99198],[0.725,0.986489],[0.7375,0.979436],[0.75,0.970823],[0.7625,0.960549],[0.775,0.948542],[0.7875,0.934604],[0.8,0.918565],[0.8125,0.90018],[0.825,0.879219],[0.8375,0.855577],[0.85,0.828991],[0.8625,0.799173],[0.875,0.765612],[0.8875,0.727937],[0.9,0.685594],[0.9125,0.638101],[0.925,0.584399],[0.9375,0.523664],[0.95,0.453955],[0.9625,0.372777],[0.975,0.276436],[0.9875,0.158011],[1,0]]},{"name":"320 步","peak":213,"high":18.9893,"n":320,"s":[[0,0],[0.0125,0.012894],[0.025,0.041854],[0.0375,0.083511],[0.05,0.11467],[0.0625,0.147388],[0.075,0.178133],[0.0875,0.207313],[0.1,0.236265],[0.1125,0.264999],[0.125,0.293723],[0.1375,0.322079],[0.15,0.349968],[0.1625,0.37723],[0.175,0.404175],[0.1875,0.430794],[0.2,0.457015],[0.2125,0.48251],[0.225,0.50735],[0.2375,0.531791],[0.25,0.555865],[0.2625,0.579517],[0.275,0.602578],[0.2875,0.624875],[0.3,0.646513],[0.3125,0.667736],[0.325,0.688469],[0.3375,0.708435],[0.35,0.727883],[0.3625,0.746735],[0.375,0.765],[0.3875,0.78272],[0.4,0.799838],[0.4125,0.816343],[0.425,0.832343],[0.4375,0.847563],[0.45,0.862095],[0.4625,0.876114],[0.475,0.889583],[0.4875,0.902439],[0.5,0.914673],[0.5125,0.926219],[0.525,0.936961],[0.5375,0.946957],[0.55,0.956222],[0.5625,0.964706],[0.575,0.972326],[0.5875,0.97912],[0.6,0.985076],[0.6125,0.990143],[0.625,0.994285],[0.6375,0.997349],[0.65,0.999265],[0.6625,0.999994],[0.665625,1],[0.675,0.999535],[0.6875,0.997844],[0.7,0.994962],[0.7125,0.990621],[0.725,0.984872],[0.7375,0.977712],[0.75,0.96898],[0.7625,0.958636],[0.775,0.946497],[0.7875,0.932309],[0.8,0.915968],[0.8125,0.897366],[0.825,0.876236],[0.8375,0.85242],[0.85,0.825529],[0.8625,0.795347],[0.875,0.761617],[0.8875,0.724031],[0.9,0.681896],[0.9125,0.634338],[0.925,0.580901],[0.9375,0.520137],[0.95,0.450379],[0.9625,0.36975],[0.975,0.273861],[0.9875,0.156395],[1,0]]},{"name":"640 步","peak":425,"high":37.5728,"n":640,"s":[[0,0],[0.0125,0.021209],[0.025,0.058799],[0.0375,0.092469],[0.05,0.123742],[0.0625,0.155051],[0.075,0.186255],[0.0875,0.216883],[0.1,0.247225],[0.1125,0.276707],[0.125,0.305738],[0.1375,0.334292],[0.15,0.362027],[0.1625,0.389262],[0.175,0.415759],[0.1875,0.441603],[0.2,0.466966],[0.2125,0.491887],[0.225,0.516091],[0.2375,0.539962],[0.25,0.563428],[0.2625,0.586358],[0.275,0.608762],[0.2875,0.630586],[0.3,0.651956],[0.3125,0.672917],[0.325,0.693232],[0.3375,0.712941],[0.35,0.732137],[0.3625,0.750833],[0.375,0.768961],[0.3875,0.786565],[0.4,0.803525],[0.4125,0.819826],[0.425,0.835498],[0.4375,0.85048],[0.45,0.864862],[0.4625,0.878615],[0.475,0.891859],[0.4875,0.904482],[0.5,0.916456],[0.5125,0.927717],[0.525,0.938308],[0.5375,0.948195],[0.55,0.957288],[0.5625,0.965523],[0.575,0.973009],[0.5875,0.979612],[0.6,0.985421],[0.6125,0.990304],[0.625,0.994269],[0.6375,0.997335],[0.65,0.99927],[0.6625,0.999995],[0.6640625,1],[0.675,0.999561],[0.6875,0.997959],[0.7,0.995009],[0.7125,0.990646],[0.725,0.984811],[0.7375,0.97742],[0.75,0.96852],[0.7625,0.958072],[0.775,0.94581],[0.7875,0.931568],[0.8,0.915159],[0.8125,0.896539],[0.825,0.875441],[0.8375,0.851694],[0.85,0.825064],[0.8625,0.79524],[0.875,0.761902],[0.8875,0.724547],[0.9,0.68256],[0.9125,0.63527],[0.925,0.581887],[0.9375,0.521118],[0.95,0.451296],[0.9625,0.370098],[0.975,0.273865],[0.9875,0.156329],[1,0]]}],[{"name":"首次 · 公平","peak":322,"high":3.5832,"n":640,"s":[[0,0],[0.0125,0.09295],[0.025,0.236076],[0.0375,0.320443],[0.05,0.385909],[0.0625,0.440737],[0.075,0.488426],[0.0875,0.530839],[0.1,0.569111],[0.1125,0.603996],[0.125,0.636029],[0.1375,0.665604],[0.15,0.693023],[0.1625,0.718524],[0.175,0.742297],[0.1875,0.764498],[0.2,0.785257],[0.2125,0.804683],[0.225,0.822867],[0.2375,0.839889],[0.25,0.855817],[0.2625,0.870709],[0.275,0.884618],[0.2875,0.897589],[0.3,0.909662],[0.3125,0.920871],[0.325,0.931248],[0.3375,0.94082],[0.35,0.949613],[0.3625,0.957646],[0.375,0.96494],[0.3875,0.97151],[0.4,0.977373],[0.4125,0.98254],[0.425,0.987023],[0.4375,0.990831],[0.45,0.993971],[0.4625,0.996451],[0.475,0.998276],[0.4875,0.999448],[0.5,0.999971],[0.503125,1],[0.5125,0.999845],[0.525,0.99907],[0.5375,0.997644],[0.55,0.995566],[0.5625,0.992829],[0.575,0.98943],[0.5875,0.985361],[0.6,0.980614],[0.6125,0.975178],[0.625,0.969042],[0.6375,0.962192],[0.65,0.954613],[0.6625,0.946288],[0.675,0.937196],[0.6875,0.927314],[0.7,0.916618],[0.7125,0.905078],[0.725,0.892662],[0.7375,0.879332],[0.75,0.865048],[0.7625,0.849762],[0.775,0.833418],[0.7875,0.815956],[0.8,0.797302],[0.8125,0.777374],[0.825,0.756073],[0.8375,0.733283],[0.85,0.708866],[0.8625,0.682655],[0.875,0.654441],[0.8875,0.623967],[0.9,0.5909],[0.9125,0.554802],[0.925,0.515071],[0.9375,0.470841],[0.95,0.420779],[0.9625,0.362616],[0.975,0.291871],[0.9875,0.196958],[1,0]]},{"name":"首次 · 原权重","peak":268,"high":3.6507,"n":640,"s":[[0,0],[0.0125,0.154302],[0.025,0.359063],[0.0375,0.455803],[0.05,0.526507],[0.0625,0.583169],[0.075,0.630625],[0.0875,0.671428],[0.1,0.707123],[0.1125,0.738732],[0.125,0.766968],[0.1375,0.792357],[0.15,0.815295],[0.1625,0.83609],[0.175,0.854988],[0.1875,0.872188],[0.2,0.887855],[0.2125,0.902124],[0.225,0.91511],[0.2375,0.926911],[0.25,0.93761],[0.2625,0.947281],[0.275,0.955987],[0.2875,0.963781],[0.3,0.970713],[0.3125,0.976824],[0.325,0.982154],[0.3375,0.986734],[0.35,0.990595],[0.3625,0.993762],[0.375,0.996259],[0.3875,0.998107],[0.4,0.999323],[0.4125,0.999925],[0.41875,1],[0.425,0.999926],[0.4375,0.999339],[0.45,0.998175],[0.4625,0.996443],[0.475,0.99415],[0.4875,0.991304],[0.5,0.987908],[0.5125,0.983968],[0.525,0.979485],[0.5375,0.974461],[0.55,0.968895],[0.5625,0.962787],[0.575,0.956134],[0.5875,0.948933],[0.6,0.941178],[0.6125,0.932862],[0.625,0.923979],[0.6375,0.914517],[0.65,0.904466],[0.6625,0.893813],[0.675,0.882542],[0.6875,0.870636],[0.7,0.858075],[0.7125,0.844836],[0.725,0.830893],[0.7375,0.816216],[0.75,0.80077],[0.7625,0.784518],[0.775,0.767414],[0.7875,0.749407],[0.8,0.730435],[0.8125,0.71043],[0.825,0.689307],[0.8375,0.666969],[0.85,0.643297],[0.8625,0.618146],[0.875,0.591338],[0.8875,0.562649],[0.9,0.531787],[0.9125,0.498369],[0.925,0.461865],[0.9375,0.421513],[0.95,0.376141],[0.9625,0.323773],[0.975,0.260559],[0.9875,0.176632],[1,0]]},{"name":"全部 · 公平","peak":440,"high":41.7655,"n":640,"s":[[0,0],[0.0125,0.012101],[0.025,0.037001],[0.0375,0.062203],[0.05,0.087245],[0.0625,0.11304],[0.075,0.139077],[0.0875,0.165274],[0.1,0.191434],[0.1125,0.217578],[0.125,0.243819],[0.1375,0.269836],[0.15,0.295665],[0.1625,0.321455],[0.175,0.347115],[0.1875,0.372491],[0.2,0.397587],[0.2125,0.422264],[0.225,0.446588],[0.2375,0.470595],[0.25,0.494292],[0.2625,0.517638],[0.275,0.54065],[0.2875,0.563302],[0.3,0.585564],[0.3125,0.607552],[0.325,0.629184],[0.3375,0.650388],[0.35,0.671154],[0.3625,0.691425],[0.375,0.711191],[0.3875,0.73046],[0.4,0.749245],[0.4125,0.767549],[0.425,0.785359],[0.4375,0.802647],[0.45,0.819409],[0.4625,0.835626],[0.475,0.851282],[0.4875,0.866347],[0.5,0.880799],[0.5125,0.894601],[0.525,0.907719],[0.5375,0.920126],[0.55,0.931799],[0.5625,0.942702],[0.575,0.952791],[0.5875,0.962026],[0.6,0.970366],[0.6125,0.977777],[0.625,0.984227],[0.6375,0.989687],[0.65,0.99407],[0.6625,0.997287],[0.675,0.999279],[0.6875,1],[0.7,0.999407],[0.7125,0.99743],[0.725,0.993971],[0.7375,0.988936],[0.75,0.982225],[0.7625,0.973722],[0.775,0.963286],[0.7875,0.950767],[0.8,0.935999],[0.8125,0.918792],[0.825,0.898951],[0.8375,0.876241],[0.85,0.850358],[0.8625,0.820935],[0.875,0.787562],[0.8875,0.74978],[0.9,0.707001],[0.9125,0.658477],[0.925,0.603255],[0.9375,0.540108],[0.95,0.467342],[0.9625,0.382492],[0.975,0.281893],[0.9875,0.159196],[1,0]]},{"name":"全部 · 原权重","peak":425,"high":37.5728,"n":640,"s":[[0,0],[0.0125,0.021209],[0.025,0.058799],[0.0375,0.092469],[0.05,0.123742],[0.0625,0.155051],[0.075,0.186255],[0.0875,0.216883],[0.1,0.247225],[0.1125,0.276707],[0.125,0.305738],[0.1375,0.334292],[0.15,0.362027],[0.1625,0.389262],[0.175,0.415759],[0.1875,0.441603],[0.2,0.466966],[0.2125,0.491887],[0.225,0.516091],[0.2375,0.539962],[0.25,0.563428],[0.2625,0.586358],[0.275,0.608762],[0.2875,0.630586],[0.3,0.651956],[0.3125,0.672917],[0.325,0.693232],[0.3375,0.712941],[0.35,0.732137],[0.3625,0.750833],[0.375,0.768961],[0.3875,0.786565],[0.4,0.803525],[0.4125,0.819826],[0.425,0.835498],[0.4375,0.85048],[0.45,0.864862],[0.4625,0.878615],[0.475,0.891859],[0.4875,0.904482],[0.5,0.916456],[0.5125,0.927717],[0.525,0.938308],[0.5375,0.948195],[0.55,0.957288],[0.5625,0.965523],[0.575,0.973009],[0.5875,0.979612],[0.6,0.985421],[0.6125,0.990304],[0.625,0.994269],[0.6375,0.997335],[0.65,0.99927],[0.6625,0.999995],[0.6640625,1],[0.675,0.999561],[0.6875,0.997959],[0.7,0.995009],[0.7125,0.990646],[0.725,0.984811],[0.7375,0.97742],[0.75,0.96852],[0.7625,0.958072],[0.775,0.94581],[0.7875,0.931568],[0.8,0.915159],[0.8125,0.896539],[0.825,0.875441],[0.8375,0.851694],[0.85,0.825064],[0.8625,0.79524],[0.875,0.761902],[0.8875,0.724547],[0.9,0.68256],[0.9125,0.63527],[0.925,0.581887],[0.9375,0.521118],[0.95,0.451296],[0.9625,0.370098],[0.975,0.273865],[0.9875,0.156329],[1,0]]}]];
+
+</script><script>
+/* Browser and Node build helper. Profiles come from short-budget scans
+   and the matched order controls. Both panels normalize each curve by its
+   maximum, so the y-axis tracks time of divergence, not its magnitude. */
+(function(root){
+function summarize(curves,controls){
+ const prep=(name,rows,field)=>{
+   const v=rows.map(r=>r[field]);
+   const high=Math.max(...v),peak=v.indexOf(high);
+   const x=v.map((p,i)=>[i/(v.length-1),p/high]).filter((r,i)=>i%Math.max(1,(v.length-1)/80)===0||i===peak);
+   return {name,peak,high:+high.toFixed(4),n:v.length-1,s:x.map(([a,b])=>[+a.toFixed(7),+b.toFixed(6)])}
+ };
+ const setA=[160,320,640].map(n=>prep(n+' 步',curves.filter(r=>r[0]===n),3));
+ const setB=['首次 · 公平','首次 · 原权重','全部 · 公平','全部 · 原权重'].map((s,i)=>prep(s,controls,i+2));
+ return [setA,setB]
+}
+function paint(canvas,data){
+ const g=canvas.getContext('2d'),W=1600,H=924;
+ canvas.width=W;canvas.height=H;
+ const dark='#163c30',grey='#556f60',orange='#b64a22',colors=[dark,'#3d7da2',orange,'#997122'];
+ const write=(s,x,y,size=23,color=dark,align='left',bold=false)=>{
+   g.textAlign=align;g.font=(bold?'bold ':'')+size+'px Microsoft YaHei,sans-serif';g.fillStyle=color;g.fillText(s,x,y)
+ };
+ const line=(x,y,u,v,c,w=1)=>{g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.lineWidth=w;g.strokeStyle=c;g.stroke()};
+ const disc=(x,y,c,r)=>{g.beginPath();g.fillStyle=c;g.arc(x,y,r,0,Math.PI*2);g.fill()};
+ g.fillStyle='#f6f5ed';g.fillRect(0,0,W,H);
+ write('什么时候看，最容易看到差异？',43,74,45,dark,'left',true);
+ write('DIGITAL PLANT     /     02',1550,67,23,grey,'right');
+ write('288 组参数，每组固定终态，比较两次独立抽取的生长次序。纵轴为平均独有节数相对于各条曲线峰值的比例。',46,126,25,grey);
+ for(let i=0;i<2;i++){
+   const x0=44+770*i,L=x0+75,T=322,P=602,F=326,Y=v=>T+(1-v)*F,X=v=>L+P*v;
+   g.fillStyle='#fffef9';g.fillRect(x0,168,740,612);
+   write(i?'B    固定 640 步，改变可重排的分叉':'A    生长预算从 160 到 640 步',x0+32,226,29,dark,'left',true);
+   write(i?'首次只打乱第一处分叉，全部允许逐层重排。':'每种预算都按各分叉原有的资源权重抽样。',x0+32,270,22,grey);
+   for(let k=0;k<=4;k++){
+     const j=k/4;
+     line(L,Y(j),X(1),Y(j),'#d4ded2');write(k*25+'%',L-10,Y(j)+6,17,grey,'right');
+     write(k*25+'%',X(j),Y(0)+31,19,grey,'center')
+   }
+   for(let j of [.5,2/3]){
+     g.setLineDash([5,6]);line(X(j),T-10,X(j),Y(0),'#9da594',2);g.setLineDash([]);
+     write(j===.5?'1/2':'2/3',X(j),T-18,17,grey,'center')
+   }
+   data[i].forEach(({name,n,peak,s},j)=>{
+     const color=i?[colors[1],colors[3],colors[0],colors[2]][j]:colors[j];
+     const dash=i?[[10,5],[3,5],[14,6],[]][j]:[[],[12,6],[4,7]][j];
+     g.strokeStyle=color;g.lineWidth=i?3.8:5-j;g.setLineDash(dash);g.beginPath();
+     for(const [f,y] of s)g.lineTo(X(f),Y(y));
+     g.stroke();g.setLineDash([]);disc(X(peak/n),T,color,5);
+     const a=x0+25+(i?176:234)*j;
+     line(a,725,a+20,725,color,4);write(name,a+28,731,i?18:21,color,'left',true);
+     write(i?'峰值 '+peak+' 步':peak+' / '+n+' 步',a+28,758,18,grey)
+   })
+ }
+ write('横轴为已用生长步数占总预算的比例。A 中三条曲线几乎重合。B 中“公平”固定每侧的抽签概率为 1/2，再给定最终节数。',47,835,22,dark);
+ write('同一株独有的枝节数按谱系计。图形由全精度曲线抽点绘制，峰值取逐步计算结果。β = μ = 0，发育种子 127。',47,883,22,grey);
+ return canvas
+}
+if(typeof module!=='undefined'&&module.exports){
+ const fs=require('node:fs');
+ const read=f=>fs.readFileSync(require('node:path').join(__dirname,'../data',f),'utf8').trim().split(/\r?\n/).slice(1).map(x=>x.split(',').map(Number));
+ const rows=summarize(read('scale_curves.csv'),read('order_controls.csv'));
+ fs.writeFileSync(require('node:path').join(__dirname,'timing_data.js'),'window.orderProfiles='+JSON.stringify(rows)+';\n')
+}else root.drawTiming=paint
+})(globalThis);
+
+</script><script>
+/* Same skeleton, two growth histories. Interactive canvas + optional film renderer. */
+(function(root){
+'use strict';
+const M=root.Morph,G=root.GrowthOrders;
+const cream='#f5f4eb',white='#fffef9',ink='#193e32',orange='#bc5228',grey='#597164';
+function short(s){return s[0]+'.'+s.slice(1,4)+' × 10^'+(s.length-1)}
+function make(canvas){
+ const tmp=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ const W=1600,H=880,w=747,h=454;
+ canvas.width=W;canvas.height=H;
+ tmp.style.cssText='position:fixed;top:0;left:-2000px;width:'+w+'px;height:'+h+'px';
+ document.body.appendChild(tmp);
+ const write=(text,x,y,font='25px Microsoft YaHei,sans-serif',color=ink,align='left')=>{
+   ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(text,x,y)
+ };
+ function paint(r,n){
+   const common=n-r.distances[n];
+   const mono='27px Consolas,monospace';
+   ctx.fillStyle=cream;ctx.fillRect(0,0,W,H);
+   write('同一株，两段生长史',40,68,'bold 47px SimSun,serif');
+   write('Two histories, one form',493,66,'italic 36px Georgia',grey);
+   write('STEP    '+String(n).padStart(3,'0')+'   /   640',1555,64,'bold 31px Consolas,monospace',ink,'right');
+   [r.left,r.right].forEach((t,i)=>{
+     const x=i?814:39;
+     ctx.fillStyle=white;ctx.fillRect(x,108,w,h+78);
+     write(r.drawSeed?'条件抽样 '+(i?'②':'①'):i?'先长 B 枝':'先长 A 枝',x+25,157,'bold 29px Microsoft YaHei,sans-serif');
+     const other=new Set(r.keys[1-i].slice(0,n));
+     const info=M.draw(tmp,t,{n,base:true,pad:17,thick:1.42,mark:j=>!other.has(r.keys[i][j])});
+     ctx.drawImage(tmp,x,175,w,h);
+     write(info.forks+' 分枝   ·   最长路径 '+info.depth+' 节',x+w-25,155,'24px Microsoft YaHei,sans-serif',grey,'right')
+   });
+   const loc=j=>41+j*(W-82)/640;
+   ctx.fillStyle='#d7ddcf';ctx.fillRect(41,689,W-82,4);
+   ctx.fillStyle=ink;ctx.fillRect(41,689,loc(n)-41,4);
+   const marker=r.drawSeed?r.best:r.peak;
+   for(let k of [0,marker,640]){
+     ctx.fillStyle=ink;ctx.fillRect(loc(k)-1,681,2,19);
+     write(k===marker?'第 '+k+' 步 · '+(r.drawSeed?'平均差异最大':'差异最大'):String(k),loc(k),733,'23px Microsoft YaHei,sans-serif',grey,k===0?'left':k===640?'right':'center')
+   }
+   ctx.fillStyle=orange;ctx.beginPath();ctx.arc(loc(n),691,9,0,2*Math.PI);ctx.fill();
+   write('共同枝节  '+common,41,807,'bold 32px Microsoft YaHei,sans-serif');
+   write('各自独有  '+r.distances[n],386,807,'bold 32px Microsoft YaHei,sans-serif',r.distances[n]?orange:ink);
+   write(n===640?'所有端点与连接完全重合':r.drawSeed?'本步平均各自独有 '+r.means[n].toFixed(1)+' 节':n<=r.k?'首次分叉前，同一条主轴':'成熟骨架相同，生长顺序不同',1558,806,'bold 31px Microsoft YaHei,sans-serif',ink,'right');
+   write('M-'+String(r.id).padStart(3,'0')+'    /    SEED '+r.seed+'    /    β = μ = 0'+(r.drawSeed?'    /    DRAW '+r.drawSeed:''),41,851,'21px Consolas,monospace',grey);
+   write('DIGITAL PLANT    /    02',1558,851,'21px Consolas,monospace',grey,'right')
+ }
+ return {paint,close:()=>tmp.remove()}
+}
+function openView(){
+ const modal=document.getElementById('modal'),get=id=>document.getElementById(id);
+ if(modal.open)return;
+ get('dialogTitle').textContent='终态能告诉我们多少？';
+ get('inner').innerHTML='<canvas id="histories"></canvas><div class="sync"><button id="hPlay">播放</button><input id="hTime" type="range" min="0" max="640" step="1" aria-label="两株的生长时刻"><button id="hPeak">最大差异</button><button id="hEnd">终态</button></div><div class="storyfoot"><div class="line"><select id="historyCase" aria-label="切换反例"><option value="154,40">M-154 · 种子 40</option><option value="135,88">M-135 · 种子 88</option><option value="200,127">M-200 · 种子 127</option><option value="24,127">M-024 · 种子 127</option></select><select id="hMode" aria-label="生长次序"><option value="extreme">两种极端顺序</option><option value="conditional">按条件概率抽样</option></select><button id="redrawOrders" hidden>再抽一对</button><button id="histPNG">保存当前帧</button><button id="histCSV">逐节对照 CSV</button><button id="hTiming">288 组曲线</button></div></div><p id="explainOrder"></p><div id="timingBlock" hidden><canvas id="timePlot" style="width:100%;height:auto;margin:8px 0"></canvas><div class="storyfoot"><span>所有层级按原权重抽样时，640 步中平均差异在第 425 步最大。</span><button id="saveTiming">保存曲线</button></div></div>';
+ modal.className='large orderDialog';modal.showModal();
+ const slider=get('hTime'),canvas=get('histories'),view=make(canvas);
+ let r,n=0,playing=false,ref=0;
+ let base,dist,means,best,sampleSeed=20261212;
+ const B=root.OrderBridge;
+ function update(step){
+   n=Math.round(step);view.paint(r,n);slider.value=n;
+   slider.style.setProperty('--fill',n/6.4+'%')
+ }
+ function pause(){playing=false;cancelAnimationFrame(ref);get('hPlay').textContent=n===640?'重播':'播放'}
+ function showMode(){
+   pause();
+   const sampled=get('hMode').value==='conditional';
+   get('redrawOrders').hidden=!sampled;
+   get('hPeak').textContent=sampled?'平均差异最大':'最大差异';
+   if(sampled){
+     if(!dist){dist=B.index(base);means=B.means(dist);best=means.indexOf(Math.max(...means))}
+     r={...B.pair(base,dist,sampleSeed),means,best};
+     get('explainOrder').innerHTML='固定枝节及其连接，按每个分叉的资源概率重新分配次序。两次独立抽样，理论上每株独有节数的期望在第 <b>'+best+' 步</b>最高，约 <b>'+means[best].toFixed(2)+' 节</b>。这一对实际差异在第 '+r.peak+' 步首次最大，各自独有 '+r.distances[r.peak]+' 节。橙色标出各自独有的枝节。';
+     update(best);pause();return
+   }
+   r=base;
+   get('explainOrder').innerHTML='关闭邻域反馈和停长，固定分枝规则与种子。共同主轴有 <b>'+r.k+'</b> 节，之后两侧各长 <b>'+r.a+'</b> 和 <b>'+r.b+'</b> 节。只改生长机会的先后，保留两侧内部次序，就有约 <b>'+short(r.interleave)+'</b> 种排法。这里指定两种极端顺序重新生长。橙色标出这一株已长出、另一株尚未长出的枝节。';
+   update(r.peak);pause()
+ }
+ function load(){
+   base=G.histories(...get('historyCase').value.split(',').map(Number));
+   sampleSeed=20261212;dist=null;showMode()
+ }
+ get('hMode').onchange=showMode;
+ get('redrawOrders').onclick=()=>{sampleSeed++;showMode()};
+ get('hPlay').onclick=()=>{
+   if(playing){pause();return}
+   if(n===640||n===(r.drawSeed?best:r.peak))update(0);
+   const start=performance.now(),pos=n;playing=true;get('hPlay').textContent='暂停';
+   const tick=now=>{
+     if(!playing)return;
+     update(Math.max(pos,Math.min(640,pos+(now-start)*.064)));
+     if(n===640)pause();else ref=requestAnimationFrame(tick)
+   };
+   ref=requestAnimationFrame(tick)
+ };
+ slider.oninput=()=>{update(+slider.value);pause()};
+ get('hPeak').onclick=()=>{update(r.drawSeed?best:r.peak);pause()};
+ get('hEnd').onclick=()=>{update(640);pause()};
+ get('historyCase').onchange=load;
+ function save(data,suffix){
+   const a=document.createElement('a'),url=URL.createObjectURL(data);
+   a.href=url;a.download='orders-'+r.id+'-s'+r.seed+'-'+(r.drawSeed?'draw'+r.drawSeed+'-':'')+suffix;a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),2000)
+ }
+ get('hTiming').onclick=()=>{
+   const block=get('timingBlock');
+   block.hidden=!block.hidden;
+   get('hTiming').textContent=block.hidden?'288 组曲线':'收起曲线';
+   if(!block.hidden){
+     root.drawTiming(get('timePlot'),root.orderProfiles);
+     modal.scrollTo({top:modal.scrollHeight,behavior:'smooth'})
+   }
+ };
+ get('saveTiming').onclick=()=>get('timePlot').toBlob(blob=>save(blob,'timing-population.png'));
+ get('histPNG').onclick=()=>{pause();const at=n;canvas.toBlob(blob=>save(blob,at+'.png'))};
+ get('histCSV').onclick=()=>{pause();save(new Blob(['\ufeff'+G.toCSV(r)],{type:'text/csv;charset=utf-8'}),'table.csv')};
+ modal.addEventListener('close',()=>{playing=false;cancelAnimationFrame(ref);view.close()},{once:true});
+ load()
+}
+root.TwinView={make,openView};
+})(globalThis);
+
+</script><script>
+/* Local, offline exploration UI. No server, fonts, or network requests. */
+(function(){
+'use strict';
+const M=window.Morph,{BUDGET:N,genes,grow,genome,fmt,snap,frame,draw,structure,normalize,sequence}=M;
+const $=id=>document.getElementById(id), $$=s=>Array.from(document.querySelectorAll(s));
+const glyph=name=>'<svg aria-hidden="true"><use href="#ico-'+name+'"/></svg>';
+const keyOf=x=>JSON.stringify([x.seed,...genes.map(g=>x.p[g.id])]);
+const snapshot=x=>({name:x.name,seed:x.seed,p:{...x.p}});
+const pad=n=>String(n).padStart(3,'0');
+const filetag=()=>current.name.replace(/[^A-Za-z0-9_-]/g,'')+'-s'+current.seed;
+const small=()=>matchMedia('(max-width:760px)').matches;
+const randomSeed=()=>Math.floor(Math.random()*999999)+1;
+const seedValue=v=>Math.min(99999999,Math.max(1,Math.trunc(+v)||127));
+const storage='digital-plant.morph02.user.v1';
+let saved=[],persist=true;
+function clean(x){
+ if(!x||!x.p||!genes.every(g=>Number.isFinite(x.p[g.id]))||!Number.isFinite(x.seed))throw Error('invalid');
+ return {name:String(x.name||'NEW').replace(/[^A-Za-z0-9_·+.-]/g,'').slice(0,23)||'NEW',p:normalize(x.p),seed:seedValue(x.seed)};
+}
+try{saved=JSON.parse(localStorage.getItem(storage)||'[]').map(clean)}catch{persist=false}
+function remember(){
+ try{localStorage.setItem(storage,JSON.stringify(saved))}catch{persist=false}
+ $('savedCount').textContent=saved.length||'';
+}
+let timer;function toast(msg){clearTimeout(timer);$('toast').textContent=msg;$('toast').classList.add('on');timer=setTimeout(()=>$('toast').classList.remove('on'),2500)}
+function button(id,text,icon='',klass=''){return '<button id="'+id+'" class="'+klass+'">'+(icon?glyph(icon):'')+text+'</button>'}
+function select(id,label,opts,value){return '<select id="'+id+'" aria-label="'+label+'">'+opts.map(([k,t])=>'<option '+(String(k)===String(value)?'selected':'')+' value="'+k+'">'+t+'</option>').join('')+'</select>'}
+function check(id,label,v){return '<label><input id="'+id+'" type="checkbox" '+(v?'checked':'')+'>'+label+'</label>'}
+function rangeFill(el){el.style.setProperty('--fill',100*(el.value-el.min)/(el.max-el.min)+'%')}
+function named(id,seed=127){return {name:'M-'+pad(id),p:genome(id),seed,id}}
+const first=[84,13,39,24,57,18,1,35,92,62,55,26,14,34,50,4,80,49,36,10,94,27,73,67];
+const defaultIds=first.concat(Array.from({length:288},(_,i)=>i+1).filter(i=>!first.includes(i)));
+let catalog=defaultIds.map(i=>named(i)),sort='featured',page=0,tab='gallery',items=[],records=[],showSame=false;
+let base=named(84),current=snapshot(base),tree=grow(base.p,base.seed),anchor=tree;
+let mapBase=snapshot(base),ax='alpha',ay='beta',dim=7,metric='depth',lastMap=null;
+let parent=snapshot(base),power=20,mutationSeed=127,partner=-1,lastFamily=null;
+let together=false,lastPaint=-1,step=N,overlay=false,paused=true,raf=0,block=12;
+let mapScale=false,mode='single';
+const label=k=>genes.find(g=>g.id===k);
+function indexSaved(x){const code=keyOf(x);return saved.findIndex(s=>keyOf(s)===code)}
+const descs={depth:'最长路径',forks:'分枝点',width:'横向跨度',span:'纵向跨度',dominance:'优势侧占比',stops:'停长芽',none:'仅骨架'};
+function quant(t,k){
+ const val=t.m[k];return k==='none'||val==null?null:k==='dominance'?Math.round(val*100):Math.round(val);
+}
+function tag(t){
+ const x=t.m;
+ return x.aspect>1.5?'横展':x.aspect<.32?'狭长':x.depth>250?'长轴':x.forks>=120?'密分枝':x.forks<50?'疏分枝':'混合型';
+}
+function info(t){
+ const m=t.m;
+ return '跨度 '+m.width.toFixed(1)+' × '+m.span.toFixed(1)+'  ·  最长路径 '+m.depth+'  ·  分枝点 '+m.forks;
+}
+function showTitle(zh,en,pre){$('overline').textContent=pre;$('headline').innerHTML=zh+'<small>'+en+'</small>'}
+function display(baseItem,reset=true,follow=false){
+ if(reset){base=snapshot(baseItem);anchor=grow(base.p,base.seed);overlay=false}
+ current=snapshot(baseItem);tree=reset?anchor:grow(current.p,current.seed);
+ refreshPanel();highlight();
+ if(follow&&small())document.querySelector('aside').scrollIntoView({behavior:'smooth',block:'start'})
+}
+function highlight(){
+ const id=keyOf(current);
+ for(const r of records){
+   const on=keyOf(r.item)===id;
+   r.el.classList.toggle('chosen',on);r.el.setAttribute('aria-pressed',on);
+   if(r.el.classList.contains('card')){
+     r.el.querySelector('.badge').innerHTML=indexSaved(r.item)>=0?glyph('heart'):'<i class="dot"></i>';
+   }
+ }
+}
+function joint(ts){
+ return ts.reduce((b,t)=>({x0:Math.min(b.x0,t.bounds.x0),x1:Math.max(b.x1,t.bounds.x1),y0:Math.min(b.y0,t.bounds.y0),y1:Math.max(b.y1,t.bounds.y1)}),{x0:0,x1:0,y0:0,y1:0});
+}
+function fits(ts,w,h,pad){
+ let s=Infinity;
+ for(const t of ts)s=Math.min(s,frame(t.bounds,w,h,pad).s);
+ return t=>({s,x:w/2-s*(t.bounds.x0+t.bounds.x1)/2,y:h/2+s*(t.bounds.y0+t.bounds.y1)/2})
+}
+function redrawCards(){
+ if(!records.length)return;
+ const map=tab==='map',pad=map?Math.min(7,records[0].canvas.clientHeight*.105):10;
+ const fit=(map?mapScale:tab==='pairs'?showLinked:showSame)?fits(records.map(r=>r.t),records[0].canvas.clientWidth,records[0].canvas.clientHeight,pad):null;
+ $('collection').classList.toggle('animating',together&&step<N);
+ for(const {canvas,t} of records)draw(canvas,t,{n:together?Math.floor(step):N,pad,fit:fit?.(t),trace:tab==='lab',base:!map,thick:map?.93:1});
+}
+function makeCard(host,item,t,cell=false,meta=''){
+ const el=document.createElement('button');el.className=cell?'cell':'card';
+ const text=meta||tag(t);el.title=item.name+' · '+text+'\n'+info(t);
+ el.setAttribute('aria-label',el.title);
+ el.onclick=()=>display(item,true,true);
+ if(!cell)el.innerHTML='<div class="cardtop"><span>'+item.name+'</span><span class="badge"></span></div><canvas></canvas><div class="cardbottom"><b>'+text+'</b><span>'+t.m.forks+' 分枝 · '+t.m.depth+' 深</span></div>';
+ else el.innerHTML='<canvas></canvas>';
+ const canvas=el.querySelector('canvas');host.appendChild(el);records.push({el,t,canvas,item});return el;
+}
+function renderCards(list){
+ const host=$('collection');host.innerHTML='<div class="grid"></div>';
+ for(const it of list)makeCard(host.firstChild,it,grow(it.p,it.seed),false,it.desc);
+ highlight();redrawCards()
+}
+// 288 paired response summaries are loaded from local panel_data.js.
+let selectedId=1,pairSeed=2104,showLinked=true,mask='museum',scatterMarks=[],hovered=null;
+const hasPairs=Array.isArray(window.responsePairs);
+function comparison(){
+ showTitle('形态对照','Paired responses','SAME BUDGET   /   9,216 PAIRS');
+ if(!hasPairs){$('collection').textContent='请检查 src/panel_data.js 是否存在。';return}
+ $('tools').innerHTML=button('reverse','找一个反例','mix')+button('pairExport','保存对照图','save');
+ $('reverse').onclick=()=>{
+  const hit=window.responsePairs.filter(row=>row[1]>0&&row[0]!==selectedId);
+  selectedId=hit[Math.floor(Math.random()*hit.length)][0];mask='museum';
+  pairSeed=findSeed(true);section()
+ };
+ $('pairExport').onclick=()=>exportPlate();
+ $('toolbar').innerHTML='<span>每个点代表一组参数，比较 α = 0.3 和 1.8。</span><div class="line"><label for="pairId">M-</label><input id="pairId" type="number" min="1" max="288" value="'+selectedId+'">'+check('linked','统一比例',showLinked)+'</div>';
+ $('pairId').onchange=e=>{selectedId=Math.min(288,Math.max(1,Math.round(+e.target.value)||1));e.target.value=selectedId;pairUpdate()};
+ $('linked').onchange=e=>{showLinked=e.target.checked;redrawCards()};
+ $('collection').innerHTML='<div id="scatterpanel"><div class="scatterlabel"><span>↑ 纵向跨度倍数</span><div class="legend"><span><i class="pine"></i>趋势相同或交错</span><span><i class="brown"></i>过半种子反向</span></div></div><canvas id="cloud" aria-label="点选响应图查看标本"></canvas><div class="scatterlabel"><span class="hint" id="coord">点选散点，查看两株及反向次数</span><span>最长路径倍数 →</span></div></div><div id="pairView"></div><div id="pairStats"></div>';
+ const display=$('cloud');
+ function nearest(e){
+   const rect=display.getBoundingClientRect();
+   let best=Infinity,match=0;
+   for(const [i,x,y] of scatterMarks){
+     const r=Math.hypot(x-e.clientX+rect.x,y-e.clientY+rect.y);
+     if(r<best){best=r;match=i}
+   }
+   return best<28?match:null
+ }
+ display.onpointermove=e=>{
+  hovered=nearest(e);const z=hovered?window.responsePairs[hovered-1]:null;
+  $('coord').textContent=z?'M-'+pad(z[0])+' · 最长路径 ×'+z[2].toFixed(2)+' · 纵跨 ×'+z[3].toFixed(2)+' · 反向 '+z[1]+'/32':'点选散点，查看两株及反向次数';
+  drawScatter()
+ };
+ display.onpointerleave=()=>{hovered=null;drawScatter()};
+ display.onclick=e=>{const i=nearest(e);if(i){selectedId=i;$('pairId').value=i;pairUpdate()}};
+ $('post').innerHTML='<div class="line">'+button('loadM','原参数')+button('noSignal','关信号')+button('noBoth','关信号和弯转')+'</div><div class="btns">'+button('firstRev','看反向样本')+button('normal','看其他样本')+'</div>';
+ for(const [i,k] of ['loadM','noSignal','noBoth'].entries())$(k).onclick=()=>{mask=['museum','isolated','straight'][i];pairUpdate()};
+ $('firstRev').onclick=()=>{let s=findSeed(true);if(s){pairSeed=s;pairUpdate()}else toast('这组设置下 32 对都没有反向')};
+ $('normal').onclick=()=>{let s=findSeed(false);if(s){pairSeed=s;pairUpdate()}else toast('这组设置下 32 对都反向')};
+ $('explainer').innerHTML='<div id="findings"><p><strong>为什么把两个量分开？</strong> 最长路径数的是从生长原点到最深枝端的节数。纵向跨度是最高点与最低点的坐标差。一条更长的路径可以绕回原处。对这两株，除 α 外的参数与随机种子相同。</p><p>图上每个点分别取 32 对比值的中位数。反向按每一对单独判断，要求最长路径严格增大且纵向跨度严格减小。色点仅标记有 17 对以上满足条件的参数。全部 9,216 对中有 559 对反向，288 个参数组中有 6 组超过半数。<b>下方的开关只改变这两株</b>，不改变上方原参数散点。此结果仅描述本次取样。</p></div>';
+ pairUpdate()
+}
+function pairParams(){
+ const p=genome(selectedId);
+ if(mask!=='museum')p.beta=0;
+ if(mask==='straight')p.curl=0;
+ return p;
+}
+function pairAt(seed){
+ const p=pairParams();
+ return [.3,1.8].map(alpha=>grow({...p,alpha},seed))
+}
+function findSeed(rev){
+ for(let s=2101;s<=2132;s++){
+   const [a,b]=pairAt(s);
+   if((b.m.depth>a.m.depth&&b.m.span<a.m.span)===rev)return s;
+ }
+ return 0
+}
+function pairUpdate(){
+ drawScatter();records=[];
+ const host=$('pairView');host.replaceChildren();
+ const vals=pairAt(pairSeed);
+ vals.forEach((t,i)=>{
+  const item={seed:t.seed,p:t.p,name:'M-'+pad(selectedId)+(i?'-H':'-L')};
+  const el=makeCard(host,item,t,false,'最长路径 '+t.m.depth);
+  el.querySelector('.cardtop span').textContent='α = '+t.p.alpha.toFixed(1);
+  el.querySelector('.cardbottom span').textContent='纵跨 '+t.m.span.toFixed(1);
+  el.title='M-'+pad(selectedId)+' · '+info(t)
+ });
+ highlight();redrawCards();
+ const d=vals[1].m.depth/vals[0].m.depth,h=vals[1].m.span/vals[0].m.span;
+ const names={museum:'原参数',isolated:'关信号',straight:'关信号和弯转'};
+ $('pairStats').innerHTML='<div class="line"><h2>M-'+pad(selectedId)+' · '+names[mask]+'</h2><div class="paircell">种子 '+button('pairPrev','','prev')+'<input type="number" min="2101" max="2132" id="pairSeed" value="'+pairSeed+'" aria-label="配对种子">'+button('pairNext','','next')+'</div></div><p>当前配对的最长路径变为 <b>'+d.toFixed(2)+' 倍</b>，纵向跨度变为 <b>'+h.toFixed(2)+' 倍</b>。'+(d>1&&h<1?'<strong class="value">枝路变长，纵跨缩小。</strong>':'此例没有同时出现枝路变长和纵跨缩小。')+'</p><p>本组原参数中有 <b>'+window.responsePairs[selectedId-1][1]+' / 32</b> 对反向。固定其他参数，点选下方开关继续比较。</p>';
+ for(const [k,delta] of [['pairPrev',-1],['pairNext',1]]){
+   $(k).setAttribute('aria-label',delta>0?'下一个种子':'上一个种子');
+   $(k).onclick=()=>{pairSeed=2101+(pairSeed-2101+delta+32)%32;pairUpdate()}
+ }
+ $('pairSeed').onchange=e=>{pairSeed=Math.max(2101,Math.min(2132,Math.round(+e.target.value)||2101));pairUpdate()};
+ for(const [i,k] of ['loadM','noSignal','noBoth'].entries())$(k).classList.toggle('solid',mask===['museum','isolated','straight'][i]);
+ if(current.name.match(/^M-\d+-(H|L)$/))display(records[current.name.endsWith('-L')?0:1].item);
+}
+function drawScatter(){
+ const can=$('cloud');if(!can||!hasPairs)return;
+ const W=can.clientWidth,H=can.clientHeight;
+ const c=can.getContext('2d');can.width=W*2;can.height=H*2;c.scale(2,2);
+ const rows=window.responsePairs;
+ const dx=Math.ceil(Math.max(...rows.map(x=>x[2]))),dy=Math.ceil(Math.max(...rows.map(x=>x[3])));
+ const X=v=>36+(W-56)*v/dx,Y=v=>H-29-(H-47)*v/dy;
+ c.fillStyle='#f4e3cf85';c.fillRect(X(1),Y(1),X(dx)-X(1),Y(0)-Y(1));
+ c.font='11px Consolas,monospace';c.textAlign='center';c.lineWidth=1;
+ for(const k of [0,1]){
+  const max=k?dy:dx;
+  for(let v=0;v<=max;v++){
+   if(v>1&&v%Math.max(1,Math.ceil(max/(k?8:W/58)))&&v!==max)continue;
+   c.beginPath();c.strokeStyle=v===1?'#b39877':'#e1e6dd';
+   if(k){c.moveTo(X(0),Y(v));c.lineTo(X(dx),Y(v))}else{c.moveTo(X(v),Y(0));c.lineTo(X(v),Y(dy))}
+   c.stroke();c.fillStyle='#6a726a';
+   c.fillText(String(v),k?17:X(v),k?Y(v)+4:H-10)
+  }
+ }
+ scatterMarks=[];
+ for(const [id,n,d,h] of rows){
+   const x=X(d),y=Y(h);
+   scatterMarks.push([id,x,y]);
+   c.beginPath();c.arc(x,y,n>16?5:3.35,0,Math.PI*2);c.fillStyle=n>16?'#c06137':'#34736595';c.fill()
+ }
+ for(const chosen of [selectedId,hovered]){
+   if(!chosen)continue;
+   const [id,x,y]=scatterMarks[chosen-1];
+   c.beginPath();c.arc(x,y,7.6,0,Math.PI*2);c.strokeStyle='#182f27';c.lineWidth=1.8;c.stroke();
+   c.fillStyle='#193f34';c.fillRect(Math.min(W-54,x+9),y-18,52,18);
+   c.fillStyle='white';c.fillText('M-'+pad(id),Math.min(W-54,x+9)+26,y-5)
+ }
+}
+
+let labGravity=.1;
+const labParameters={alpha:1.5,beta:0,angle:66,bias:1,gravity:.1,interval:3,memory:90,death:0,noise:0,curl:5.5};
+function lab(){
+ showTitle('卷曲实验','A turning point','FIELD NOTE   /   01');
+ $('tools').innerHTML=button('labMap','绘制 κ × γ 相图','map')+button('labPlate','下载图版','save');
+ $('labMap').onclick=()=>{ax='curl';ay='gravity';mapBase={name:'C-REF',seed:127,p:{...labParameters,gravity:labGravity}};metric='span';go('map')};
+ $('labPlate').onclick=()=>exportPlate();
+ $('toolbar').innerHTML='<span>同一棵分枝树 · 相同的 640 节 · 只改变持续弯转</span><div class="line">'+check('same','统一比例',showSame)+'</div>';
+ $('same').onchange=e=>{showSame=e.target.checked;redrawCards()};
+ $('collection').innerHTML='<div class="lab-grid"></div><div id="labCard"><div class="line"><h2>直伸还是绕圈？</h2><button id="labDefault" class="aslink">恢复默认</button></div><p>沿每次分叉的主芽追踪 450 节。保持分枝关系、每一节的长度和起点不变。下面的曲线表示主轴末端到原点的距离与主轴弧长之比。</p><div class="gene"><label for="labGravity">向上回正 γ</label><input type="range" id="labGravity" min=".02" max=".21" step=".005"><output id="gValue"></output></div><canvas id="labline" aria-label="横轴为持续弯转，纵轴为主轴的端距与弧长比"></canvas><div id="labResult"></div><p class="clickguide">虚线为方向方程给出的临界值。点选图上方的小株查看完整回放，或改变回正强度，让临界线移动。</p></div>';
+ $('labGravity').value=labGravity;
+ $('labGravity').oninput=e=>{labGravity=+e.target.value;updateLab()};
+ $('labDefault').onclick=()=>{labGravity=.1;$('labGravity').value=.1;updateLab()};
+ $('explainer').innerHTML='<strong>为什么会卷曲？</strong> 这组参数关闭了空间信号、噪声和停长，主芽在每次分叉处不偏转。主轴的方向满足 φ<sub>n+1</sub> = φ<sub>n</sub> + κπ/180 − γ sin φ<sub>n</sub>。回正项的最大幅度是 γ。若 κπ/180 不超过 γ，方向由零开始趋向固定角。超过它后，每节转角总为正，主轴可以连续绕圈。能否在有限长度内观察到完整一圈，仍取决于离临界值有多近。这是此简化方程的转变，不能直接推断真实植物的行为。';
+ updateLab()
+}
+function turnFraction(g,k){
+ let angle=0,x=0,y=0,sum=0;
+ for(const v of primaryLengths){angle+=k*Math.PI/180-g*Math.sin(angle);x+=v*Math.sin(angle);y+=v*Math.cos(angle);sum+=v}
+ return Math.hypot(x,y)/sum
+}
+const primaryLengths=(()=>{
+ const t=grow(labParameters,127);
+ return t.edges.filter(e=>e.primary).map(e=>Math.hypot(e.x-(t.edges[e.parent]?.x||0),e.y-(t.edges[e.parent]?.y||0)))
+})();
+function updateLab(){
+ const critical=labGravity*180/Math.PI;
+ $('gValue').textContent=labGravity.toFixed(3);rangeFill($('labGravity'));
+ const low=Math.floor(critical*2)/2,hi=low+.5;
+ const levels=[0,Math.max(.5,low-1),low,hi,Math.min(13,hi+1.5),14];
+ records=[];const host=document.querySelector('.lab-grid');host.replaceChildren();
+ levels.forEach((curl,i)=>{
+   const item={name:'C-'+String(curl),p:{...labParameters,gravity:labGravity,curl},seed:127};
+   const t=grow(item.p,127);
+   const el=makeCard(host,item,t,false,'κ '+curl+'°');
+   const turns=t.edges.filter(e=>e.primary).at(-1).a/(2*Math.PI);
+   el.querySelector('.cardbottom span').textContent=turns.toFixed(2)+' 圈';
+   el.querySelector('.cardtop span').textContent='端距比 '+turnFraction(labGravity,curl).toFixed(2);
+ });
+ $('labResult').innerHTML='<p>临界弯转 <strong class="value">'+critical.toFixed(2)+'° / 节</strong>。从 '+low+'° 到 '+hi+'°，主轴端距比从 '+turnFraction(labGravity,low).toFixed(3)+' 变为 '+turnFraction(labGravity,hi).toFixed(3)+'。浅灰为侧枝。</p>';
+ if(current.name.startsWith('C-')){const found=records.find(r=>r.item.p.curl===current.p.curl);display((found||records[3]).item)}
+ highlight();redrawCards();plotLine()
+}
+function plotLine(){
+ const can=$('labline');if(!can)return;
+ const w=can.clientWidth,h=can.clientHeight;
+ can.width=w*2;can.height=h*2;
+ const c=can.getContext('2d');c.scale(2,2);c.lineWidth=1;c.font='11px Consolas,monospace';
+ const X=v=>35+(w-55)*v/14,Y=v=>h-25-(h-45)*v;
+ for(let j=0;j<=2;j++){
+  c.beginPath();c.moveTo(X(0),Y(j/2));c.lineTo(X(14),Y(j/2));c.strokeStyle='#d4dbd0';c.stroke();
+  c.fillStyle='#586760';c.fillText(String(j/2),6,Y(j/2)+4)
+ }
+ for(let k=0;k<=14;k+=2)c.fillText(k+'°',X(k)-6,h-6);
+ const crit=labGravity*180/Math.PI;
+ c.strokeStyle='#b7471a';c.fillStyle='#b7471a';c.setLineDash([4,4]);c.beginPath();c.moveTo(X(crit),17);c.lineTo(X(crit),Y(0));c.stroke();c.setLineDash([]);
+ c.fillText(crit.toFixed(2)+'°',X(crit)-12,12);
+ c.strokeStyle='#205842';c.lineWidth=2;c.beginPath();
+ for(let j=0;j<=700;j++)c.lineTo(X(j/50),Y(turnFraction(labGravity,j/50)));
+ c.stroke()
+}
+
+function panorama(){
+ const ids=defaultIds.map(id=>named(id));
+ const all=ids.map(item=>({item,t:grow(item.p,item.seed)}));
+ all.sort((a,b)=>a.t.m.depth-b.t.m.depth);
+ const rows=12,cols=24,layoutList=[];
+ for(let r=0;r<rows;r++){
+   const group=all.slice(r*cols,r*cols+cols).sort((a,b)=>a.t.m.aspect-b.t.m.aspect);
+   layoutList.push(...group);
+ }
+ dialog('全部 288 株 · 骨架总图','<div class="line walltop"><span>由上到下，最长路径分组递增。每组 24 株，由狭长到横展。</span>'+button('wallPNG','整张 PNG','save')+'</div><div id="wall"></div><p id="wHover">每株独立取景。点选任意一株回到标本馆。</p>',true);
+ $('modal').classList.add('panorama');
+ const wall=$('wall');
+ for(const {item,t} of layoutList){
+    const el=document.createElement('button');
+    el.title=item.name+'  ·  '+info(t);el.setAttribute('aria-label',el.title);
+    el.innerHTML='<canvas></canvas>';
+    el.onmouseenter=el.onfocus=()=>$('wHover').textContent=el.title;
+    el.onclick=()=>{
+     const i=items.findIndex(t=>t.id===item.id);
+     page=Math.floor(i/block);$('modal').close();section();display(item,true,true);if(!small())window.scrollTo({top:0,behavior:'smooth'})
+    };
+    wall.appendChild(el)
+ }
+ const redraw=()=>{
+   layoutList.forEach(({t},i)=>{
+     const el=wall.children[i].firstChild;draw(el,t,{pad:4,thick:1.10})
+   })
+ };
+ redraw();
+ const obs=new ResizeObserver(redraw);obs.observe(wall);
+ $('modal').addEventListener('close',()=>{obs.disconnect();$('modal').classList.remove('panorama')},{once:true});
+ $('wallPNG').onclick=()=>{
+   const can=document.createElement('canvas'),W=188,H=208;
+   can.width=cols*W+96;can.height=rows*H+224;
+   const c=can.getContext('2d');
+   c.fillStyle='#f8f7ef';c.fillRect(0,0,can.width,can.height);
+   c.fillStyle='#183e32';c.font='bold 58px SimSun,serif';c.fillText('形态空间',49,88);
+   c.font='italic 44px Georgia';c.fillText('Morphospace   /   288 specimens',330,88);
+   c.textAlign='right';c.font='29px Microsoft YaHei';c.fillText('640 节     ·     种子 127     ·     最长路径逐行递增     ·     每行由狭长至横展',can.width-50,82);
+   const tmp=document.createElement('canvas');tmp.style.cssText='position:fixed;top:0;left:-1000px;width:178px;height:172px';document.body.appendChild(tmp);
+   layoutList.forEach(({item,t},i)=>{
+     const x=48+W*(i%cols),y=135+H*Math.floor(i/cols);
+     c.fillStyle='#fffef9';c.fillRect(x,y,W-3,H-3);
+     draw(tmp,t,{pad:9,base:true,thick:1.12});c.drawImage(tmp,x+4,y+2,178,172);
+     c.font='18px Consolas,monospace';c.fillStyle='#48655d';c.textAlign='center';c.fillText(item.name,x+W/2,y+193)
+   });
+   tmp.remove();c.textAlign='left';c.fillStyle='#44645b';c.font='25px Consolas';c.fillText('DIGITAL PLANT   /   EXP. 02      +      DEVELOPMENTAL ATLAS',49,can.height-35);
+   png(can,'morph-288')
+ }
+}
+// Search by normalized shape, with optional reranking inside the nearest 24.
+const S=window.ShapeSearch;
+let reference=named(169),orderBy='contrast',rankRows=[],refKey='',pickedNeighbor=null;
+function findShapes(item,order='similar'){
+ reference=snapshot(item);orderBy=order;
+
+ display(reference);go('neighbors')
+}
+$('neighbors').onclick=()=>findShapes(current);
+function neighbors(){
+ showTitle('相似形','Shape search','MORPHOSPACE   /   288 SPECIMENS');
+ if(refKey!==keyOf(reference)){
+   rankRows=S.rank(grow(reference.p,reference.seed));refKey=keyOf(reference)
+ }
+ const closest=S.nearby(rankRows,orderBy);
+ const orderNames=[['similar','终态最相似'],['contrast','相近终态 · 早期最不同'],['ratio','相近终态 · 深度差异最大']];
+ $('tools').innerHTML=button('toGallery','标本馆','prev')+select('ordering','匹配顺序',orderNames,orderBy)+button('example','看一对例子','mix');
+ $('toGallery').onclick=()=>go('gallery');
+ $('ordering').onchange=e=>{orderBy=e.target.value;go('neighbors');display(reference)};
+ $('example').onclick=()=>{findShapes(named(169),'contrast');$('story').click()};
+ $('toolbar').innerHTML='<span>参照 <b>'+reference.name+'</b> · 种子 '+reference.seed+'</span><div class="line">'+check('same','统一比例',showSame)+button('early','看早期')+button('story','两株分镜','grid','solid')+'</div>';
+ $('same').onchange=e=>{showSame=e.target.checked;redrawCards()};
+ const matches=closest.map(x=>({...named(x.id),desc:x.score.toFixed(3),match:x}));
+ renderCards([{...reference,desc:'参照'},...matches]);
+ records[0].el.querySelector('.cardtop span').textContent='◎  '+reference.name;
+ const choose=r=>{
+    pickedNeighbor=r;
+    $('story').textContent=reference.name+' × '+r.item.name+' 分镜';
+    $('early').textContent='看第 '+r.item.match.at+' 步';
+    for(const item of records)item.el.classList.toggle('matchpair',r===item);
+ };
+ choose(records[1]);
+ for(const r of records){
+   if(!r.item.match)continue;
+   const m=r.item.match;
+   r.el.title+='\n终态重合分 '+m.score.toFixed(3)+'  ·  排名 '+m.rank+'\n第 '+m.at+' 步 '+m.weakest.toFixed(3)+'  ·  深度比 '+m.ratio.toFixed(2);
+   r.el.onclick=()=>{choose(r);display(r.item,true,false)}
+ }
+ $('early').onclick=()=>{step=pickedNeighbor.item.match.at;together=true;playback(false);showStep()};
+ $('story').onclick=()=>showStory(false);
+ $('post').innerHTML='<div class="btns">'+button('newRef','用当前株再找','reset')+button('sample','深度差 14 倍')+button('second','另一对分镜')+'</div><div class="btns">'+button('rankfile','全部排名 CSV','save')+button('plate','下载图版','save')+'</div>';
+ $('newRef').onclick=()=>findShapes(current,orderBy);
+ $('sample').onclick=()=>{findShapes(named(4),'ratio');$('story').click()};
+ $('second').onclick=()=>{findShapes(named(214),'similar');records.find(r=>r.item.id===236).el.click();showStory(true)};
+ $('plate').onclick=exportPlate;
+ $('rankfile').onclick=()=>{
+   const head=['query','seed',...genes.map(g=>g.id),'candidate','candidate_seed','rank',...S.steps.map(n=>'score_'+n),'min_step','max_diff','depth_ratio','depth','forks'];
+   const cols=[reference.name,reference.seed,...genes.map(g=>reference.p[g.id])];
+   csv([head,...rankRows.map(x=>[...cols,named(x.id).name,127,x.rank,...x.early,x.score,x.at,x.contrast,x.ratio,x.m.depth,x.m.forks])],'similar-'+reference.name+'-s'+reference.seed)
+ };
+ $('explainer').innerHTML='<strong>同一个轮廓，怎样长成？</strong> 小数是终态重合分。每株按最终外框独立居中、等比缩放，用 18 × 18 格网比较枝段末端的密度和生长原点，满分为 1。统一比例只改变绘图。先按终态找出最接近的 24 株，再选出 11 株展示。可优先看过程差异（终态得分减去此前七帧最低分）或最长路径节数之比。点击另一张卡更换分镜中的第二株。<br>标本馆始终使用种子 127。重合分衡量低分辨率的空间分布，不要求每根枝条相互吻合。';
+}
+function showStory(aligned=false){
+ const parts=[records[0],pickedNeighbor];
+ const bounds=joint(parts.map(r=>r.t));
+ const row=aligned?S.compare(...parts.map(({t})=>S.imprint({...t,bounds}))):pickedNeighbor.item.match;
+ const steps=[row.at,...[80,240,400,560].filter(n=>n!==row.at).sort((a,b)=>Math.abs(b-row.at)-Math.abs(a-row.at)).slice(0,2),N].sort((a,b)=>a-b);
+ // Spread the intermediate frames evenly for early minima.
+ if(row.at===80)steps.splice(0,4,80,240,400,N);
+ const score=n=>n===N?row.score:row.early[S.steps.indexOf(n)];
+ if(!$('modal').open)dialog('两株的生长分镜','<canvas id="storyboard"></canvas><div class="storyfoot"><div class="line">'+check('alignStory','同原点、同比例',aligned)+'<span id="weakest"></span></div>'+button('storysave','保存分镜','save')+'</div>',true);
+ $('alignStory').onchange=e=>showStory(e.target.checked);
+ $('weakest').textContent='前七帧中最低分出现在第 '+row.at+' 步。';
+ for(const r of parts)if(r.item.name.length>7)$('dialogTitle').textContent=reference.name+' × '+pickedNeighbor.item.name;
+ const W=1600,H=1030,w=350,h=350;
+ const can=$('storyboard');can.width=W;can.height=H;
+ const ctx=can.getContext('2d'),tmp=document.createElement('canvas');
+ tmp.style.cssText='position:fixed;left:-2000px;top:0;width:'+w+'px;height:'+h+'px';document.body.appendChild(tmp);
+ const write=(t,x,y,font,ink='#193e32',align='left')=>{ctx.textAlign=align;ctx.fillStyle=ink;ctx.font=font;ctx.fillText(t,x,y)};
+ const regular='24px Microsoft YaHei,sans-serif',mono='26px Consolas,monospace';
+ ctx.fillStyle='#f5f4eb';ctx.fillRect(0,0,W,H);
+ write('相似形',34,62,'bold 44px SimSun,serif');write('Growth sequences',203,60,'italic 35px Georgia');
+ write('DIGITAL PLANT   /   02',W-38,58,mono,'#546a60','right');
+ steps.forEach((n,j)=>{
+   const x=145+357*j,accent=n===row.at?'#bf5428':'#193e32';
+   write('第 '+n+' 步',x+w/2,115,regular,accent,'center');
+   parts.forEach(({t,item},i)=>{
+     const y=138+i*368;
+     ctx.fillStyle='#fffef9';ctx.fillRect(x,y,w,h);
+     draw(tmp,t,{n,base:true,pad:20,thick:1.28,fit:aligned?frame(bounds,w,h,20):undefined});
+     ctx.drawImage(tmp,x,y,w,h);
+     if(j===0){
+       write(item.name.slice(0,7),22,y+124,'bold 25px Consolas, monospace');
+       write('种子',22,y+166,'20px Microsoft YaHei,sans-serif','#627468');
+       write(t.seed,22,y+193,'21px Consolas,monospace','#627468');
+       write(t.m.depth+' 节深',22,y+235,'20px Microsoft YaHei,sans-serif','#627468')
+     }
+   });
+   write(score(n).toFixed(3),x+w/2,907,'bold 29px Consolas,monospace',accent,'center')
+ });
+ write('重合分',29,906,'21px Microsoft YaHei,sans-serif','#647367');
+ write((aligned?'同原点、同比例':'按终态独立取景')+'  /  红点为生长原点  /  深度是终态最长路径节数',34,984,regular,'#546a60');
+ write('18 × 18    /    640 STEPS',W-38,984,mono,'#546a60','right');
+ tmp.remove();$('storysave').onclick=()=>png(can,'growth-'+reference.name+'-'+pickedNeighbor.item.name+(aligned?'-aligned':''))
+}
+
+function section(){
+ records=[];items=[];for(const id of ['tools','toolbar','collection','post','explainer'])$(id).replaceChildren();
+ $$('nav button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.tab===(tab==='neighbors'?'gallery':tab)));
+ if(tab==='map')return plot();
+ if(tab==='lab')return lab();
+ if(tab==='pairs')return comparison();
+ if(tab==='neighbors')return neighbors();
+ if(tab==='family')return family();
+ showTitle(tab==='gallery'?'形态空间':'我的收藏',tab==='gallery'?'Morphospace':'Collection',tab==='gallery'?'PLATE SERIES   /   288 SPECIMENS':'PRIVATE COLLECTION   /   LOCAL');
+ if(tab==='gallery'){
+   $('tools').innerHTML=select('sort','标本排序',[['featured','精选 · 默认'],['depth','长轴优先'],['forks','分枝最多'],['width','横展优先'],['compact','最紧凑']],sort)+button('random','随机一页','mix')+button('galleryWall','288 株总图','grid','solid');
+   $('galleryWall').onclick=panorama;
+   $('sort').onchange=e=>{sort=e.target.value;if(sort==='featured')catalog=defaultIds.map(i=>named(i));page=0;section();display(items[0])};
+   $('random').onclick=()=>{
+     let ids=defaultIds.slice(),take=[];
+     for(let i=0;i<12;i++)take.push(named(ids.splice(Math.floor(Math.random()*ids.length),1)[0]));
+     const z=new Set(take.map(t=>t.id));
+     catalog=take.concat(defaultIds.filter(n=>!z.has(n)).map(i=>named(i)));
+     sort='featured';page=0;section();display(catalog[0])
+   };
+   if(sort!=='featured'){
+     for(const item of catalog)if(!item.m)item.m=grow(item.p,item.seed).m;
+     const score=m=>sort==='compact'?-m.width*m.span:sort==='width'?m.aspect:m[sort];
+     items=catalog.slice().sort((a,b)=>score(b.m)-score(a.m));
+   }else items=catalog.slice();
+ }else{
+   $('tools').innerHTML=button('loadJSON','导入 JSON')+button('saveJSON','导出收藏','save');
+   $('loadJSON').onclick=()=>$('importer').click();$('saveJSON').onclick=()=>exportSet(saved,'saved');
+   $('saveJSON').disabled=!saved.length;items=saved.slice()
+ }
+ const pages=Math.max(1,Math.ceil(items.length/block));page=Math.min(pages-1,page);
+ $('toolbar').innerHTML='<span>'+(tab==='gallery'?'一套规则 · 每株 <b>640</b> 节 · 固定种子 <b>127</b>':'已收藏 '+items.length+' 株')+'</span><div class="line">'+(tab==='gallery'?button('historiesOpen','同株异史','lineage')+button('lookalike','相似形分镜','mix'):'')+check('same','统一比例',showSame)+'</div>';
+ $('same').onchange=e=>{showSame=e.target.checked;redrawCards()};
+ if($('historiesOpen'))$('historiesOpen').onclick=()=>{playback(false);window.TwinView.openView()};
+ if($('lookalike'))$('lookalike').onclick=()=>{findShapes(named(169),'contrast');$('story').click()};
+ if(items.length){
+   renderCards(items.slice(page*block,page*block+block));
+   $('post').innerHTML='<div class="btns">'+button('prev','','prev')+'<span class="pagenum">'+pad(page+1)+' / '+pad(pages)+'</span>'+button('next','','next')+'</div><div class="btns">'+(tab==='gallery'?'<div id="jump"><label for="pickId">M-</label><input type="number" id="pickId" min="1" max="288" value="84">'+button('pick','跳转')+'</div>':'')+button('plate','下载本页图版','save')+'</div>';
+   if($('pick')){
+     $('pick').onclick=()=>{
+       const v=Math.max(1,Math.min(288,Math.trunc(+$('pickId').value)||84));
+       const i=items.findIndex(x=>x.id===v);page=Math.floor(i/block);const item=items[i];section();display(item);$('pickId').value=v;
+       $('board').scrollIntoView({behavior:'smooth',block:'start'})
+     };$('pickId').onkeydown=e=>{if(e.key==='Enter')$('pick').click()}
+   }
+   for(const [id,delta] of [['prev',-1],['next',1]]){
+    $(id).disabled=page+delta<0||page+delta>=pages;$(id).setAttribute('aria-label',delta<0?'上一页':'下一页');
+    $(id).onclick=()=>{page+=delta;section();display(records[0].item);if(small())$('board').scrollIntoView({behavior:'smooth'})}
+   }
+   $('plate').onclick=()=>exportPlate()
+ }else $('collection').innerHTML='<div class="empty">这里还没有标本。<br>在单株面板点 ♡ 收藏，或导入之前保存的 JSON。</div>';
+ $('explainer').innerHTML=tab==='gallery'?'<strong>从骨架读生长。</strong> 选一株按播放键，或点同步生长观察 640 次伸长如何形成一株植物。每一节的粗细取决于目前支撑的后代数。每株默认独立缩放。卡片中的“深”表示从原点出发的最长路径节数。<br>试试“同株异史”，把时间条拖到最后。再点“相似形分镜”，比较只有整体分布相近的两株。':'收藏保存在当前浏览器。移动文件或切换浏览器前，可以导出 JSON 再导入。'+(persist?'':' 当前浏览器只支持本次会话，请在关闭页面前导出。');
+}
+function go(view){if(together){step=N;unlink();playback(false);showStep()}tab=view;page=0;section();if(view==='lab')display(records[3].item);if(view==='gallery'&&records.length&&!records.some(r=>keyOf(r.item)===keyOf(current)))display(records[0].item);if(view==='pairs'&&records.length)display(records[1].item);
+ if(view==='saved'&&records.length)display(records[0].item);
+ if(!small()&&document.querySelector('header').getBoundingClientRect().bottom<0)window.scrollTo({top:0,behavior:'smooth'});if(small())$('board').scrollIntoView({behavior:'smooth'})}
+$$('nav button').forEach(el=>el.onclick=()=>go(el.dataset.tab));
+function statsMode(){
+ return [['single','单株'],['median','9 株中位数'],['spread','9 株四分位距']]
+}
+function ensureCohorts(){
+ if(mode==='single')return;
+ for(const r of lastMap.entries)if(!r.rep){
+   r.rep=[{seed:r.item.seed,m:r.t.m}];
+   for(let i=1;i<=8;i++){
+     const seed=1+(r.item.seed-1+i)%99999999;
+     r.rep.push({seed,m:grow(r.item.p,seed).m})
+   }
+ }
+}
+function groupValue(r){
+ if(mode==='single')return quant(r.t,metric);
+ const all=r.rep.map(q=>q.m[metric]).filter(x=>Number.isFinite(x)).sort((a,b)=>a-b);
+ if(!all.length)return null;
+ const unit=metric==='dominance'?100:1;
+ const q=p=>all[Math.round((all.length-1)*p)];
+ return Math.round((mode==='median'?q(.5):q(.75)-q(.25))*unit*10)/10
+}
+
+function plot(){
+ showTitle('参数相图','Response atlas',mode==='single'?'TWO AXES   /   ONE SEED':'TWO AXES   /   NINE SEEDS');
+ const opts=genes.map(g=>[g.id,g.symbol+'  '+g.label]);
+ $('tools').innerHTML=button('center','采用当前植株','reset')+button('mapfile','下载图版','save');
+ $('center').onclick=()=>{mapBase=snapshot(current);section()};
+ $('mapfile').onclick=()=>exportPlate();
+ $('toolbar').innerHTML='<div class="line">横轴 '+select('ax','横轴',opts,ax)+' 纵轴 '+select('ay','纵轴',opts,ay)+'</div><div class="line">'+select('dim','网格数量',[[5,'5 × 5'],[7,'7 × 7'],[9,'9 × 9']],dim)+select('metric','色阶指标',Object.entries(descs),metric)+select('mode','跨种子统计',statsMode(),mode)+check('mapScale','统一比例',mapScale)+'</div>';
+ $('mode').onchange=e=>{mode=e.target.value;section()};
+ $('ax').onchange=e=>{if(e.target.value===ay)ay=ax;ax=e.target.value;section()};
+ $('ay').onchange=e=>{if(e.target.value===ax)ax=ay;ay=e.target.value;section()};
+ $('metric').onchange=e=>{metric=e.target.value;section()};
+ $('dim').onchange=e=>{dim=+e.target.value;section()};
+ $('mapScale').onchange=e=>{mapScale=e.target.checked;redrawCards()};
+ const X=label(ax),Y=label(ay);
+ function steps(g){return Array.from({length:dim},(_,i)=>snap(g,g.min+(g.max-g.min)*i/(dim-1)))}
+ const xs=steps(X),ys=steps(Y).reverse();
+ const mapkey=keyOf(mapBase)+'|'+ax+'|'+ay+'|'+dim;
+ if(lastMap?.key!==mapkey){
+   const entries=[];
+   for(const [i,y] of ys.entries())for(const [j,x] of xs.entries()){
+     const p={...mapBase.p,[ax]:x,[ay]:y};
+     const item={name:'A-'+(dim-i)+'.'+(j+1),p,seed:mapBase.seed};
+     entries.push({item,t:grow(p,item.seed),x,y})
+   }
+   lastMap={entries,key:mapkey,xs,ys};
+ }
+ ensureCohorts();
+ const vals=lastMap.entries.map(groupValue).filter(v=>v!=null);
+ const lo=Math.min(...vals),hi=Math.max(...vals);
+ const host=$('collection');
+ host.innerHTML='<div class="axislabel">↑ '+Y.symbol+' '+Y.label+' &nbsp; · &nbsp; 基准 '+mapBase.name+' &nbsp; · &nbsp; 骨架种子 '+mapBase.seed+' &nbsp; · &nbsp; '+$('mode').selectedOptions[0].textContent+'</div><div class="map"></div><div class="axislabel">'+X.symbol+' '+X.label+' →</div>';
+ const grid=host.querySelector('.map');
+ grid.style.gridTemplateColumns='min(9%, 49px) repeat('+dim+',minmax(0,1fr))';
+ function axis(text,y=false){const span=document.createElement('div');span.textContent=text;span.className='axis'+(y?' ylabel':'');grid.appendChild(span)}
+ for(const [i,r] of lastMap.entries.entries()){
+  if(i%dim===0)axis(String(r.y),true);
+  const val=groupValue(r);
+  const el=makeCard(grid,r.item,r.t,true,X.symbol+'='+r.x+'  '+Y.symbol+'='+r.y);
+  if(val!==null){
+    if(mode!=='single')el.title+=' · '+$('mode').selectedOptions[0].textContent+' '+val;
+    const f=(val-lo)/(hi-lo||1);
+    el.style.background='rgb('+[249-114*f,248-72*f,236-80*f].map(Math.round).join(',')+')';
+    el.insertAdjacentHTML('beforeend','<small>'+val+(metric==='dominance'?'%':'')+'</small>');
+  }
+ }
+ axis('');for(const x of xs)axis(String(x));
+ highlight();redrawCards();
+ $('post').innerHTML=(vals.length?'<div class="legend">'+descs[metric]+' &nbsp; '+lo+' <span class="maplegend"></span> '+hi+'</div>':'<span>不着色</span>')+button('mapCSV','导出网格 CSV','save');
+ $('mapCSV').onclick=()=>exportMetrics(lastMap.entries);
+ $('explainer').innerHTML='<strong>只改两项。</strong> 其他参数和随机种子来自基准株。点击格子可查看和播放，调整单株不会立即改变相图。点“采用当前植株”才会更新基准。每格骨架始终显示基准种子。色阶与数值可切换为 9 颗连续种子的中位数或四分位距。四分位距取排序第 7 项减第 3 项，衡量各次模拟的差异。色阶取当前网格的最小和最大值。这里展示有限步数下的响应，不判定物理相变。'
+}
+let generation=1,trail=[];
+function family(){
+ showTitle('变异家族','Mutation garden','LOCAL SEARCH   /   G'+String(generation).padStart(2,'0'));
+ $('tools').innerHTML=button('adopt','当前株作亲本','lineage')+button('reroll','再生一批','mix');
+ $('toolbar').innerHTML='<div class="line">亲本 <b>'+parent.name+'</b> · 种子 '+parent.seed+'</div><div class="line">'+select('power','变异幅度',[[5,'微变 5%'],[10,'小变 10%'],[20,'中变 20%'],[40,'大变 40%'],[80,'大变 80%']],power)+check('same','统一比例',showSame)+'</div>';
+ $('same').onchange=e=>{showSame=e.target.checked;redrawCards()};
+ $('power').onchange=e=>{power=+e.target.value;section()};
+ $('reroll').onclick=()=>{mutationSeed=randomSeed();section()};
+ $('adopt').onclick=()=>adopt();
+ const U=sequence(mutationSeed);
+ items=[{...snapshot(parent),desc:'亲本'}];
+ const used=new Set([keyOf(parent)]);
+ for(let i=1;i<=11;i++){
+   const child=snapshot(parent);
+   child.name='G'+generation+'-'+String(i).padStart(2,'0');
+   let changes=[],attempts=0;
+   do{
+     child.p={...parent.p};
+     const candidates=genes.slice();changes=[];
+     const n=[1,2,3][i%3];
+     for(let j=0;j<n;j++){
+       const g=candidates.splice(Math.floor(U()*candidates.length),1)[0];
+       let v=parent.p[g.id]+(2*U()-1)*(g.max-g.min)*power/100;
+       if(v<g.min)v=2*g.min-v;
+       if(v>g.max)v=2*g.max-v;
+       v=snap(g,v);
+       if(v===parent.p[g.id])v=snap(g,v+(v>=g.max?-g.step:g.step));
+       child.p[g.id]=v;changes.push(g.symbol)
+     }
+   }while(used.has(keyOf(child))&&++attempts<24);
+   child.desc=changes.join(' · ');used.add(keyOf(child));items.push(child)
+ }
+ renderCards(items);lastFamily={parent:snapshot(parent),power,mutationSeed,generation};
+ $('post').innerHTML='<div class="btns">'+button('back','上代亲本','prev')+button('selectParent','选中亲本')+'</div><div class="btns">'+button('familyJSON','保存家族 JSON')+button('plate','下载图版','save')+'</div>';
+ $('back').disabled=!trail.length;
+ $('back').onclick=()=>{({parent,power,mutationSeed,generation}=trail.pop());display(parent);section()};
+ $('selectParent').onclick=()=>display(parent,true,true);
+ $('plate').onclick=()=>exportPlate();
+ $('familyJSON').onclick=()=>exportSet(items,'family');
+ $('explainer').innerHTML='<strong>在形态附近散步。</strong> 每株只扰动 1–3 个参数，卡片下方给出变化的符号。幅度按参数取值范围计算，离散参数至少移动一档。发育种子始终相同。选择一株，点“当前株作亲本”继续，或点“上代亲本”回到之前的一批。这里由你选择后代。'
+}
+function adopt(){
+ if(tab==='family'&&lastFamily){trail.push(lastFamily);generation++}else{trail=[];generation=1}
+ parent=snapshot(current);mutationSeed=randomSeed();go('family')
+}
+function saveCurrent(){
+ const i=indexSaved(current);
+ if(i<0)saved.unshift(snapshot(current));else saved.splice(i,1);
+ remember();updateHeart();highlight();
+ if(tab==='saved')section();
+ toast(i<0?(persist?'已加入收藏':'已暂存，请导出 JSON 长期保存'):'已移出收藏')
+}
+function updateHeart(){
+ const yes=indexSaved(current)>=0;
+ $('like').setAttribute('aria-pressed',yes);
+ $('like').title=yes?'移出收藏':'收藏这株';
+ $('savedCount').textContent=saved.length||''
+}
+$('like').onclick=saveCurrent;
+$('undo').onclick=()=>display(base);
+$('breed').onclick=adopt;
+$('makeMap').onclick=()=>{mapBase=snapshot(current);go('map')};
+for(const [i,g] of genes.entries()){
+ const container=i<4?$('inputs'):$('more');
+ const el=document.createElement('div');el.className='gene';
+ el.innerHTML='<label for="p_'+g.id+'" title="'+g.tip+'"><em>'+g.symbol+'</em>'+g.label+'</label><input id="p_'+g.id+'" type="range" min="'+g.min+'" max="'+g.max+'" step="'+g.step+'" aria-label="'+g.label+'"><output id="v_'+g.id+'"></output>';
+ container.appendChild(el);
+ const slider=$('p_'+g.id);
+ slider.oninput=()=>display({...current,p:{...current.p,[g.id]:+slider.value}},false)
+}
+$('seed').onchange=e=>display({...current,seed:seedValue(e.target.value)},false);
+$('seed').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('roll').onclick=()=>display({...current,seed:randomSeed()},false);
+$('tips').onchange=showStep;
+$('vs').onclick=()=>{overlay=!overlay;refreshPanel()};
+function refreshPanel(){
+ const edited=keyOf(current)!==keyOf(base);
+ $('num').textContent=current.name+(edited?'  ·  已调整':'');
+ $('undo').disabled=!edited;
+ if(!edited)overlay=false;
+ $('vs').hidden=!edited;$('vs').textContent=overlay?'取消叠加':'与原株叠加';
+ $('seed').value=current.seed;updateHeart();
+ $('stamp').textContent=overlay?'灰色为原株':'';
+ for(const g of genes){
+  const input=$('p_'+g.id);
+  input.value=current.p[g.id];rangeFill(input);$('v_'+g.id).textContent=fmt(g,current.p[g.id]);
+  input.parentElement.classList.toggle('edited',current.p[g.id]!==base.p[g.id])
+ }
+ showStep()
+}
+function showStep(){
+ const n=Math.floor(step);
+ if(together){
+  if(paused||n===N||n===0||Math.abs(n-lastPaint)>=(tab==='map'?10:3)){
+    lastPaint=n;redrawCards();
+  }
+ }
+ $('sclock').value=together?n:N;rangeFill($('sclock'));$('spos').textContent=(together?n:N)+' / '+N;
+ const canvas=$('focus'),isLarge=$('modal').open&&$('enlarged');
+ const lab={n,base:true,tips:$('tips').checked,pad:16};
+ if(overlay){
+   lab.fit=frame(joint([tree,anchor]),canvas.clientWidth,canvas.clientHeight,16);
+   draw(canvas,anchor,{...lab,tips:false,base:false,ink:'#bbc1b7'});
+   lab.over=true
+ }
+ const det=draw(canvas,tree,lab);
+ if(!det)return;
+ if(isLarge){
+  draw($('enlarged'),tree,{n,base:true,tips:lab.tips,thick:1.45,pad:22});
+  $('bigpos').textContent=n+' / '+N;
+  $('bigtime').value=n;rangeFill($('bigtime'))
+ }
+ $('position').textContent=n+' / '+N;$('clock').value=n;rangeFill($('clock'));
+ const live=n?tree.live[n-1]:1,stops=n?tree.deaths[n-1]:0;
+ $('metrics').innerHTML=[['分枝点',det.forks],['最长路径',det.depth],['活芽',live],['停长芽',stops]].map(([k,v])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('');
+}
+let last=0;
+function playback(on){
+ paused=!on;cancelAnimationFrame(raf);
+ for(const el of [$('play'),$('bigplay')].filter(Boolean)){
+  el.innerHTML=glyph(on?'pause':step===N?'reset':'play');
+  el.title=on?'暂停':step===N?'重播':'播放';
+
+  el.setAttribute('aria-label',el.title)
+ }
+ $('allplay').innerHTML=glyph(on&&together?'pause':'play')+(on&&together?'同步暂停':together&&step<N?'继续生长':'同步生长');
+ if(on){last=0;raf=requestAnimationFrame(animate)}
+}
+function unlink(){together=false;redrawCards();$('sclock').value=N;rangeFill($('sclock'));$('spos').textContent=N+' / '+N}
+function start(){if(together)unlink();if(paused&&step===N)step=0;playback(paused)}
+$('allplay').onclick=()=>{
+ const wasPlaying=together&&!paused;
+ if(!together||step===N)step=0;
+ together=true;playback(!wasPlaying);showStep()
+};
+$('sclock').oninput=e=>{together=true;seek(e)};
+$('toend').onclick=()=>{step=N;unlink();playback(false);showStep()};
+function animate(t){
+ if(paused)return;
+ if(last)step=Math.min(N,step+Math.min(120,t-last)*.067*Number($('speed').value));
+ last=t;showStep();if(step===N)playback(false);else raf=requestAnimationFrame(animate)
+}
+function seek(e){step=+e.target.value;playback(false);showStep()}
+$('play').onclick=start;$('clock').oninput=e=>{if(together)unlink();seek(e)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)playback(false)});
+function dialog(title,body,large=false){
+ $('dialogTitle').textContent=title;$('inner').innerHTML=body;$('modal').className=large?'large':'';
+ $('modal').showModal()
+}
+$('x').onclick=()=>$('modal').close();
+$('modal').addEventListener('close',()=>{$('inner').replaceChildren()});
+$('zoom').onclick=()=>{
+ dialog(current.name+'  ·  种子 '+current.seed,'<canvas id="enlarged"></canvas><div class="player"><button class="solid" id="bigplay">'+glyph(paused?'play':'pause')+'</button><input aria-label="放大视图时间" type="range" min="0" max="'+N+'" id="bigtime"><span id="bigpos"></span></div>',true);
+ $('bigplay').onclick=start;$('bigtime').oninput=seek;showStep()
+};
+$('how').onclick=()=>dialog('实验 02  ·  玩法',`
+<p><strong>先从一株开始。</strong> 选择骨架，点圆形重播键。每步只让一个芽长一节，共 640 步。点“同步生长”可播放整页，卡片和图版的读数均为终态。红点是原点，勾选芽点后橙色为可继续生长的位置，灰色为已停止的芽。枝条相交处不会自动连接。</p>
+<p><strong>一个生长程序。</strong> 每个分叉把机会送向一个仍有活芽的子树。子树越大，资源强化越强时越容易再次获选。芽达到节间等待后才有分叉机会。空间信号来自新枝段的沉积，随时间衰减。最后一个活芽会被保留。</p>
+<p><strong>试一试。</strong> 从 M-084 出发，保持参数相图横轴为 α，纵轴换成 δ。点右上角和左下角，比较最长路径。再把某一格当作亲本，连续选择几代变异。</p>
+<p><strong>单株面板。</strong> 所有滑块和种子变化都会从头重算。点“与原株叠加”比较差异。点“找相似形”从 288 株中按外形检索，点“看一对例子”对照两株的生长分镜。种子控制随机数，参数控制规则。收藏喜欢的组合，再从收藏页导出 JSON。</p>
+<p><strong>同株异史。</strong> 在标本馆分别看最大差异和终态，拖动时间条。两株共享一套局部生长规则，人工指定两种生长次序。导出逐节表可以按谱系比较时间和位置。</p>
+<p><strong>读数。</strong> 分枝点要求已经长出两条子枝，活芽包括尚未取得资源的芽。最长路径按节数统计。优势侧占比按首个分叉两侧的后代节数计算。图鉴中的“长轴”等仅是生成之后的描述。</p>
+<p>这是一组抽象的计算形态实验，未拟合真实植物。完整版实验笔记随项目源码保存。</p>`);
+function save(blob,name){
+ const u=URL.createObjectURL(blob),el=document.createElement('a');
+ el.href=u;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(u),6000)
+}
+function exportSet(list,name){
+ const data={version:M.VERSION,budget:N,specimens:list.map(snapshot)};
+ save(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'morph-'+name+'.json')
+}
+function exportMetrics(entries){
+ const keys=genes.map(g=>g.id);
+ const metrics=['width','height','span','depth','forks','buds','stops','forced','blocked','dominance'];
+ const rows=[['name','seed',...keys,...metrics]];
+ for(const {item,t,rep} of entries)for(const sample of mode==='single'?[t]:rep)rows.push([item.name,sample.seed,...keys.map(k=>item.p[k]),...metrics.map(k=>sample.m[k])]);
+ csv(rows,'atlas-'+ax+'-'+ay)
+}
+function csv(rows,name){save(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),name+'.csv')}
+function skeleton(){
+ const rows=[['step','id','parent','x','y','depth','event','crowd','live_buds','stopped_buds','split_events']];
+ for(const e of tree.edges)rows.push([e.i+1,e.i,e.parent,e.x,e.y,e.depth,e.event,e.crowd,tree.live[e.i],tree.deaths[e.i],tree.forks[e.i]]);
+ csv(rows,'branches-'+filetag())
+}
+function png(canvas,name){canvas.toBlob(blob=>save(blob,name+'.png'))}
+function singlePNG(){
+ const c=document.createElement('canvas');c.style.cssText='position:fixed;top:0;left:-2000px;width:1080px;height:1080px';document.body.appendChild(c);
+ draw(c,tree,{pad:55,thick:1.55,n:Math.floor(step),base:true,tips:$('tips').checked});
+ const ctx=c.getContext('2d');ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#fffef9';ctx.fillRect(0,0,1080,1080);c.remove();png(c,'specimen-'+filetag()+'-'+Math.floor(step))
+}
+$('export').onclick=()=>{
+ playback(false);
+ dialog('导出 '+current.name,'<p>当前种子 '+current.seed+' · '+Math.floor(step)+' / '+N+' 步</p>'+
+  [['png','保存 PNG 图像','当前生长步，白底高清单株，保留芽点选择，不含叠加层。'],['json','保存生长参数 JSON','可在收藏页导入，恢复种子与十个参数。'],['csv','导出骨架 CSV','全部 640 步的坐标、母段编号、重写事件和活芽数。']].map(([id,t,d])=>'<button class="download" id="d-'+id+'"><b>'+t+'</b><span>'+d+'</span></button>').join(''));
+ $('d-png').onclick=singlePNG;$('d-json').onclick=()=>exportSet([current],filetag());$('d-csv').onclick=skeleton
+};
+$('importer').onchange=async e=>{
+ try{
+   const file=e.target.files[0];if(!file)return;
+   if(file.size>1000000)throw Error();
+   const data=JSON.parse(await file.text());
+   if(data.version!==M.VERSION||data.budget!==N||!Array.isArray(data.specimens)||data.specimens.length>1200)throw Error();
+   const imported=data.specimens.map(clean);let n=0;
+   for(const x of imported.reverse())if(indexSaved(x)<0){saved.unshift(x);n++}
+   remember();go('saved');if(saved.length)display(saved[0]);toast('已加入 '+n+' 株')
+ }catch{toast('请选择实验 02 导出的参数 JSON')}finally{e.target.value=''}
+};
+function exportPlate(){
+ if(together&&step<N)toast('图版保存完整的 640 步终态');
+ const map=tab==='map',cols=map?dim:tab==='lab'?3:tab==='pairs'?2:4,rows=Math.ceil(records.length/cols),cw=map?290:tab==='pairs'?670:440,ch=map?268:tab==='pairs'?610:417;
+ const margin=map?128:55,head=map?245:163,can=document.createElement('canvas');
+ can.width=cols*cw+margin+55;can.height=head+rows*ch+83;
+ const ctx=can.getContext('2d');
+ ctx.fillStyle='#f6f5eb';ctx.fillRect(0,0,can.width,can.height);
+ ctx.fillStyle='#193e32';ctx.font='bold 51px SimSun,serif';
+ ctx.fillText('形态空间',55,84);
+ ctx.font='italic 37px Georgia';ctx.fillText('Morphospace',290,84);
+ ctx.font='24px Microsoft YaHei,sans-serif';
+ ctx.fillText(tab==='pairs'?('M-'+pad(selectedId)+'    /    种子 '+pairSeed+'    /    '+({museum:'原参数',isolated:'关信号',straight:'关信号和弯转'})[mask]+'    /    '+(showLinked?'统一比例':'独立取景')):map?'横轴 '+label(ax).label+' →       纵轴 '+label(ay).label+' ↑       种子 '+mapBase.seed+'       '+descs[metric]+'  /  '+$('mode').selectedOptions[0].textContent+'  /  '+(mapScale?'统一比例':'独立取景'):$('headline').firstChild.textContent+(tab==='lab'?'    /    回正 γ = '+labGravity+'    /    ':'    /    640 次生长    /    ')+(showSame?'统一比例':'独立取景'),57,130);
+ const cw0=cw-22,ch0=ch-(map?44:85);
+ const tmp=document.createElement('canvas');tmp.style.cssText='position:fixed;top:0;left:-2000px;width:'+cw0+'px;height:'+ch0+'px';
+ document.body.appendChild(tmp);
+ const fit=(map?mapScale:tab==='pairs'?showLinked:showSame)?fits(records.map(r=>r.t),cw0,ch0,14):null;
+ records.forEach(({el,t,item},i)=>{
+   const x=margin+cw*(i%cols),y=head+ch*Math.floor(i/cols);
+   ctx.fillStyle=el.style.background||'#fffef9';ctx.fillRect(x,y,cw-4,ch-4);
+   draw(tmp,t,{trace:tab==='lab',base:true,fit:fit?.(t),pad:14,thick:1.24});ctx.drawImage(tmp,x+9,y+8,cw0,ch0);
+   ctx.fillStyle='#183f33';ctx.font='23px Consolas,monospace';
+   if(map){
+     if(i<dim)ctx.fillText(String(lastMap.xs[i]),x+cw/2-21,head-16);
+     if(i%dim===0)ctx.fillText(String(lastMap.ys[Math.floor(i/dim)]),33,y+ch/2);
+     ctx.fillText(el.querySelector('small')?.textContent||'',x+12,y+ch-13)
+   }else{
+     ctx.font='bold 24px Consolas,monospace';ctx.fillText(tab==='pairs'?'alpha = '+t.p.alpha:tab==='lab'?'k = '+t.p.curl+' deg':item.name,x+17,y+ch-42);
+     ctx.font='18px Microsoft YaHei,sans-serif';ctx.fillText(tab==='pairs'?'最长路径 '+t.m.depth+'   ·   纵向跨度 '+t.m.span.toFixed(2):'分枝 '+t.m.forks+'   ·   深度 '+t.m.depth+'   ·   种子 '+t.seed,x+17,y+ch-14)
+   }
+ });
+ tmp.remove();ctx.fillStyle='#506d5d';ctx.font='21px Consolas';ctx.fillText('DIGITAL PLANT    /    EXP. 02    /    '+tab.toUpperCase()+'    /    '+(map?mapBase.name:page+1),55,can.height-30);
+ png(can,'morph-'+tab+'-'+(map?ax+'-'+ay:page+1))
+}
+window.addEventListener('resize',()=>{redrawCards();plotLine();drawScatter();showStep()});
+$('backGrid').onclick=()=>$('board').scrollIntoView({behavior:'smooth'});
+section();display(base);playback(false);
+ const entry=location.hash.slice(1);
+ if(entry==='histories')window.TwinView.openView();
+ else if(entry==='neighbors')findShapes(named(169),'contrast');
+ else if(['map','pairs','family','lab','saved'].includes(entry))go(entry);
+})();
+
+
+
+
+</script>
+</body></html>

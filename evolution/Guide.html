@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>演化花园</title><style>*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;background:#faf9f3;color:#1b3431;font:16px/1.86 "Microsoft YaHei", "PingFang SC",system-ui,sans-serif}header{position:sticky;top:0;background:#fcfbf5f5;z-index:4;border-bottom:1px solid #d8dfd3}nav,main{margin:auto;width:min(94%,1310px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0}nav>div{display:flex;gap:26px}
+a{color:#155f52;text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#91b3a1}a:hover{color:#bc532e;text-decoration-color:currentColor}
+nav a,aside a,.actions a{text-decoration:none}nav a{font-size:14px;color:#5d6d60}
+nav a[aria-current]{font-weight:700;color:#173f35;box-shadow:0 2px #c26539}
+a.brand{font:bold 26px Georgia,serif;color:#1b3d32}i{font:italic 20px Georgia;color:#b85634}.lab{padding:6px 16px;background:#175342;color:white;border-radius:8px}.lab:hover{color:white;background:#226b58}
+main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:46px;align-items:start;padding-top:42px}aside{position:sticky;top:100px;max-height:calc(100vh - 114px);overflow:auto;padding:0 18px 0 2px}
+.kicker,aside span{font:600 13px Consolas,monospace;color:#3e7564;letter-spacing:.08em}aside span{display:block;margin:4px 10px 16px}aside a{display:block;font-size:14px;padding:6px 10px;line-height:1.55;border-radius:5px;margin-bottom:2px}aside a.s3{padding-left:21px;font-size:13px;color:#65766d}aside a.on{background:#e8efe1;color:#175343}
+article{min-width:0;padding:0 6px 46px}h1,h2,h3,.intro,blockquote{font-family:Georgia,"Songti SC","SimSun",serif}h1{margin:12px 0 22px;font-weight:600;line-height:1.25;font-size:clamp(31px,4.5vw,54px);letter-spacing:.02em}h2{font-size:clamp(24px,2.7vw,34px);line-height:1.46;border-top:1px solid #cbd6c9;margin:52px 0 23px;padding-top:30px}h3{font-size:23px;margin:35px 0 14px}p,li{max-width:58em;margin:14px 0}li{padding-left:4px}ul{padding-left:22px}strong{color:#105647}article a{overflow-wrap:anywhere}.intro{font-size:22px;line-height:1.75;font-weight:500;margin:22px 0 24px}.figure{display:block;margin:26px auto}img,video{display:block;width:100%;border-radius:10px}img{border:1px solid #d9dfd4;background:white}details{background:#102e30;color:#faf9ee;padding:0 16px;border-radius:9px}details[open]{padding-bottom:16px}summary{cursor:pointer;padding:12px 4px}small{color:#afcbc0;font-size:12px;margin-left:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.actions a{border:1px solid #bfcfbe;border-radius:8px;font-size:14px;padding:6px 13px}
+.table{width:100%;overflow:auto;border:1px solid #d4ded0;border-radius:10px;margin:20px 0 26px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;background:#fffef9;font-variant-numeric:tabular-nums}th,td{padding:11px 16px;text-align:left;vertical-align:top;min-width:92px;max-width:39em}thead{background:#e8eee2;color:#345548}td{border-top:1px solid #dee5d9}td:first-child{min-width:130px}tbody tr:hover{background:#f4f7ed}.r{text-align:right;white-space:nowrap}blockquote{margin:1.4em 0;color:#174537;font-size:21px;background:#edf1e8;padding:19px 27px;border-left:4px solid #217259}pre{max-width:100%;white-space:pre;overflow:auto;font:14px/1.75 Consolas,monospace;background:#0f3030;color:#ddeddf;padding:20px 22px;border-radius:10px}.math{background:#e9eee3;color:#123934;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #d6ded2;font-size:14px;margin-top:38px;padding:17px 0}
+@media(max-width:930px){main{display:block;width:92%;padding-top:27px}aside{display:none}.intro{font-size:19px}}@media(max-width:710px){body{font-size:15px}article{padding:0 0 27px}nav{gap:9px;flex-wrap:wrap}nav>div{order:3;flex:0 0 100%;gap:20px;justify-content:center}nav a{font-size:13px}a.brand{font-size:22px}h2{margin-top:33px;padding-top:22px}h3{font-size:21px}.actions a{font-size:12px;padding:6px 9px}summary small{display:block;margin:0}td,th{padding:9px 11px}html{scroll-padding-top:130px}pre{font-size:12px}}
+@media print{header,aside,#movie,.actions{display:none}body{background:white;color:black;font-size:11pt}main{display:block;margin:0}h2,h3{break-after:avoid}img,tr,pre{break-inside:avoid}.table{overflow:visible}table{font-size:9pt}a{text-decoration:none}}
+nav a{white-space:nowrap}nav>div{gap:clamp(13px,1.9vw,30px);align-items:center}details{margin:-8px 0 28px}details:target{box-shadow:0 0 0 3px #80ad8c}article h1{letter-spacing:0;font-size:clamp(32px,4.3vw,52px)}.actions{margin-bottom:25px}.kicker{letter-spacing:.12em}summary:hover{color:#f0d68f}summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #e19129;outline-offset:4px}img{aspect-ratio:16/9;object-fit:contain}video{aspect-ratio:16/9;background:#092626}code{font:94% Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:960px){nav{flex-wrap:wrap;gap:10px}nav>div{order:3;flex:1 1 100%;justify-content:space-between;gap:9px}html{scroll-padding-top:136px}aside{top:135px}nav>div>a{font-size:13px}}
+@media(max-width:490px){nav>div{gap:4px}nav>div>a{font-size:12px}nav{padding:9px 0}.intro{line-height:1.65}.actions a{font-size:13px}h1{overflow-wrap:anywhere}.kicker{font-size:11px}}
+@media(max-width:350px){nav>div>a{font-size:11px}nav>div{flex-wrap:wrap}nav a.lab{padding:4px 7px}}
+@media print{details{display:none}}
+
+</style></head><body><header><nav><a class="brand" href="Guide.html">Digital Plant <i>04</i></a><div><a href="Guide.html" aria-current="page">导览</a><a href="notes/A.html" >A 选择</a><a href="notes/B.html" >B 扰动</a><a href="notes/C.html" >C 记忆</a><a href="notes/Filter.html" >C+ 读出</a><a href="notes/D.html" >D 光岛</a></div><a class="lab" href="index.html">开始实验 ↗</a></nav></header><main><aside><span>本页目录</span><a class="s2" href="#section1">先试一个三步实验</a><a class="s2" href="#section2">A　阳光从正上方来</a><a class="s2" href="#section3">B　把两次生长交换顺序</a><a class="s2" href="#section4">C　过去必须多有用，才值得留下？</a><a class="s2" href="#section5">C　能把一个世界的方向交给另一个世界吗？</a><a class="s2" href="#section6">C+　两段相反的过去，留下相同的现在</a><a class="s2" href="#section7">C 和 D　如果旁边也有一株</a><a class="s2" href="#section8">D　一个家族，能长出几个方向？</a><a class="s2" href="#section9">这些结果的适用范围</a></aside><article><div class="kicker">DIGITAL PLANT　/　EXPERIMENT 04　　导览</div><h1>演化花园</h1><div class="actions"><a class="lab" href="index.html">进入花园 ↗</a><a id="watch" href="#movie">看 68 秒总览</a><a id="watchThree" href="#three">看 41 秒换向</a><a href="index.html#Cmap">跨世界移植</a><a href="index.html#Cplus">快慢信号</a><a href="index.html#Dgate">三种未来</a></div>
+<p class="intro">每株植物有同样多的生长机会。它的后代会继承十个生长参数，偶尔发生变异。我们把繁殖机会交给一条简单规则。谁拦到的光多，谁就更有机会留下后代。</p>
+<a class="figure" title="打开原图" href="figures/garden.png"><img loading="lazy" src="figures/garden.png" alt="第 3 代花园的 64 株植物"></a>
+<details id="movie"><summary>播放《演化花园》 <small>68 秒　/　从一排种子到四座岛　/　无声</small></summary><video controls playsinline preload="none" poster="figures/garden.png" src="media/EvolvingGarden.mp4"></video></details>
+<p>一千代以后，它们会不会全都变成直棍？如果过去能预测阳光，幼芽会不会把这段过去留在身体里？如果最后只剩一个家族，群岛还容得下不同的形态吗？</p>
+<h2 id="section1">先试一个三步实验</h2>
+<p><a href="index.html#C">打开记忆实验</a>。保持默认的 17081 号世界，点「看第 3 步」。同一株数字植物经历了两段过去。两侧各收到一次等量信号，两株的唯一区别是先后次序。此刻还没分枝。</p>
+<ul>
+<li>选择「清空两场」，再点「从这里播放」。两株仍各自朝不同的窗生长。</li>
+<li>选择「清空再换向」。保留画好的前三节，只交换下一步芽的朝向。再长到第 256 步，看看哪株更容易接到左边的光。</li>
+<li>选择「清空再取均角」。两边都用相同的平均朝向，看看还能留下多少差异。</li>
+</ul>
+<a class="figure" title="打开原图" href="figures/flipped.png"><img loading="lazy" src="figures/flipped.png" alt="抹掉两种信号，交换芽的方向"></a>
+<details id="three"><summary>播放《三步之后》 <small>41 秒　/　清空、交换与对齐　/　无声</small></summary><video controls playsinline preload="none" poster="figures/buds.png" src="media/ThreeSteps.mp4"></video></details>
+<p>在信号次序有 90% 的机会预示光窗、两笔信号相隔 48 步的条件下，12 个世界演化了 500 代。把同一遗传记录经历的两种过去分别放到两种未来下，匹配比错配多截获多少光？我们把这个差叫作 <strong>M</strong>。以下在每个世界先平均全部 64 株，再平均 12 个世界。单位是一扇窗的光。</p>
+<div class="table"><table><thead><tr><th>第 3 步末的操作</th><th class="r">平均 M</th></tr></thead><tbody>
+<tr><td>不动</td><td class="r">+0.482</td></tr>
+<tr><td>清空外来与自身沉积的信号</td><td class="r">+0.482</td></tr>
+<tr><td>清空后仅交换芽的方向</td><td class="r">−0.461</td></tr>
+<tr><td>清空后两株取同一平均朝向</td><td class="r">+0.008</td></tr>
+</tbody></table></div>
+<p>此时外来信号平均还有 76% 留在原地，但把它们抹掉已几乎不影响结果。<strong>在这批世界里，第三步的芽尖朝向就能把大部分可测的方向信息传下去。</strong> 芽的朝向在当时的剪影中很不起眼。</p>
+<p><a href="notes/C.html">读 04C 的预测、迁移与干预实验</a></p>
+<h2 id="section2">A　阳光从正上方来</h2>
+<p><a href="index.html#A">回到花园</a>，把时间从第 3 代拖到第 1,000 代，切换到「同一起点 · 随机繁殖」再试一次。选中一株可以查祖先、查一次变异、让它和祖先在同一群邻居中重新长大。想改变历史，就在某代「复制到平行世界」，只给乙换一盏太阳。</p>
+<a class="figure" title="打开原图" href="figures/selection.png"><img loading="lazy" src="figures/selection.png" alt="相同起点演化一千代后的差异"></a>
+<p>在 8 对独立起点中，按光选择组平均高度从 94 上升到 506，真正分出两支的节点从 89 降到 20。树冠变得稀疏、高而宽，最出乎意料的是它们会集体朝一边倾斜。八个世界恰好四个偏左、四个偏右。</p>
+<p>试试「镜像混种」。在已经偏向一侧的末代种群中，只翻转 1 株，它平均只能拿到按株数均分时的 76% 左右。若一次翻转半排，双方就接近均分。一个方向一旦占了多数，彼此形成的阴影会让另一个方向的少数个体吃亏。光源本身没有选定哪一边。</p>
+<p><a href="index.html#Areach">把这八对世界放回实验 02 的标本馆</a>。选「最长路径 × 分枝」，看它们在灰色标本中走过的格子。再换成「宽度 × 高度」。给每株换 16 颗相同的发育种子重长，8 对世界都给出了一样的分化趋势。按光选择的组里，最长路径和分枝数更相似，横向跨度和偏向却比中性组更分散。</p>
+<p><a href="notes/A.html#reach">逐项拆开形态差异</a> · <a href="notes/A.html">读 04A 的光束、选亲与谱系</a> · <a href="figures/frequency.png">打开镜像混种图</a></p>
+<h2 id="section3">B　把两次生长交换顺序</h2>
+<p><a href="index.html#B">打开扰动实验</a>。在「换光反转」案例里，换掉两次生长的先后。第 47 株的两种形态高度相差 131 个平均节长。正上方照光时，它们的得光差只有 0.016 个位置当量。换成一侧照光就会有损失，换另一侧又能获益。</p>
+<a class="figure" title="打开原图" href="figures/exchange.png"><img loading="lazy" src="figures/exchange.png" alt="第 49、50 步发生交换的示例"></a>
+<p>反复经历扰动的种群会不会变稳？16 对世界演化一千代，平均剪影差由正常选择组的 20.46% 变成扰动选择组的 25.03%。配对差的 95% 重抽区间为 −3.31 至 +13.31 个百分点，本轮没有发现普遍的稳定性提升。</p>
+<p>剪影变化很大而得光差很小的例子相当多。但其中一半的平均最近距离还不到一节，许多细枝只要稍微移动，在像素上就很不一样。如果要求平均最近距离达到 10 节，36 对有足够原始得光的案例里只有 7 对仍能把得光变化保持在 5% 内。</p>
+<p><a href="notes/B.html">读 04B 的两次独立重复与测量尺度</a> · <a href="figures/sensitivity.png">打开 16 个起点的图</a></p>
+<h2 id="section4">C　过去必须多有用，才值得留下？</h2>
+<p>第一轮演化几乎没有发现利用线索的能力。8 个高预测性世界中，只有 3969 号给出了强烈响应。随后我们把两笔信号的间隔从 6 步改到 48 步，并让光从垂直窗照入。在 12 个新起点中，90% 匹配组有 8 个世界表现出强响应，4 个接近零。线索与光无关的 50% 匹配组则全部很弱。</p>
+<a class="figure" title="打开原图" href="figures/prediction.png"><img loading="lazy" src="figures/prediction.png" alt="每一个点是一个独立世界"></a>
+<p>当次序只有 10% 的机会和光窗匹配时，反过来读它一样有用。最初的十参数规则没有稳定找到这一策略。允许一个额外的读出参数改变方向后，把前面演化的 12 个种群迁入新世界并重置读出，平均 M 可以分别走向 +0.325 和 −0.247。能不能做到，很受原来长成什么样的影响。</p>
+<p><a href="index.html#C">重放正向和反向世界</a></p>
+<h2 id="section5">C　能把一个世界的方向交给另一个世界吗？</h2>
+<p>前面的实验可以说明芽尖携带方向信息。如果两组直接得到完全相同的芽尖方向，后续的生长还有区别吗？</p>
+<p><a href="index.html#Capex">在三节直茎上给芽尖左右各 30° 的偏转</a>。演化时经历 50% 和 90% 匹配的两个组，此时都没有早期信号。它们的平均 M 分别为 0.013 和 0.348。另起 12 对世界重做，结果为 0.010 和 0.259。即便直接给出相同的方向，两组后代把它转化成得光优势的能力依然不同。</p>
+<a class="figure" title="打开原图" href="figures/portability.png"><img loading="lazy" src="figures/portability.png" alt="来自不同世界的早期方向与后续生长可以重新组合"></a>
+<p><a href="index.html#Cmap">打开交叉移植矩阵</a>。选择新的 12 个高预测性世界，将一个世界的两种芽尖方向交给另一个世界。同世界的 M 平均为 0.301，跨世界只有 0.171。看起来，各自发展出了专用的读法。</p>
+<p>再按独立复测得分排序。只看左上角 6 个强响应世界，结果变成了 0.604 和 0.599。大部分损失发生在一强一弱的组合。<strong>几座独立演化的花园，能接着用彼此提供的方向。</strong> 这个现象来自按响应强弱做的事后比较。</p>
+<p><a href="notes/C.html#portability">读方向移植与分组分析</a> · <a href="figures/given.png">查看同一朝向的实验结果</a></p>
+<h2 id="section6">C+　两段相反的过去，留下相同的现在</h2>
+<p><a href="index.html#Cplus">打开快慢信号实验</a>。现在有两对信号，只有更早的那一对能预测未来。点「两对等强」，再点「慢信号相同」，最后点「同时结束」。看三列里的两株什么时候重合。</p>
+<a class="figure" title="打开原图" href="figures/collision.png"><img loading="lazy" src="figures/collision.png" alt="两条历史在慢通道完全相同时的发育结果"></a>
+<p>等强时，单个慢通道加一点非线性，就有机会把较旧的信号解出来。接着，精确调低较新信号的强度，让两段相反的历史在左右两边都留下完全相同的慢读数。任何只能看这一次慢读数的算法都分不出它们。有第二种衰减速度时，两段历史仍能留下不同的快读数。</p>
+<p>在未参与上述探索的 12 个新背景中，两种单慢模型的 M 均为 0，快慢模型平均 +0.302，5 个世界超过 +0.2。两种衰减时间和组合方法是人为提供的，演化只改变读出中的一个权重。这个附加实验把一个现象拆成两问，过去有没有留下可区分的痕迹，植物又能不能用上它？</p>
+<p><a href="notes/Filter.html">读 04C+ 的推导、反例和新起点</a> · <a href="figures/filters.png">看强度和间隔改变后的结果</a></p>
+<h2 id="section7">C 和 D　如果旁边也有一株</h2>
+<p><a href="index.html#Cduo">打开两株共窗</a>，点「整窗易手」。绿株与橙株共享同一扇窗。橙株保持原样，只把绿株早先收到的两笔信号调换次序。原先属于橙株的整扇窗都被绿株抢走了。两株合计截住的光一束也没变。</p>
+<a class="figure" title="打开原图" href="figures/shared.png"><img loading="lazy" src="figures/shared.png" alt="同一株的两段过去如何改变光的去向"></a>
+<p>这种极端案例很少见。另起 24 组配对世界，分别让两株在会互相挡光和不会挡光的条件下演化 500 代。对在共享光窗、90% 线索准确率下演化的后代，给它们安排相同的测试邻居。单看一株，匹配比错配平均多拿到整窗光的 20.3%。拆开来，约 11.4 个百分点来自落到地面的光减少，另有 8.9 个百分点来自邻株少拿的光。</p>
+<p><a href="notes/C.html#duo">查看四种演化环境、同一批对手和配对差</a> · <a href="figures/duo.png">看两部分如何随邻株的消息改变</a></p>
+<h2 id="section8">D　一个家族，能长出几个方向？</h2>
+<p><a href="index.html#D">走进四岛生态缸</a>。在 3798 号世界的第 4,800 时刻，点「家族色」。96 株已经出自同一个创始家族。关掉家族色，看看第 1、3 岛和第 2、4 岛的生长方向。可以让一场风暴扫过一岛，也可以改变光向，再等几轮新生个体出现。</p>
+<a class="figure" title="打开原图" href="figures/archipelago.png"><img loading="lazy" src="figures/archipelago.png" alt="四个岛的真实演化存档"></a>
+<p>四个岛的植株可以跨岛留下种子。把跨岛概率从 3% 升到 75%，共同移植时的本地得光优势几乎消失。从同一批混合个体出发，再把迁移率降回来，会发生什么？</p>
+<a class="figure" title="打开原图" href="figures/gate.png"><img loading="lazy" src="figures/gate.png" alt="12 个世界的迁移切换和重新分化"></a>
+<p>再过 1,800 个时刻，继续高迁移的组平均为 −0.003 个位置当量，恢复低迁移组为 +0.568。即便把新变异同时关掉，平均仍为 +0.394。混合可以很快抹去形态和岛屿的对应关系，却没有同时抹掉群体中可供选择的差异。</p>
+<p><a href="index.html#Dgate">从混合现场续跑三种未来</a> · <a href="notes/D.html">读 04D 的单一创始基因组、季节与长期实验</a></p>
+<h2 id="section9">这些结果的适用范围</h2>
+<p>这是一次由局部规则生成的二维人工生命实验。所有画面从数字植物的发育记录绘制。选择中没有直接奖励高、直、记忆力或稳定性。生长预算、遗传参数、光窗、邻居和繁殖方式都会影响结果。C 主实验用独立光舱。在共窗补充实验、A、B 与 D 中，邻株能互相遮挡。D 采用重叠世代，时刻数不能当作代数。</p>
+<p>图文里用到的单株例子经过挑选，统计表保留弱响应和未恢复的世界。C+ 的两条时间通道是专门加入的扩展。我们还没有看到足以证明不断产生全新策略的证据，也没有用真实拟南芥校准这些现象。</p>
+<p><a href="index.html">分文件版花园</a> · <a href="../history/Guide.html">回看 Experiment 03</a></p><footer><a href="Guide.html">研究故事</a>　<a href="notes/C.html">记忆与干预</a>　　<a href="index.html">交互实验 ↗</a></footer></article></main><script>const vids=[...document.querySelectorAll("video")];for(const v of vids){v.addEventListener("play",()=>{for(const m of vids)if(m!==v)m.pause()});v.closest("details").addEventListener("toggle",e=>{if(!e.target.open)v.pause()})}for(const watch of document.querySelectorAll("#watch,#watchThree"))watch.onclick=()=>{const elem=document.querySelector(watch.hash);elem.open=true;elem.querySelector("video").play().catch(()=>{})};const links=[...document.querySelectorAll("aside a")];function active(){let best=-1;links.forEach((e,i)=>{if(document.querySelector(e.hash).getBoundingClientRect().top<=125)best=i});links.forEach((e,i)=>e.classList.toggle("on",i===best))}window.addEventListener("scroll",active,{passive:true});active();</script></body></html>

@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04B　形状变了，功能呢？ · Digital Plant</title><style>*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;background:#faf9f3;color:#1b3431;font:16px/1.86 "Microsoft YaHei", "PingFang SC",system-ui,sans-serif}header{position:sticky;top:0;background:#fcfbf5f5;z-index:4;border-bottom:1px solid #d8dfd3}nav,main{margin:auto;width:min(94%,1310px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0}nav>div{display:flex;gap:26px}
+a{color:#155f52;text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#91b3a1}a:hover{color:#bc532e;text-decoration-color:currentColor}
+nav a,aside a,.actions a{text-decoration:none}nav a{font-size:14px;color:#5d6d60}
+nav a[aria-current]{font-weight:700;color:#173f35;box-shadow:0 2px #c26539}
+a.brand{font:bold 26px Georgia,serif;color:#1b3d32}i{font:italic 20px Georgia;color:#b85634}.lab{padding:6px 16px;background:#175342;color:white;border-radius:8px}.lab:hover{color:white;background:#226b58}
+main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:46px;align-items:start;padding-top:42px}aside{position:sticky;top:100px;max-height:calc(100vh - 114px);overflow:auto;padding:0 18px 0 2px}
+.kicker,aside span{font:600 13px Consolas,monospace;color:#3e7564;letter-spacing:.08em}aside span{display:block;margin:4px 10px 16px}aside a{display:block;font-size:14px;padding:6px 10px;line-height:1.55;border-radius:5px;margin-bottom:2px}aside a.s3{padding-left:21px;font-size:13px;color:#65766d}aside a.on{background:#e8efe1;color:#175343}
+article{min-width:0;padding:0 6px 46px}h1,h2,h3,.intro,blockquote{font-family:Georgia,"Songti SC","SimSun",serif}h1{margin:12px 0 22px;font-weight:600;line-height:1.25;font-size:clamp(31px,4.5vw,54px);letter-spacing:.02em}h2{font-size:clamp(24px,2.7vw,34px);line-height:1.46;border-top:1px solid #cbd6c9;margin:52px 0 23px;padding-top:30px}h3{font-size:23px;margin:35px 0 14px}p,li{max-width:58em;margin:14px 0}li{padding-left:4px}ul{padding-left:22px}strong{color:#105647}article a{overflow-wrap:anywhere}.intro{font-size:22px;line-height:1.75;font-weight:500;margin:22px 0 24px}.figure{display:block;margin:26px auto}img,video{display:block;width:100%;border-radius:10px}img{border:1px solid #d9dfd4;background:white}details{background:#102e30;color:#faf9ee;padding:0 16px;border-radius:9px}details[open]{padding-bottom:16px}summary{cursor:pointer;padding:12px 4px}small{color:#afcbc0;font-size:12px;margin-left:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.actions a{border:1px solid #bfcfbe;border-radius:8px;font-size:14px;padding:6px 13px}
+.table{width:100%;overflow:auto;border:1px solid #d4ded0;border-radius:10px;margin:20px 0 26px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;background:#fffef9;font-variant-numeric:tabular-nums}th,td{padding:11px 16px;text-align:left;vertical-align:top;min-width:92px;max-width:39em}thead{background:#e8eee2;color:#345548}td{border-top:1px solid #dee5d9}td:first-child{min-width:130px}tbody tr:hover{background:#f4f7ed}.r{text-align:right;white-space:nowrap}blockquote{margin:1.4em 0;color:#174537;font-size:21px;background:#edf1e8;padding:19px 27px;border-left:4px solid #217259}pre{max-width:100%;white-space:pre;overflow:auto;font:14px/1.75 Consolas,monospace;background:#0f3030;color:#ddeddf;padding:20px 22px;border-radius:10px}.math{background:#e9eee3;color:#123934;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #d6ded2;font-size:14px;margin-top:38px;padding:17px 0}
+@media(max-width:930px){main{display:block;width:92%;padding-top:27px}aside{display:none}.intro{font-size:19px}}@media(max-width:710px){body{font-size:15px}article{padding:0 0 27px}nav{gap:9px;flex-wrap:wrap}nav>div{order:3;flex:0 0 100%;gap:20px;justify-content:center}nav a{font-size:13px}a.brand{font-size:22px}h2{margin-top:33px;padding-top:22px}h3{font-size:21px}.actions a{font-size:12px;padding:6px 9px}summary small{display:block;margin:0}td,th{padding:9px 11px}html{scroll-padding-top:130px}pre{font-size:12px}}
+@media print{header,aside,#movie,.actions{display:none}body{background:white;color:black;font-size:11pt}main{display:block;margin:0}h2,h3{break-after:avoid}img,tr,pre{break-inside:avoid}.table{overflow:visible}table{font-size:9pt}a{text-decoration:none}}
+nav a{white-space:nowrap}nav>div{gap:clamp(13px,1.9vw,30px);align-items:center}details{margin:-8px 0 28px}details:target{box-shadow:0 0 0 3px #80ad8c}article h1{letter-spacing:0;font-size:clamp(32px,4.3vw,52px)}.actions{margin-bottom:25px}.kicker{letter-spacing:.12em}summary:hover{color:#f0d68f}summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #e19129;outline-offset:4px}img{aspect-ratio:16/9;object-fit:contain}video{aspect-ratio:16/9;background:#092626}code{font:94% Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:960px){nav{flex-wrap:wrap;gap:10px}nav>div{order:3;flex:1 1 100%;justify-content:space-between;gap:9px}html{scroll-padding-top:136px}aside{top:135px}nav>div>a{font-size:13px}}
+@media(max-width:490px){nav>div{gap:4px}nav>div>a{font-size:12px}nav{padding:9px 0}.intro{line-height:1.65}.actions a{font-size:13px}h1{overflow-wrap:anywhere}.kicker{font-size:11px}}
+@media(max-width:350px){nav>div>a{font-size:11px}nav>div{flex-wrap:wrap}nav a.lab{padding:4px 7px}}
+@media print{details{display:none}}
+
+</style></head><body><header><nav><a class="brand" href="../Guide.html">Digital Plant <i>04</i></a><div><a href="../Guide.html" >导览</a><a href="../notes/A.html" >A 选择</a><a href="../notes/B.html" aria-current="page">B 扰动</a><a href="../notes/C.html" >C 记忆</a><a href="../notes/Filter.html" >C+ 读出</a><a href="../notes/D.html" >D 光岛</a></div><a class="lab" href="../index.html#B">开始实验 ↗</a></nav></header><main><aside><span>本页目录</span><a class="s2" href="#section1">把一次交换放进每一代</a><a class="s2" href="#section2">如何测量</a><a class="s2" href="#section3">一千代后，稳定性有没有演化？</a><a class="s2" href="#section4">同一株的形态与得光能否分开？</a><a class="s2" href="#section5">当细枝挪了一点，剪影就换了很多</a></aside><article><div class="kicker">DIGITAL PLANT　/　EXPERIMENT 04　　B 扰动</div><h1>04B　形状变了，功能呢？</h1><p>世界 1492 里，第 1,000 代的第 47 株在共同测试中交换第 49、50 次生长，剪影差异 87.74%。在高株邻居间，正上方照光时得光由 0.968 变为 0.984。换成左上光，由 1.086 降至 0.938。右上光却从 0.765 上升到 0.978。三次测试用完全相同的两株和邻居，光束间隔为 1/64。可以在<a href="../index.html#B">干预台</a>选择“换光反转”，切换光源看这一对。</p>
+<a class="figure" title="打开原图" href="../figures/exchange.png"><img loading="lazy" src="../figures/exchange.png" alt="交换两个芽的生长顺序，观察同一对植株"></a>
+<h2 id="section1">把一次交换放进每一代</h2>
+<p>沿用<a href="A.html">阳光与遗传</a>的 64 株、640 步和一千代。先生成正常路径。受扰组从 round(40 + 280 U) 步开始向后找相邻两步，U 在 (0,1) 内均匀取值。如果两个芽在不同路径、互非对方祖先，便交换这两次分配，后续由系统自由生长。找不到就保留原轨迹。芽的随机数绑定在局部位置，所有分配都会推进沿途访问计数。每株只尝试一次。生长时没有反复训练同一株。</p>
+<ul>
+<li>正常选择组按原有得光量繁殖。</li>
+<li>扰动选择组按实际交换后得光量繁殖。</li>
+<li>中性扰动组随机选亲本。中性组的取样只依赖代、位置、世界种子，扰动无法改变任何亲本或突变。因此其遗传记录可以直接复用 04A 中性组，另用 10 代实跑核对这一关系。</li>
+</ul>
+<p>首次 8 个独立世界在第 0、10、50、200、600、1,000 代取样。每株用四个新种子，分别从第 40、80、160、280 步寻找交换，两条轨迹用相同发育随机数。共同环境固定四排邻居。换一批独立的 8 个种子，重新演化两个选择组，在终点重复测量。两批均用同一套测试面板，所以反映对演化起点的外推，不能视为 16 套独立的测试环境。</p>
+<h2 id="section2">如何测量</h2>
+<ul>
+<li>J 是剪影对称差面积除以并集面积。半径 0.55、像素间距 0.5，固定基部坐标，包含地下线段。数值 0 表示两次覆盖的像素相同。另用间距 1 重测。分枝改变另沿真实的主侧分支路径追踪，不能从 J 直接推出拓扑差异。</li>
+<li>功能差是共同邻居间两条轨迹得光的绝对差，单位是位置当量。还报告带符号差，正负损益可能抵消。共同测试得分从未进入演化。单株直接偏转 ±3° 作为另一种扰动。</li>
+<li>另计所有相邻步中可交换的比例、找到交换的等待步数，以及真的可以完成交换的比例。找不到的测试计零差，保留条件统计。第 1,000 代这两批都找到了合法交换。</li>
+<li>统计单位为一对世界。下列范围由整对世界有放回重抽 5,000 次计算。试验种子与测试行在组间共享。没有对众多描述指标进行多重比较校正。</li>
+</ul>
+<h2 id="section3">一千代后，稳定性有没有演化？</h2>
+<a class="figure" title="打开原图" href="../figures/sensitivity.png"><img loading="lazy" src="../figures/sensitivity.png" alt="两批配对世界的扰动敏感性"></a>
+<div class="table"><table><thead><tr><th>合并 16 个种子</th><th class="r">正常选择</th><th class="r">扰动选择</th></tr></thead><tbody>
+<tr><td>每株实际分枝点</td><td class="r">20.36</td><td class="r">21.05</td></tr>
+<tr><td>相邻两步可交换</td><td class="r">12.7%</td><td class="r">12.9%</td></tr>
+<tr><td>平均再等待的步数</td><td class="r">19.5</td><td class="r">18.5</td></tr>
+<tr><td>交换引起的平均 J</td><td class="r">20.46%</td><td class="r">25.03%</td></tr>
+<tr><td>像素间距改为 1 后的 J</td><td class="r">20.47%</td><td class="r">25.01%</td></tr>
+<tr><td>至少一处路径缺失</td><td class="r">26.10%</td><td class="r">31.13%</td></tr>
+<tr><td>±3° 引起的平均 J</td><td class="r">43.2%</td><td class="r">47.9%</td></tr>
+<tr><td>普通邻居间的平均得光</td><td class="r">6.100</td><td class="r">6.071</td></tr>
+<tr><td>普通邻居间绝对得光差</td><td class="r">0.0238</td><td class="r">0.0364</td></tr>
+<tr><td>高株邻居间的平均得光</td><td class="r">0.7520</td><td class="r">0.7527</td></tr>
+<tr><td>高株邻居间绝对得光差</td><td class="r">0.0135</td><td class="r">0.0191</td></tr>
+</tbody></table></div>
+<p>首批创始者平均 J 为 17.06%，中性组终点 18.82%，其可交换率仍有 71.48%。选择组改变了可以交换的机会数。<strong>相邻两步更少落在不同芽上，与一次成功交换后能否保持外形是两件事。</strong></p>
+<p>第一批扰动组减正常组的 J 为 +5.54 个百分点，重抽范围 [+0.57, +10.72]。第二批为 +3.60，[−10.39, +21.34]。合并为 +4.57，[−3.31, +13.31]，11 对升高，5 对降低。例如世界 9263 升了 55.6 个百分点，9918 降了 24.8 个百分点。当前证据不支持“反复扰动普遍使形态更稳”，也不足以确定相反的总体效应。</p>
+<p>高株邻居取 04A 前四个选择世界末代的遗传记录另行发育。固定这些邻居时，交换带来的有符号光差组间仅 −0.00249 个位置当量，绝对差的组间变化为 +0.00562，[−0.00183, +0.01551]。平均损益很小不代表所有个体安全。</p>
+<h2 id="section4">同一株的形态与得光能否分开？</h2>
+<p>以 J ≥ 25% 为形态大变，要求交换前至少取得 0.2 个位置的光，去掉两边都藏在阴影中的情形。高株邻居、光束间距 0.25，以下是事后探索性的描述阈值。每组有 16 × 64 × 4 = 4,096 对。</p>
+<div class="table"><table><thead><tr><th>筛选</th><th class="r">正常选择</th><th class="r">扰动选择</th></tr></thead><tbody>
+<tr><td>J ≥ 25%</td><td class="r">1,198</td><td class="r">1,471</td></tr>
+<tr><td>且原本有光</td><td class="r">1,054</td><td class="r">1,283</td></tr>
+<tr><td>再要求得光相对变化 ≤ 1%</td><td class="r">269</td><td class="r">289</td></tr>
+<tr><td>放宽到 ≤ 5%</td><td class="r">742</td><td class="r">816</td></tr>
+<tr><td>放宽到 ≤ 10%</td><td class="r">892</td><td class="r">1,028</td></tr>
+</tbody></table></div>
+<p>两组合计有 1,558 / 2,337 对在 5% 以内，约占全部测试的 19%。所以大幅剪影差异与小幅得光差可以同时存在。此比例受邻居、光向、测量精度、选取阈值影响。有限光束下的“零差”可能来自量化。在世界 1492 的案例中，间距 1 看上去得光完全相等，间距减到 0.25、0.0625 和 0.015625 后差异分别为 0.01894、0.01420、0.01563。案例按表现选取，不能用它估计比例。</p>
+
+<h2 id="section5">当细枝挪了一点，剪影就换了很多</h2>
+<p>只有一节宽的枝条，横移一节就足以使许多像素不再重叠。为此，我们回到全部 8,192 对终点，直接量空间距离。把一棵树的 640 个线段末端逐个拿出来，找另一棵树最近的端点或基点，再反过来做一次。取这 1,280 个距离的平均值 D，单位是一节的长度。这里也包括树内部的点，不按枝条身份配对。</p>
+<p>在上述 1,558 对剪影差明显、得光变化小的个体中，D 的中位数仅 0.533 节，高度差中位数也只有 0.540 节。把筛选改成直接看空间尺度，仍要求原来至少得光 0.2，出现次数就少得多。</p>
+<div class="table"><table><thead><tr><th>如何定义变化</th><th class="r">合格对数</th><th class="r">其中得光变化 ≤ 5%</th></tr></thead><tbody>
+<tr><td>剪影 J ≥ 25%</td><td class="r">2,337</td><td class="r">1,558</td></tr>
+<tr><td>平均最近距离 D ≥ 5 节</td><td class="r">83</td><td class="r">16</td></tr>
+<tr><td>平均最近距离 D ≥ 10 节</td><td class="r">36</td><td class="r">7</td></tr>
+<tr><td>高度相差至少 10 节</td><td class="r">56</td><td class="r">11</td></tr>
+</tbody></table></div>
+<p>世界 1492 的第 47 株在两次生长间 D 为 14.08 节，高度相差 131.47 节。这个例子即使换用空间距离仍然很突出，但换光后得分会变。若坚持 J ≥ 25%，同时要求正上、左上、右上三种光照下均有足够原始得光量，则 2,132 对中有 1,132 对在三种光下的得光变化都不超过 5%。</p>
+<p>将每对世界里的 D 先平均，再比较扰动选择组与正常选择组，差值为 +0.208 节 [−0.138, +0.619]。换掉剪影指标后，依旧没有看到普遍的抗扰动优势。<strong>形态差异与功能差异确实可以分开，但“看起来变了很多”的频率，高度依赖于我们怎样定义形态。</strong></p>
+<footer><a href="../Guide.html">研究故事</a>　<a href="../notes/C.html">记忆与干预</a>　　<a href="../index.html#B">交互实验 ↗</a></footer></article></main><script>const vids=[...document.querySelectorAll("video")];for(const v of vids){v.addEventListener("play",()=>{for(const m of vids)if(m!==v)m.pause()});v.closest("details").addEventListener("toggle",e=>{if(!e.target.open)v.pause()})}for(const watch of document.querySelectorAll("#watch,#watchThree"))watch.onclick=()=>{const elem=document.querySelector(watch.hash);elem.open=true;elem.querySelector("video").play().catch(()=>{})};const links=[...document.querySelectorAll("aside a")];function active(){let best=-1;links.forEach((e,i)=>{if(document.querySelector(e.hash).getBoundingClientRect().top<=125)best=i});links.forEach((e,i)=>e.classList.toggle("on",i===best))}window.addEventListener("scroll",active,{passive:true});active();</script></body></html>

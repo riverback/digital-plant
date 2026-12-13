@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Plant · 数字植物园</title>
+<meta name="description" content="从一枚芽开始，生成一株数字植物。在浏览器里改写生长规则、培育下一代，探索一千种形态。">
+<meta property="og:title" content="Digital Plant · 数字植物园">
+<meta property="og:description" content="生长、变异与选择。六个可以亲手操作的计算形态发生实验。">
+<meta property="og:image" content="https://hangzhouhe.com/digital-plant/gallery/small-1.jpg">
+<link rel="icon" href="assets/sprout.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/flora.js"></script>
+<script defer src="assets/traits.js"></script>
+<script defer src="assets/paint.js"></script>
+<script defer src="assets/collection.js"></script>
+<script defer src="assets/play.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="wordmark" href="./"><img src="assets/sprout.svg" alt="" width="34" height="34">Digital Plant</a>
+<nav><a href="grow/#band">标本馆</a><a href="#labs">实验</a><a href="gallery/">图集</a><a class="author" href="https://hangzhouhe.com/">Hangzhou He ↗</a></nav></header>
+<main>
+<div class="hero wrap">
+<div class="intro">
+<div class="over"><i></i> COMPUTATIONAL BOTANY</div>
+<h1>Digital <em>Plant</em></h1>
+<h2>数字植物园</h2>
+<p>给一枚芽几条简单的生长规则。它会向哪里弯曲，在哪里分枝，又会长成什么模样？</p>
+<div class="actions"><a class="button" id="studio" href="grow/">进入生长室 <span>↗</span></a><button id="shuffle" type="button"><svg viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 1 0-2 8M20 4v6h-6"/></svg>换一株</button></div>
+<div class="specimens"><div class="sub">选一株试试</div><div id="picks"></div></div>
+</div>
+<div id="viewer">
+<div class="row viewer-head"><span id="plant-name" aria-live="polite"></span><div class="tabs" aria-label="绘制风格"><button data-style="1" aria-pressed="true">植绘</button><button data-style="0">骨架</button><button data-style="3">夜光</button></div></div>
+<div class="stage"><canvas id="tree" width="1000" height="830" aria-label="数字植物生长动画"></canvas></div>
+<div class="row controls">
+<button id="play" aria-label="播放或暂停"><svg viewBox="0 0 24 24"><path id="symbol" d="M8 4v16M16 4v16"/></svg></button>
+<input id="time" type="range" min="0" max="512" value="0" aria-label="生长步数"><output id="counter" for="time"></output>
+<button id="share" aria-label="分享这株植物" title="复制分享链接"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg></button>
+</div>
+</div>
+</div>
+<section id="same"><div class="wrap">
+<div class="row"><div><div class="over">01 — THE HERBARIUM</div><h2>同光千形</h2></div><a href="grow/#band">逛完整的 1,000 株 ↗</a></div>
+<p>同样的 512 步，同样截住 24 格光。点开其中一株，换颗种子，看它还能不能做到。</p>
+<div id="band"></div>
+</div></section>
+<section id="labs" class="wrap">
+<div class="over">02 — FIELD EXPERIMENTS</div><h2>从生长到演化</h2>
+<div class="labs">
+<a href="playground/"><small>01　/　GROWTH</small><h3>植形志</h3><p>五种生长规则。为什么分枝少了，整株反而更宽？</p></a>
+<a href="morphospace/"><small>02　/　MORPHOSPACE</small><h3>形态空间</h3><p>十个参数，288 株标本。在相图里找一条从直枝到螺旋的路。</p></a>
+<a href="history/"><small>03　/　MEMORY</small><h3>遗失的生长史</h3><p>两段历史，一模一样的终点。如果还能多拍一张照片，你会选哪一刻？</p></a>
+<a href="evolution/"><small>04　/　EVOLUTION</small><h3>演化花园</h3><p>让截光更多的植株留下更多后代。千代以后，花园里还剩几个家族？</p></a>
+<a href="grow/#breed"><small>04.5　/　BREEDING</small><h3>可能性花园</h3><p>从亲代移植一类芽，或在发育中途切换规则。选一株孩子继续繁育。</p></a>
+<a href="inverse/#twins"><small>05　/　INFERENCE</small><h3>看不见的花园</h3><p>两株植物的前 989 个节点完全相同。试着在它们分开前找到证据。</p></a>
+</div>
+</section>
+<section class="wrap art"><a class="covers" href="gallery/" aria-label="打开图集"><img src="gallery/small-6.jpg" alt="夜光标本" loading="lazy"><img src="gallery/small-4.jpg" alt="六代变异" loading="lazy"></a>
+<div><div class="over">03 — PRINTS</div><h2>植物图集</h2><p>从一株的生长切片到一千株的形态差异。原图由这里的生长程序绘制。</p><a class="button" href="gallery/">查看高清图版 ↗</a></div></section>
+<section class="wrap about" id="research"><div class="over">04 — RESEARCH</div><h2>这些植物是怎样长出来的？</h2>
+<p>每个芽携带一小段程序，决定下一节的方向、长度和新芽的去向。我们从 L-system 的重写规则出发，再让附近的信号、资源分配和随机扰动影响每一次选择。你看到的形态，是这些局部选择累积的结果。</p>
+<p>这是一个二维人工生命实验。步数、光格都是模型里的量，尚未用真实物种或日龄校准。模拟在你的浏览器里运行，个人收藏留在当前设备。分享链接可以包含你编辑过的生长程序。</p>
+<div class="row"><a href="history/Guide.html">发育历史与观测 ↗</a><a href="evolution/Guide.html">选择与迁移 ↗</a><a href="https://github.com/riverback/digital-plant">GitHub ↗</a></div>
+</section>
+</main>
+<footer class="wrap"><a href="https://hangzhouhe.com/">Hangzhou He ↗</a><a href="#">返回顶部 ↑</a></footer>
+<div id="msg" role="status" hidden></div>
+</body></html>

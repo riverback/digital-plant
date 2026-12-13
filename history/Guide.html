@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遗失的生长史 · Digital Plant 03</title><style>*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;background:#faf9f3;color:#1b3431;font:16px/1.86 "Microsoft YaHei", "PingFang SC",system-ui,sans-serif}header{position:sticky;top:0;background:#fcfbf5f5;z-index:4;border-bottom:1px solid #d8dfd3}nav,main{margin:auto;width:min(94%,1310px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0}nav>div{display:flex;gap:26px}
+a{color:#155f52;text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#91b3a1}a:hover{color:#bc532e;text-decoration-color:currentColor}
+nav a,aside a,.actions a{text-decoration:none}nav a{font-size:14px;color:#5d6d60}
+nav a[aria-current]{font-weight:700;color:#173f35;box-shadow:0 2px #c26539}
+a.brand{font:bold 26px Georgia,serif;color:#1b3d32}i{font:italic 20px Georgia;color:#b85634}.lab{padding:6px 16px;background:#175342;color:white;border-radius:8px}.lab:hover{color:white;background:#226b58}
+main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:46px;align-items:start;padding-top:42px}aside{position:sticky;top:100px;max-height:calc(100vh - 114px);overflow:auto;padding:0 18px 0 2px}
+.kicker,aside span{font:600 13px Consolas,monospace;color:#3e7564;letter-spacing:.08em}aside span{display:block;margin:4px 10px 16px}aside a{display:block;font-size:14px;padding:6px 10px;line-height:1.55;border-radius:5px;margin-bottom:2px}aside a.s3{padding-left:21px;font-size:13px;color:#65766d}aside a.on{background:#e8efe1;color:#175343}
+article{min-width:0;padding:0 6px 46px}h1,h2,h3,.intro,blockquote{font-family:Georgia,"Songti SC","SimSun",serif}h1{margin:12px 0 22px;font-weight:600;line-height:1.25;font-size:clamp(31px,4.5vw,54px);letter-spacing:.02em}h2{font-size:clamp(24px,2.7vw,34px);line-height:1.46;border-top:1px solid #cbd6c9;margin:52px 0 23px;padding-top:30px}h3{font-size:23px;margin:35px 0 14px}p,li{max-width:58em;margin:14px 0}li{padding-left:4px}ul{padding-left:22px}strong{color:#105647}article a{overflow-wrap:anywhere}.intro{font-size:22px;line-height:1.75;font-weight:500;margin:22px 0 24px}.figure{display:block;margin:26px auto}img,video{display:block;width:100%;border-radius:10px}img{border:1px solid #d9dfd4;background:white}details{background:#102e30;color:#faf9ee;padding:0 16px;border-radius:9px}details[open]{padding-bottom:16px}summary{cursor:pointer;padding:12px 4px}small{color:#afcbc0;font-size:12px;margin-left:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.actions a{border:1px solid #bfcfbe;border-radius:8px;font-size:14px;padding:6px 13px}
+.table{width:100%;overflow:auto;border:1px solid #d4ded0;border-radius:10px;margin:20px 0 26px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;background:#fffef9;font-variant-numeric:tabular-nums}th,td{padding:11px 16px;text-align:left;vertical-align:top;min-width:92px;max-width:39em}thead{background:#e8eee2;color:#345548}td{border-top:1px solid #dee5d9}td:first-child{min-width:130px}tbody tr:hover{background:#f4f7ed}.r{text-align:right;white-space:nowrap}blockquote{margin:1.4em 0;color:#174537;font-size:21px;background:#edf1e8;padding:19px 27px;border-left:4px solid #217259}pre{max-width:100%;white-space:pre;overflow:auto;font:14px/1.75 Consolas,monospace;background:#0f3030;color:#ddeddf;padding:20px 22px;border-radius:10px}.math{background:#e9eee3;color:#123934;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #d6ded2;font-size:14px;margin-top:38px;padding:17px 0}
+@media(max-width:930px){main{display:block;width:92%;padding-top:27px}aside{display:none}.intro{font-size:19px}}@media(max-width:710px){body{font-size:15px}article{padding:0 0 27px}nav{gap:9px;flex-wrap:wrap}nav>div{order:3;flex:0 0 100%;gap:20px;justify-content:center}nav a{font-size:13px}a.brand{font-size:22px}h2{margin-top:33px;padding-top:22px}h3{font-size:21px}.actions a{font-size:12px;padding:6px 9px}summary small{display:block;margin:0}td,th{padding:9px 11px}html{scroll-padding-top:130px}pre{font-size:12px}}
+@media print{header,aside,#movie,.actions{display:none}body{background:white;color:black;font-size:11pt}main{display:block;margin:0}h2,h3{break-after:avoid}img,tr,pre{break-inside:avoid}.table{overflow:visible}table{font-size:9pt}a{text-decoration:none}}
+</style></head><body><header><nav><a class="brand" href="Guide.html">Digital Plant <i>03</i></a><div><a href="Guide.html" aria-current="page">研究故事</a><a href="notes/Methods.html" >模型与推导</a></div><a class="lab" href="index.html">开始实验 ↗</a></nav></header><main><aside><span>ON THIS PAGE</span><a class="s2" href="#section1">先玩三分钟</a><a class="s2" href="#section2">3A　观察尺度</a><a class="s3" href="#section3">如果真的只选一帧</a><a class="s2" href="#section4">3B　时间地图</a><a class="s3" href="#section5">什么才算一张有信息的照片？</a><a class="s2" href="#section6">3C　次序扰动</a><a class="s3" href="#section7">常见的是微小痕迹，也有明显分流</a><a class="s3" href="#section8">把记忆拆成姿态、位置和时刻</a><a class="s3" href="#section9">换一批植物，结果还相近吗？</a><a class="s3" href="#section10">一个芽为何突然分叉？</a><a class="s3" href="#section11">两路各有影响，一起开启会怎样？</a><a class="s3" href="#section12">把第一次不同的决定改回去</a><a class="s3" href="#section13">哪些规则让差异更容易留下？</a><a class="s2" href="#section14">最值得带走的问题</a></aside><article><div class="kicker">DIGITAL PLANT　/　EXPERIMENT 03　　研究故事</div><h1>遗失的生长史</h1><div class="actions"><a class="lab" href="index.html">打开交互实验 ↗</a><a id="watch" href="#movie">看 56 秒影片</a><a href="index.html#R258">试试两路信号</a><a id="watch258" href="#film258">看 31 秒对照</a></div>
+<p class="intro">给一株植物拍两张照片。第一张拍在生长途中，第二张拍在终点。第一张应该什么时候拍，才最容易分辨它经历过哪段历史？再反过来问，<strong>如果两株植物此刻长得完全一样，它们以后也一定一样吗？</strong></p>
+<p><a href="../morphospace/">形态空间</a> 给了我们一套能生成 288 株数字植物的规则。这里让这套规则做三个实验。每一步只新增一节，默认每株 640 步。3A、3B 固定带编号的完整终态，在其条件分布下比较历史。3C 交换两个芽各自生长的时间，让后续形态自由分开。所有结果来自抽象二维模型，步数没有日龄含义。</p>
+<a class="figure" href="figures/atlas.png"><img loading="lazy" src="figures/atlas.png" alt="同一株数字植物的时间地图"></a>
+<details id="movie"><summary>播放生长短片 <small>56 秒　/　无声　/　原始模拟逐帧绘制</small></summary><video controls preload="none" poster="figures/frame_2.jpg" src="media/LostHistory.mp4"></video></details>
+<h2 id="section1">先玩三分钟</h2>
+<div class="table"><table><thead><tr><th>去哪里</th><th>动手试什么</th><th>值得留意</th></tr></thead><tbody>
+<tr><td><a href="index.html#R258">M-258 两路信号</a></td><td>依次点“只给同支”“只给旁支”“同时开启”。拖动左图，在虚线两侧换位置</td><td>三种处理从同一株开始。把两路影响都加上去，反而最像原株</td></tr>
+<tr><td><a href="index.html#A">3A 观察尺度</a></td><td>选 M-024，点“这对差异最大时”，再点“终态”。切到 16²，再抽一对</td><td>上方的一对样本和下方的群体曲线回答不同的问题</td></tr>
+<tr><td><a href="index.html#B">3B 时间地图</a></td><td>点枝条，切到“此刻的分歧”并播放。去下方点三个峰值按钮</td><td>亮区会移动。观察一个位置与观察整幅图，最佳时刻可能不同</td></tr>
+<tr><td><a href="index.html#C">3C 次序扰动</a></td><td>默认的 M-138 依次点“交换前”“第 162 步”“首次决策分歧”“终态”，再点“只改回这一次”</td><td>看不到像素差的那一刻，枝节的坐标其实已经变了</td></tr>
+<tr><td><a href="index.html#C218">M-218 临界点</a></td><td>在“只改变两笔信号的新旧”中交替点 0.5165 与 0.5166，观察第 4 幅图，再点“从这里播放”</td><td>这次枝条坐标也相同。只有信号场的两笔记录留下时间差</td></tr>
+<tr><td><a href="index.html#C217">M-217 信号</a> 与 <a href="index.html#C138">M-138 姿态</a></td><td>一起看四个方案。对比只留姿态、只留信号和只换信号年龄</td><td>不同植株把影响留在不同状态里</td></tr>
+</tbody></table></div>
+<p>页面直接在浏览器打开，所有模型和批量曲线已装在单个 HTML 内。顶部导出 PNG 和 CSV。可切换种子、编号和播放速度，单击曲线跳转。3A、3B 共享标本，切去 3C 时另记一份。选 3A 的短程或非标准线宽后转入 3B，会按相对进度回到 640 步与标准线宽。3B 的全程静态图层点播放时自动切换到“出现概率”。</p>
+<h2 id="section2">3A　终态相同，什么时候最容易看到差别？</h2>
+<p>标准情景取参数编号 1–288、种子 127，每株关掉邻域反馈与停长后重新生成。对每株的两段独立历史，统计当前只在一侧出现的枝节或像素数，除以这株终态的总节数或前景像素数，再给每株同样权重。下表按条件概率逐步求和。</p>
+<div class="table"><table><thead><tr><th>观测方式</th><th class="r">平均差异最高步</th><th class="r">占全程</th><th class="r">峰值</th><th class="r">达到峰值 99% 的最早和最晚步</th></tr></thead><tbody>
+<tr><td>每节身份</td><td class="r">425</td><td class="r">66.4%</td><td class="r">11.74%</td><td class="r">392–457</td></tr>
+<tr><td>512 × 512 剪影</td><td class="r">415</td><td class="r">64.8%</td><td class="r">11.16%</td><td class="r">380–447</td></tr>
+<tr><td>128 × 128 剪影</td><td class="r">398</td><td class="r">62.2%</td><td class="r">10.32%</td><td class="r">362–435</td></tr>
+<tr><td>32 × 32 剪影</td><td class="r">378</td><td class="r">59.1%</td><td class="r">8.26%</td><td class="r">328–414</td></tr>
+<tr><td>16 × 16 剪影</td><td class="r">299</td><td class="r">46.7%</td><td class="r">7.03%</td><td class="r">289–353</td></tr>
+</tbody></table></div>
+<a class="figure" href="figures/observation.png"><img loading="lazy" src="figures/observation.png" alt="上方是 M-024 一对抽样，下面汇总 288 株"></a>
+<p>实验 02 观察到的“约三分之二”在高清剪影下仍近似成立。到 16²，288 株里有 218 株比枝节身份的峰值更早。粗格内只要一小段枝条先到了，格子就亮，后来再长出的部分可能再也看不到。实测有三条重要补充。</p>
+<ul>
+<li><strong>保留多少细节取决于怎么压缩。</strong> 同样的 32² 网格，把每格的有无改为覆盖比例，峰值从 378 变为约 416。灰度、面积等读数由抽样估计，标准组用了 73,728 对历史。</li>
+<li><strong>同一张图，换分母会换问题。</strong> 512² 剪影除以终态前景数，峰值为 415。除以每一帧的当前并集，峰值在第 64 步附近，最早在第 39 步、最晚在第 85 步达到峰值的 99% 以上。早期的并集很小。只比高清图中前景总面积，最高平均差异也只有终态面积的 0.292%，大量空间差别被正负抵消。</li>
+<li><strong>299 是一个网格给出的答案。</strong> 固定高清画面，粗网格沿两轴分别移动 0 或正负三分之一格。九个 16² 网格的峰值在 299–373，先平均九条曲线再找峰值得到 344。换生长种子 701，未移位的峰值为 346。近峰区间描述曲线平坦程度，和重抽参数组的分位数是两件事。</li>
+</ul>
+<h3 id="section3">如果真的只选一帧</h3>
+<p>将上表五条均值曲线各自除以自己的峰值，每一步看<strong>表现最差的那一项</strong>，再找这个最低值最大的时刻。先在原组定下第 <strong>387 / 640 步</strong>，再用没参与选择的新编号 289–576 和四颗新种子生成 1,152 株。它们与原组使用同一套规则和参数生成分布。</p>
+<div class="table"><table><thead><tr><th>固定时刻</th><th class="r">新组五种观测中最低的相对高度</th></tr></thead><tbody>
+<tr><td>第 320 步，半程</td><td class="r">91.64%</td></tr>
+<tr><td>第 387 步，原组选定</td><td class="r"><strong>98.74%</strong></td></tr>
+<tr><td>第 427 步，约三分之二</td><td class="r">96.53%</td></tr>
+</tbody></table></div>
+<p>新组事后最优是第 397 步，得 99.30%。上面的 98.74% 表示五条群体平均曲线都靠近各自峰值。逐株先算这个比例，中位数为 82.62%，有 184 株低于 50%。单株和群体的选择可以很不一样。加入网格位移、线宽和种子对照，原组的折中时刻为 380。再加入带编号快照的联合熵及逐格平均熵，变成 400。</p>
+
+<h2 id="section4">3B　用一张地图表示许多段历史</h2>
+<p>把每个像素第一次亮起来的时间记为 T。只要亮起来后不会再消失，就有一个直观的等式。</p>
+<blockquote>逐帧数两幅图不重合的像素，沿时间相加，恰好等于逐个像素数两段历史的首次出现时间之差的绝对值，再沿空间相加。</blockquote>
+<p>例如 M-024 的默认一对历史，在 27,689 个前景像素上得到 2,619,115 像素步，平均相差 94.59 步。改为对所有独立历史按条件概率求期望，得到 101.71 步。第 431 步是这对样例的峰，整株在所有条件历史上的平均分歧峰值则在第 386 步。</p>
+<p>点选像素 (283, 196)，它的第 10、50、90 百分位分别在 154、395、595 步。终态已经确定，这一处何时长出仍很难猜。若同一格有多条枝路过，程序会计算第一条到达的分布。它保留分枝之间的相关性。</p>
+<a class="figure" href="figures/observation_times.png"><img loading="lazy" src="figures/observation_times.png" alt="同一标本不同信息标准"></a>
+<h3 id="section5">什么才算一张有信息的照片？</h3>
+<p>对同一株 M-024、同一套 512² 相机，三个问题分别把我们带到第 <strong>370、386、417</strong> 步。</p>
+<div class="table"><table><thead><tr><th>问题</th><th>量</th><th>峰值时刻与读数</th></tr></thead><tbody>
+<tr><td>随机挑一个终态像素，现在有多难猜它是否已亮？</td><td>逐格二元熵的均值</td><td>370，0.513 bit / 格</td></tr>
+<tr><td>随机挑两段历史，现在有多少格亮暗不同？</td><td>平均分歧概率</td><td>386，23.24%</td></tr>
+<tr><td>看到这一整帧，会知道多少关于生长次序的信息？</td><td>快照联合熵</td><td>417，306.53 bit</td></tr>
+</tbody></table></div>
+<p>第 370 步若直接把各格熵相加，会得到 14,191 bit。整幅图的联合熵只有 300.48 bit。一段枝条能同时点亮很多格，每格算一次会重复计数。这株的 640 节各自至少有一个能直接指示其出现与否的像素，已知标记终态和投影时可以精确读回这一帧的枝节集合。</p>
+<p>全部 288 株中，512² 下有 123 株所有枝节均可直接读出。若把剩下的未知节都落在一条祖先链上、可由步数补齐的情形计入，共有 177 株通过。其余标本按上下界报告。标准组带编号快照的平均联合熵在 454 步达到 124.44 bit。第 454 步完整剪影的平均联合熵在 122.45–124.44 bit 之间，不能直接指定它也在 454 步达峰。</p>
+<p>页面另提供“新增信息量”层。给定第 160 步同一个位置的亮暗，再观察一帧，M-024 的逐格新增量均值在第 393 步最高。这项量只在同一位置上做条件化。</p>
+
+<h2 id="section6">3C　交换两次相邻生长，差别多久会消失？</h2>
+<p>恢复邻域反馈和停长，从第 160 步起，找到第一对没有祖先关系、能够合法交换的相邻伸长。原株沿用原顺序，另一株只颠倒这两步，此后两株各自沿同一套规则生长。对应芽使用相同的局部随机数。这里允许终态改变，剪影差异用独有像素数除以两侧当前前景并集，也就是 Jaccard 距离 J。相机以 0.5 个模型长度为格距，按同一原点投影。</p>
+<a class="figure" href="figures/swap.png"><img loading="lazy" src="figures/swap.png" alt="M-138 原顺序与交换后"></a>
+<h3 id="section7">常见的是微小痕迹，也有明显分流</h3>
+<p>标准对照是 288 个编号 × 4 颗种子，共 1,152 对。终态 J 的中位数为 <strong>0.26%</strong>，均值为 <strong>12.64%</strong>。在这组特定参数和种子中，25% 作为描述性分界，229 对超过或达到它，其中 173 对刚完成两步交换时像素完全相同。四颗种子分别有 56、62、56、55 对达到分界。</p>
+<ul>
+<li>222 对终态没有像素差。把相机格距改为 0.25 或 1，这个数字变为 91 或 425。M-154 有 85 节端点发生位移，最大偏移约为 0.066，默认网格仍然看不出来。</li>
+<li>622 对终态像素不同，但每一节都能在另一株找到相同的祖先路径。</li>
+<li>308 对有枝节找不到相同的祖先路径。不匹配的节数描述两棵树的谱系差异，不能当成发生了多少次独立的分叉改变。</li>
+</ul>
+<p>刚交换完时，1,064 对没有像素差，后来有 173 对达到 25%。另 88 对当时已有像素差，其中 56 对后来达到 25%。<strong>刚开始看不出来的案例占大多数，因为起初无像素差的样本本来就多。</strong> 这两组后来达到分界的频率分别为 16.3% 和 63.6%。</p>
+<h3 id="section8">把记忆拆成姿态、位置和时刻</h3>
+<p>每次生长在附近留下一笔会衰减的信号。两次伸长都结束后，可以重建信号场。让芽的姿态、那两笔信号的位置、那两笔信号的沉积时刻分别取自原株或交换株，得到八个组合。只有同一个芽在两侧的分叉、延伸或停长选择仍一致时才做这一步，1,152 对中有 1,148 对符合。4 对已经发生离散分歧，照常计入上面的总实验。</p>
+<a class="figure" href="figures/memory.png"><img loading="lazy" src="figures/memory.png" alt="两个反应方向不同的数字植物"></a>
+<ul>
+<li><strong>M-138，种子 127。</strong> 完整交换后差异为 80.20%。把信号场换回原值，只保留姿态的改变，差异仍有 80.51%。只对调两笔信号的年龄，降到 0.77%。完整交换时，第 190 步分叉概率由 0.5430 变到 0.5604，同一抽签值 0.5554 使延伸变为分叉。</li>
+<li><strong>M-217，种子 2027。</strong> 完整交换后差异为 74.63%。只保留姿态，剪影差异为零。固定全部枝条位置与方向，只对调两笔信号的年龄，差异为 74.46%。第 205 步停长概率由 0.23956 变为 0.21240，固定抽签值 0.23722，原本会停长的芽随后分叉。</li>
+</ul>
+<p>只调信号年龄时，165 / 1,148 对的终态差异达到 25%。在完整交换本身达到 25% 的 227 对中，34 对只有保留姿态这一项单独达到分界，27 对只有保留信号这一项单独达到，157 对两种单独处理都达到，9 对两种单独处理均未达到。各项影响可以叠加、抵消或替代，不能相加分配为百分比。</p>
+<h3 id="section9">换一批植物，结果还相近吗？</h3>
+<p>沿用第 160 步开始查找、完整反馈、640 步结束和 25% 分界，把参数编号换成 289–576，种子换成 2718、3141、931、5021。每组有 1,152 对。两组各有 4 对在交换结束时已改变了芽的选择，只参加完整交换的比较。</p>
+<div class="table"><table><thead><tr><th>终态 J ≥ 25%</th><th class="r">原组</th><th class="r">新组</th></tr></thead><tbody>
+<tr><td>完整交换</td><td class="r">229 / 1,152（19.9%）</td><td class="r">235 / 1,152（20.4%）</td></tr>
+<tr><td>只留姿态</td><td class="r">198 / 1,148（17.2%）</td><td class="r">202 / 1,148（17.6%）</td></tr>
+<tr><td>只留信号</td><td class="r">189 / 1,148（16.5%）</td><td class="r">196 / 1,148（17.1%）</td></tr>
+<tr><td>只对调两笔信号的年龄</td><td class="r">165 / 1,148（14.4%）</td><td class="r">171 / 1,148（14.9%）</td></tr>
+</tbody></table></div>
+<p>新组中，只对调信号年龄时，按上述种子顺序分别有 39 / 286、49 / 288、41 / 287、42 / 287 对达到分界。两批结果接近，说明这类分流在同一套规则下可以重复出现。这些比例取决于参数生成方式、交换时机和相机设置。<a href="index.html#C">3C 页面</a>的交互表格还可以把原组的分界改为 10% 或 50%，检查分类随之怎样改变。</p>
+
+<h3 id="section10">一个芽为何突然分叉？</h3>
+<a class="figure" href="figures/switch_218.png"><img loading="lazy" src="figures/switch_218.png" alt="M-218 的单次分叉门槛"></a>
+<p><a href="index.html#C218">打开 M-218</a>。这是专为分离问题选出的对照。关闭信号对方向的作用和停长，只让它影响分叉。交换第 160、161 步，两株在第 161 步结束时的几何、谱系和芽的选择相同。第 163 步分叉决定开始不同。直到第 167 步，才重新出现像素差。只把这一次决定改回去，终态 J 从 61.50% 回到零。</p>
+<p>把旧信号场和交换信号年龄后的场按比例 ρ 混合，其他条件不动。在这条路径上，门槛约为 <strong>0.5165355</strong>。ρ 从 0.5165 调到 0.5166，就能看到分叉改变。对第 163 步分叉与延伸两个分支，分别在 ρ 的两端考察后续所有合格决策，能够推得两侧各自在整段区间上保持同一条几何路径。<a href="notes/Methods.html#218">推导与适用范围</a></p>
+<p>这是一条专门找出来的跨门槛轨迹。只把第 163 步的抽签重新取为两株共用的均匀随机数，其他随机数固定，0.5165 与 0.5166 导致选择不同的概率约为百万分之 <strong>3.38</strong>。比较 0 与 1 时，该概率为 <strong>3.38%</strong>。单次样貌能突然跳变，条件平均效应可以很平滑。只保留分叉反馈的全部 1,152 对途中交换里，只有 2 对的终态 J 达到 25%。</p>
+<h3 id="section11">两路各有影响，一起开启会怎样？</h3>
+<p><a href="media/TwoSignals.mp4">看 31 秒同步回放</a>　·　<a href="index.html#R258">自己试 M-258</a></p>
+<p>两次沉积都来自同一株。对其中一笔，沿着它的来源节往后长的芽算<strong>同支</strong>，其余算<strong>旁支</strong>。现在把新旧对调的消息分别告诉这两类芽。关掉一路时，该路照常读到原有的信号，只有这两笔信号的年龄变化对它不可见。两路都开就回到上面的纯年龄实验。</p>
+<a class="figure" href="figures/receivers.png"><img loading="lazy" src="figures/receivers.png" alt="两个读取方向的影响"></a>
+<details id="film258"><summary>播放两路信号同步对照 <small>31 秒　/　M-258　/　原始模拟逐帧绘制</small></summary><video controls preload="none" poster="figures/route_frame_5.jpg" src="media/TwoSignals.mp4"></video></details>
+<p>左起前三张图可以用三种不同方式读。</p>
+<ul>
+<li><a href="index.html#R218">M-218</a> 看横轴。第 163 步的芽紧接着第 161 步长出。它可以感受到自己上一节留下的信号变化，另一笔离它太远，在两个采样点的增量均为零。仅把年龄变化告诉直接接在来源节上的芽，已足以重现 61.50% 的终态差异。</li>
+<li><a href="index.html#R217">M-217</a> 看纵轴。第 160 和 162 步长出的两节都从第 159 节出发。第 162 步这条旁支就读到了第 160 步那一笔的变化。只让旁支读到，终态仍差 74.46%。只让同支读到时，终态剪影差异为零。</li>
+<li><a href="index.html#R258">M-258</a> 看对角线。只给同支，终态差 39.54%。只给旁支，差 31.57%。<strong>两路同时开启，只差 12 / 2,622 个像素，即 0.46%。</strong> 沿两路强度相同的虚线取 41 个点，每个点的终态差异都不到 0.5%。整张图中，1,681 格里有 734 格达到 25%。格子之间的连续取值没有全部计算。</li>
+</ul>
+<p>M-258 在第 162 步分叉，第 163 和 164 步在两侧各长一节。到第 168 步，两路单独开启时，这一节相对原株的方向各偏了 +2.3215 与 −2.3103 毫弧度。两路一起时只偏了 +0.0146 毫弧度。此时三种处理的剪影都与原株一致。随后，两个单独处理分别在第 365 和 391 步改变一次分叉。合并时，所有匹配节的决定都与原株一致，位置还有微小差别。这里的抵消发生在非线性的生长过程中，两个角度之和只近似于合并结果。</p>
+<p>第四张 <a href="index.html#R068">M-068</a> 提供相反的例子。单开分别差 23.50% 和 23.92%，两路同时达到 35.32%。单独处理时首次选择分歧都在第 458 步，同时开启后提前到第 345 步。</p>
+<div class="table"><table><thead><tr><th>终态差异达到 25% 的对数</th><th class="r">原组</th><th class="r">新组</th></tr></thead><tbody>
+<tr><td>只让来源节上直接长出的芽接收</td><td class="r">131</td><td class="r">137</td></tr>
+<tr><td>只让同支接收，含更远的后代</td><td class="r">145</td><td class="r">144</td></tr>
+<tr><td>只让旁支接收</td><td class="r">86</td><td class="r">81</td></tr>
+<tr><td>两路同时开启</td><td class="r">165</td><td class="r">171</td></tr>
+<tr><td>两路单开都达到，合并后低于分界</td><td class="r">1</td><td class="r">4</td></tr>
+<tr><td>两路单开都未达到，合并后达到分界</td><td class="r">2</td><td class="r">2</td></tr>
+</tbody></table></div>
+<p>每列的分母都是 1,148 对。M-258 是原组唯一一个两路单开都达标、合并后低于分界的例子。新组里有 4 对符合，其中 3 对合并后仍在 24.88% 到 25% 之间，另一对约 11.49%。新组没有一对像 M-258 一样，两个单开都达到 25%、合起来却低于 1%。</p>
+<p><strong>只统计跨线会漏掉什么？</strong> 对每对植株，取两路单开中较小的剪影差异，减去合并后的差异。这个数为正，表示合并后比两个单开都更接近原株。M-258 回落了 31.11 个百分点。新组的 <a href="index.html#R377">M-377</a>（种子 5021）单开分别为 65.47% 和 68.82%，合起来仍有 29.65%，回落了 35.82 个百分点。按 25% 分界，三次全都达标。回落至少 10 个百分点的例子在原组和新组分别有 5 和 4 对。<a href="index.html#R415">M-415</a> 则从 8.44%、3.08% 升到 27.96%。读取分组是在看过 M-218 后才做的探索，所示标本均为选例。</p>
+<p><a href="notes/Methods.html#readout">读取公式</a></p>
+<h3 id="section12">把第一次不同的决定改回去</h3>
+<p>在完整反馈的途中交换组，找出同一祖先路径上首次出现的分叉与延伸分歧。仅在两侧都合格、随机数相同、且分歧不涉及停长时，强制交换株这一次做出原株的选择。272 对可以这样比较。</p>
+<div class="table"><table><thead><tr><th class="r">终态差异变小</th><th class="r">变大</th><th class="r">不变</th><th class="r">处理前均值</th><th class="r">处理后均值</th></tr></thead><tbody>
+<tr><td class="r">195</td><td class="r">65</td><td class="r">12</td><td class="r">41.52%</td><td class="r">38.75%</td></tr>
+</tbody></table></div>
+<p>M-079 由 68.76% 降到 8.16%。M-140 由 61.35% 升到 75.75%。M-138 仍有 61.92%。新组另有 290 对满足相同条件，其中 202 对变小、73 对变大、15 对不变。保留的姿态和信号差还可能影响后续选择。改回一处不保证形态会靠拢。</p>
+<h3 id="section13">哪些规则让差异更容易留下？</h3>
+<div class="table"><table><thead><tr><th>途中交换，第 160 步起</th><th class="r">平均 J</th><th class="r">谱系有失配</th><th class="r">J ≥ 25%</th></tr></thead><tbody>
+<tr><td>无信号反馈、无停长</td><td class="r">0</td><td class="r">0</td><td class="r">0</td></tr>
+<tr><td>信号只影响转向</td><td class="r">7.70%</td><td class="r">0</td><td class="r">145</td></tr>
+<tr><td>信号只影响分叉</td><td class="r">0.11%</td><td class="r">9</td><td class="r">2</td></tr>
+<tr><td>转向和分叉均受影响，无停长</td><td class="r">10.32%</td><td class="r">262</td><td class="r">182</td></tr>
+<tr><td>只留停长</td><td class="r">0</td><td class="r">0</td><td class="r">0</td></tr>
+<tr><td>完整反馈和停长</td><td class="r">12.64%</td><td class="r">308</td><td class="r">229</td></tr>
+</tbody></table></div>
+<p>每行 1,152 对。切换规则后，树会重新生长，选中的芽也可能随之改变。下图采用另一种时机，在首次分叉后指定主芽、侧芽各生长一次，比较两个顺序。每格用种子 127 重新生成 288 对。即使 β 为 0，枝条停长与保留最后一个活芽的规则仍然有效。颜色为描述性响应，不据此判定存在相变。</p>
+<a class="figure" href="figures/C_grid.png"><img loading="lazy" src="figures/C_grid.png" alt="三张响应相图"></a>
+<p>给不同阶段同样长的后续时间，仍可看到差异。分别从 40、160、320、480 步起查找，完成交换后各再长 480 步，终态平均 J 为 22.11%、12.70%、8.50%、6.63%，独有像素数均值分别约为 720、481、369、337。不同阶段选到的芽之间距离、剩余活芽等也在变。当前对照没有把所有阶段效应拆开。</p>
+
+<h2 id="section14">最值得带走的问题</h2>
+<p>3A、3B 研究“现在能看见多少过去”。3C 找到“现在看不见的过去怎样影响未来”。在这套模型中，一张只有几何的快照可能准确告诉我们哪些节已经出现，同时漏掉它们先后留下的信号。这个区分给出了继续研究的具体对象。它目前只适用于这里的随机分枝规则、固定投影与有限步数，尚未拿拟南芥的影像或真实信号做过标定。</p>
+<p><a href="notes/Methods.html">模型与推导</a></p><footer><a href="Guide.html">研究故事</a>　<a href="notes/Methods.html">方程</a>　　<a href="index.html">交互实验 ↗</a></footer></article></main><script>const vids=[...document.querySelectorAll("video")];for(const v of vids){v.addEventListener("play",()=>{for(const m of vids)if(m!==v)m.pause()});v.closest("details").addEventListener("toggle",e=>{if(!e.target.open)v.pause()})}for(const watch of document.querySelectorAll("#watch,#watch258"))watch.onclick=()=>{const elem=document.querySelector(watch.hash);elem.open=true;elem.querySelector("video").play().catch(()=>{})};const links=[...document.querySelectorAll("aside a")];function active(){let best=-1;links.forEach((e,i)=>{if(document.querySelector(e.hash).getBoundingClientRect().top<=125)best=i});links.forEach((e,i)=>e.classList.toggle("on",i===best))}window.addEventListener("scroll",active,{passive:true});active();</script></body></html>
